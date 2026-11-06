@@ -1,0 +1,19 @@
+{
+    "name": "Alhaq.Editor",
+    "rootNamespace": "Alhaq.EditorTools",
+    "references": [
+        "Alhaq.Core",
+        "Alhaq.Game"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

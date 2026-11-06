@@ -1,0 +1,17 @@
+{
+    "name": "Alhaq.Game",
+    "rootNamespace": "Alhaq.Game",
+    "references": [
+        "Alhaq.Core",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
