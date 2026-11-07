@@ -6,16 +6,17 @@ name: iOS IPA (unsigned, manual)
 # It runs ONLY when started by hand: Actions tab > "iOS IPA (unsigned, manual)" > Run workflow.
 # Nothing triggers it on push. Each run uses roughly 20-40 of the free macOS minutes.
 #
-# Input: a release whose assets hold the Xcode project as xcode.tar.gz, or split as xcode.tar.gz.part-*.
-# Output: alhaq-unsigned.ipa attached to that same release, and as a run artifact.
+# Input: a branch holding the Xcode project as xcode.tar.gz.part* (made from the Windows export).
+# Output: alhaq-unsigned.ipa as a run artifact, on a pre-release named after the build, and split
+# into parts on the branch ios-ipa-<build> (so it can also be fetched with plain git).
 
 on:
   workflow_dispatch:
     inputs:
-      release:
-        description: Release tag that holds the Xcode project
+      build:
+        description: Build number (reads the branch ios-xcode-<build>)
         required: true
-        default: ios-xcode-1
+        default: "1"
 
 permissions:
   contents: write
@@ -29,13 +30,17 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 120
     steps:
-      - name: Download the Xcode project
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Get the Xcode project
+        uses: actions/checkout@v4
+        with:
+          ref: ios-xcode-${{ inputs.build }}
+          path: dl
+          lfs: false
+
+      - name: Unpack
         run: |
-          gh release download "${{ inputs.release }}" --repo "${{ github.repository }}" --pattern 'xcode.tar.gz*' --dir dl
-          ls -la dl
-          cat $(ls dl/xcode.tar.gz* | sort) > xcode.tar.gz
+          cat $(ls dl/xcode.tar.gz.part* | sort) > xcode.tar.gz
+          shasum -a 256 xcode.tar.gz
           mkdir xcode
           tar -xzf xcode.tar.gz -C xcode
           rm -rf dl xcode.tar.gz
@@ -66,11 +71,7 @@ jobs:
           cp -R "$APP" Payload/
           zip -qry alhaq-unsigned.ipa Payload
           ls -la alhaq-unsigned.ipa
-
-      - name: Attach the .ipa to the release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh release upload "${{ inputs.release }}" alhaq-unsigned.ipa --clobber --repo "${{ github.repository }}"
+          shasum -a 256 alhaq-unsigned.ipa
 
       - name: Keep the .ipa as a run artifact
         uses: actions/upload-artifact@v4
@@ -78,6 +79,26 @@ jobs:
           name: alhaq-unsigned-ipa
           path: alhaq-unsigned.ipa
           retention-days: 14
+
+      - name: Publish the .ipa on a pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="ios-build-${{ inputs.build }}"
+          gh release view "$TAG" --repo "${{ github.repository }}" > /dev/null 2>&1 || \
+            gh release create "$TAG" --repo "${{ github.repository }}" --prerelease --target main \
+              --title "iOS build ${{ inputs.build }} (unsigned .ipa)" \
+              --notes "Unsigned .ipa built from branch ios-xcode-${{ inputs.build }}. Install it with Sideloadly and your Apple ID."
+          gh release upload "$TAG" alhaq-unsigned.ipa --clobber --repo "${{ github.repository }}"
+
+      - name: Put the .ipa on a branch too
+        run: |
+          mkdir out && cd out
+          git init -q -b "ios-ipa-${{ inputs.build }}"
+          split -b 45m ../alhaq-unsigned.ipa alhaq-unsigned.ipa.part
+          git add .
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Unsigned .ipa, build ${{ inputs.build }}"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "HEAD:refs/heads/ios-ipa-${{ inputs.build }}"
 
       - name: Keep the build log when something fails
         if: failure()
