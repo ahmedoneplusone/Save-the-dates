@@ -7,8 +7,7 @@ name: iOS IPA (unsigned, manual)
 # Nothing triggers it on push. Each run uses roughly 20-40 of the free macOS minutes.
 #
 # Input: a branch holding the Xcode project as xcode.tar.gz.part* (made from the Windows export).
-# Output: alhaq-unsigned.ipa as a run artifact, on a pre-release named after the build, and split
-# into parts on the branch ios-ipa-<build> (so it can also be fetched with plain git).
+# Output: alhaq-unsigned.ipa as a run artifact and on a pre-release named ios-build-<build>.
 
 on:
   workflow_dispatch:
@@ -90,15 +89,6 @@ jobs:
               --title "iOS build ${{ inputs.build }} (unsigned .ipa)" \
               --notes "Unsigned .ipa built from branch ios-xcode-${{ inputs.build }}. Install it with Sideloadly and your Apple ID."
           gh release upload "$TAG" alhaq-unsigned.ipa --clobber --repo "${{ github.repository }}"
-
-      - name: Put the .ipa on a branch too
-        run: |
-          mkdir out && cd out
-          git init -q -b "ios-ipa-${{ inputs.build }}"
-          split -b 45m ../alhaq-unsigned.ipa alhaq-unsigned.ipa.part
-          git add .
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Unsigned .ipa, build ${{ inputs.build }}"
-          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "HEAD:refs/heads/ios-ipa-${{ inputs.build }}"
 
       - name: Keep the build log when something fails
         if: failure()
