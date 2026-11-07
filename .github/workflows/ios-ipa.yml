@@ -7,7 +7,7 @@ name: iOS IPA (unsigned, manual)
 # Nothing triggers it on push. Each run uses roughly 20-40 of the free macOS minutes.
 #
 # Input: a branch holding the Xcode project as xcode.tar.gz.part* (made from the Windows export).
-# Output: alhaq-unsigned.ipa as a run artifact and on a pre-release named ios-build-<build>.
+# Output: SaveTheDates.ipa as a run artifact and on a pre-release named ios-build-<build>.
 
 on:
   workflow_dispatch:
@@ -68,15 +68,15 @@ jobs:
           test -n "$APP"
           mkdir -p Payload
           cp -R "$APP" Payload/
-          zip -qry alhaq-unsigned.ipa Payload
-          ls -la alhaq-unsigned.ipa
-          shasum -a 256 alhaq-unsigned.ipa
+          zip -qry SaveTheDates.ipa Payload
+          ls -la SaveTheDates.ipa
+          shasum -a 256 SaveTheDates.ipa
 
       - name: Keep the .ipa as a run artifact
         uses: actions/upload-artifact@v4
         with:
-          name: alhaq-unsigned-ipa
-          path: alhaq-unsigned.ipa
+          name: SaveTheDates-ipa
+          path: SaveTheDates.ipa
           retention-days: 14
 
       - name: Publish the .ipa on a pre-release
@@ -88,7 +88,7 @@ jobs:
             gh release create "$TAG" --repo "${{ github.repository }}" --prerelease --target main \
               --title "iOS build ${{ inputs.build }} (unsigned .ipa)" \
               --notes "Unsigned .ipa built from branch ios-xcode-${{ inputs.build }}. Install it with Sideloadly and your Apple ID."
-          gh release upload "$TAG" alhaq-unsigned.ipa --clobber --repo "${{ github.repository }}"
+          gh release upload "$TAG" SaveTheDates.ipa --clobber --repo "${{ github.repository }}"
 
       - name: Keep the build log when something fails
         if: failure()
