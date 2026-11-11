@@ -1,0 +1,386 @@
+{
+ "name_1__v0_mood__s1": {
+  "dur": 1.22,
+  "f0": 326,
+  "whisper": "أنا حمودي",
+  "letters": "أَنَا حَمُّودِي",
+  "phon": "a n ħ a m uː d i",
+  "allo": "ɒ d ɒ x ʌ m uə o d i"
+ },
+ "name_1__v0_mood__s2": {
+  "dur": 0.77,
+  "f0": 124,
+  "whisper": "أنا حمودي",
+  "letters": "أنا حمودي",
+  "phon": "a n a ħ a m m uː d iː",
+  "allo": "ʔ ɒ t ɪ a i"
+ },
+ "name_1__v0_mood__s3": {
+  "dur": 0.89,
+  "f0": 244,
+  "whisper": "أنا حمودي",
+  "letters": "أنا حمودي",
+  "phon": "a n a ħ m uː d i",
+  "allo": "ʔ ɒ n lː ɒ x a m uə d i"
+ },
+ "name_1__v0_mood__s4": {
+  "dur": 0.79,
+  "f0": 232,
+  "whisper": "آل حمودي",
+  "letters": "لَاأَرْحَمُّودِ",
+  "phon": "aː d h a m uː d i",
+  "allo": "ɒ a m i"
+ },
+ "name_1__v0_ref__s1": {
+  "dur": 0.69,
+  "f0": 220,
+  "whisper": "أنا حمودي",
+  "letters": "أانحمودي",
+  "phon": "a n a ħ a m uː d i",
+  "allo": "ʔ ɒ d ɒ a m uə i"
+ },
+ "name_1__v0_ref__s2": {
+  "dur": 0.68,
+  "f0": 278,
+  "whisper": "أنا حمودي",
+  "letters": "أنا حمّودي",
+  "phon": "a n a ħ a m uː d i",
+  "allo": "ɒ ɾ ɪ x ɒ m uə dʲ i"
+ },
+ "name_1__v0_ref__s3": {
+  "dur": 0.73,
+  "f0": 255,
+  "whisper": "أنا حمودي",
+  "letters": "أاذا حمودي",
+  "phon": "a n a ħ a m uː d i",
+  "allo": "t ɒ x a m uə dʲ i"
+ },
+ "name_1__v0_ref__s4": {
+  "dur": 0.67,
+  "f0": 261,
+  "whisper": "أنا حمودي",
+  "letters": "أَنَحْمُودِ",
+  "phon": "a n a h m uː d i",
+  "allo": "ʔ ɒ ɪ ð ɒ h ɒ m uə t̪ i"
+ },
+ "name_1__v1_mood__s1": {
+  "dur": 1.19,
+  "f0": 256,
+  "whisper": "أنا حمودي",
+  "letters": "أَلَا حَمُودِي",
+  "phon": "a n a h a m uː d i",
+  "allo": "ʔ ɒ d ɒ x a m uə d i"
+ },
+ "name_1__v1_mood__s2": {
+  "dur": 0.63,
+  "f0": 140,
+  "whisper": "أنا حمودي",
+  "letters": "أ نحمودي",
+  "phon": "a n a q m u d i",
+  "allo": "ɒ lʲ ɒ"
+ },
+ "name_1__v1_mood__s3": {
+  "dur": 0.95,
+  "f0": 319,
+  "whisper": "أنا حمودي",
+  "letters": "أنا حمودي",
+  "phon": "a n a ħ a m uː d i",
+  "allo": "ʔ ɒ n ɴ ɒ x ʌ m uə t i"
+ },
+ "name_1__v1_mood__s4": {
+  "dur": 1.61,
+  "f0": 329,
+  "whisper": "أنا حمودي",
+  "letters": "أَنا حَمُّودِي",
+  "phon": "a n a h a m uː d i",
+  "allo": "ʔ e d ɒ h ʌ m uə d i"
+ },
+ "name_1__v1_ref__s1": {
+  "dur": 0.75,
+  "f0": 220,
+  "whisper": "أنا حمودي",
+  "letters": "أنا حمّودي",
+  "phon": "a n a ħ a m uː d i",
+  "allo": "ʔ ɒ t̪ ɒ x ɒ m i"
+ },
+ "name_1__v1_ref__s2": {
+  "dur": 0.68,
+  "f0": 276,
+  "whisper": "أنا حمودي",
+  "letters": "أَا نَحَمّدي",
+  "phon": "a n x a m uː d iː",
+  "allo": "ɒ n t̪ x ɒ m uə dʲ i"
+ },
+ "name_1__v1_ref__s3": {
+  "dur": 0.85,
+  "f0": 200,
+  "whisper": "أنا حمودي",
+  "letters": "أَانَا حَمُّودِي",
+  "phon": "aː n a h a m o d i",
+  "allo": "t a t ɒ x a m uə tɕ i"
+ },
+ "name_1__v1_ref__s4": {
+  "dur": 2.95,
+  "f0": 249,
+  "whisper": "يا نحمودي",
+  "letters": "كَأنَ حمودِ",
+  "phon": "aː n a ħ a m m uː d i",
+  "allo": "t̪ʰ ɨ d ɒ h ʌ m o t͡ɕ i"
+ },
+ "name_1__v2_mood__s1": {
+  "dur": 1.17,
+  "f0": 330,
+  "whisper": "أنا حمودي",
+  "letters": "أَلَا حَبُودِي",
+  "phon": "aː n aː ħ a m uː d i",
+  "allo": "x ɒ d ɒ x ʌ m uə d i"
+ },
+ "name_1__v2_mood__s2": {
+  "dur": 0.57,
+  "f0": 276,
+  "whisper": "أنا حمودي",
+  "letters": "َ نَحْمُودِي",
+  "phon": "a n a x m uː d i",
+  "allo": "t̪ ɒ ɾ ɒ m uə tʂ y"
+ },
+ "name_1__v2_mood__s3": {
+  "dur": 0.84,
+  "f0": 271,
+  "whisper": "أنا حمودي",
+  "letters": "أنا حمودي",
+  "phon": "a n ħ a m uː d i",
+  "allo": "ʔ ɒ n ɻ ɒ x a b̞ uə d i"
+ },
+ "name_1__v2_mood__s4": {
+  "dur": 0.8,
+  "f0": 226,
+  "whisper": "الحمودي",
+  "letters": "أَرْحَمُودِ",
+  "phon": "aː d h a m uː d i",
+  "allo": "d ɒ x a m uə o d i"
+ },
+ "name_1__v2_ref__s1": {
+  "dur": 0.66,
+  "f0": 179,
+  "whisper": "أنا حمودي",
+  "letters": "أا نَحْمُودِ",
+  "phon": "a n a ħ a m uː d iː",
+  "allo": "ʔ ɒ d ɒ a m uə i"
+ },
+ "name_1__v2_ref__s2": {
+  "dur": 0.53,
+  "f0": 273,
+  "whisper": "أنا حمودي",
+  "letters": "َا نَحْمُودِي",
+  "phon": "a n a x m uː d i",
+  "allo": "ʔ ɒ ɾ ɒ m uə i"
+ },
+ "name_1__v2_ref__s3": {
+  "dur": 0.91,
+  "f0": 259,
+  "whisper": "أنا حمودي",
+  "letters": "أنَحمُودِ",
+  "phon": "aː n a ħ a m uː d i",
+  "allo": "ɒ d ɪ x a n uə d i"
+ },
+ "name_1__v2_ref__s4": {
+  "dur": 0.68,
+  "f0": 236,
+  "whisper": "أنا حمودي",
+  "letters": "أَنَحْمُودِ",
+  "phon": "a n a x m uː d i",
+  "allo": "ʔ ɒ ɪ lː ɒ h m uə dʲ i"
+ },
+ "name_2__v0_mood__s1": {
+  "dur": 1.41,
+  "f0": 266,
+  "whisper": "حمودي بطل الحارة",
+  "letters": "حبودي بطل الحارة",
+  "phon": "h a m uː d iː b a t a l a l h aː r a",
+  "allo": "m uə d iː b uə o p ɒ lʲ ɒ ɪ lʲ x a ð a"
+ },
+ "name_2__v0_mood__s2": {
+  "dur": 1.58,
+  "f0": 111,
+  "whisper": "حمودي بطل الحارة",
+  "letters": "حُوُودِ بَطّلِ الحارة",
+  "phon": "m uː d i p a t a l e l h aː r a",
+  "allo": "ʂ ʌ m uə t̪ i p ʌ t̪ a lʲ ɪ lʲ x a"
+ },
+ "name_2__v0_mood__s3": {
+  "dur": 1.22,
+  "f0": 312,
+  "whisper": "حمودي بطل الحارة",
+  "letters": "حموت بطل الحارى",
+  "phon": "h a m uː d iː b t a l a l h aː r a",
+  "allo": "tʂʰ a ɴ uə d i p uə o t ɒ lʲ ə tʂʰ a ð ɒ"
+ },
+ "name_2__v0_mood__s4": {
+  "dur": 1.38,
+  "f0": 274,
+  "whisper": "حمود يبطل الحارة",
+  "letters": "هم وتبطل الحارة",
+  "phon": "h a m m uː d i b a q a l a l h aː r a",
+  "allo": "tʂʰ ʌ n m uə d iː b̞ o t̪ p ɒ lʲ ɪ lʲ tʰ a ð a"
+ },
+ "name_2__v0_ref__s1": {
+  "dur": 1.81,
+  "f0": 350,
+  "whisper": "عمودي بطل الحارة",
+  "letters": "هامودي بَطل الحارة",
+  "phon": "h a m uː d i b a t a l e l h aː r a",
+  "allo": "tʂʰ ɒ ɾ m uə tɕ i p ɒ o t̪ uə ɒ lʲ e lʲ x a ð a"
+ },
+ "name_2__v0_ref__s2": {
+  "dur": 1.44,
+  "f0": 220,
+  "whisper": "حمودي بطل الحارة",
+  "letters": "حَمُودِ بَطَّلِ الْحَارَ",
+  "phon": "h a m uː d i b a t a l a l h aː r a",
+  "allo": "x a ɪ m uə d i b̞ ʌ t̪ ʌ lʲ ɒ e l̪ x a ð ɪ"
+ },
+ "name_2__v0_ref__s3": {
+  "dur": 1.31,
+  "f0": 217,
+  "whisper": "حمودي بطل الحارة",
+  "letters": "حمودي بَطَّل الْحارَة",
+  "phon": "ħ m m uː d iː b a t a l l ħ aː r a",
+  "allo": "ʂ ə m uə d i b ʌ t̪ ʀ uə l̪ ɪ lʲ x a ð a"
+ },
+ "name_2__v0_ref__s4": {
+  "dur": 1.37,
+  "f0": 313,
+  "whisper": "حمودي بطل الحارة",
+  "letters": "حم متبطل الحارى",
+  "phon": "a m uː d iː b a t a l a l h aː r aː",
+  "allo": "tʂʰ ʌ n m uə t̪ i p a t̪ ɒ ð e ɳ x a ɾ ɪ"
+ },
+ "name_2__v1_mood__s1": {
+  "dur": 1.4,
+  "f0": 273,
+  "whisper": "حمودي بطل الحارة",
+  "letters": "حبّدي بطل الحارة",
+  "phon": "h a m uː d i b a t a l a l h a r a",
+  "allo": "ʂ ɒ n m uə d i p o t̪ ɒ lʲ ɪ e l̪ lʲ ɪ x a ð a"
+ },
+ "name_2__v1_mood__s2": {
+  "dur": 1.53,
+  "f0": 183,
+  "whisper": "حمودي بطل الحارة",
+  "letters": "مُتِبَّةَ الْحَرَة",
+  "phon": "h a m uː t i b a t a l l h a r a",
+  "allo": "m uː t̪ i p uə p ʌ n ɻ ʌ x a ð a"
+ },
+ "name_2__v1_mood__s3": {
+  "dur": 1.16,
+  "f0": 318,
+  "whisper": "حمودي بطل الحارة",
+  "letters": "حموت بطل الحارة",
+  "phon": "a m uː d iː b o t a l a l ħ aː r a",
+  "allo": "tʂʰ a ɴ uə d i p uə o t̪ t ɒ lʲ ə x a ð ɪ"
+ },
+ "name_2__v1_mood__s4": {
+  "dur": 4.03,
+  "f0": 332,
+  "whisper": "حمودي بطل الحارة أقعدت؟ لا",
+  "letters": "هَمودِي بَطلَ الحَرة - أَغاضَت - لا",
+  "phon": "h a m uː d i b a t a l e l h a r a a ɡ a d a l aː",
+  "allo": "m a t a ð ɤ̆ lʲ a b̞ a tʂ ɒ d uə l a"
+ },
+ "name_2__v1_ref__s1": {
+  "dur": 1.41,
+  "f0": 276,
+  "whisper": "همودي بطل الحارة",
+  "letters": "هبودي بطل الحارة",
+  "phon": "a m uː d i b a t a l a l h aː r a",
+  "allo": "ʂ ɒ m uə d i b o t̪ ɒ lʲ ɒ l̪ lʲ x a ð a"
+ },
+ "name_2__v1_ref__s2": {
+  "dur": 1.32,
+  "f0": 267,
+  "whisper": "حمودي بطل الحارة",
+  "letters": "هَموُدِي بَطَلَ الْحَرى",
+  "phon": "h a m u d i b a t a l a l h a r a",
+  "allo": "h a m uə d i b̥ uə t̪ ʌ l ʌ e n x a ð ɪ a"
+ },
+ "name_2__v1_ref__s3": {
+  "dur": 1.26,
+  "f0": 185,
+  "whisper": "حمودي بطل الحارة",
+  "letters": "حمودي بطل الحار",
+  "phon": "ħ a m uː d iː b a t a l l ħ aː ɹ a",
+  "allo": "x a n uə d i b̥ ʌ o t̪ a n lʲ ɪ lʲ x a ɾ ɪ"
+ },
+ "name_2__v1_ref__s4": {
+  "dur": 1.51,
+  "f0": 296,
+  "whisper": "حمودي بطل الحارة",
+  "letters": "حمودي بطل لألحارة",
+  "phon": "a m uː d iː b a t a l a l h aː r a",
+  "allo": "tʂʰ ʌ m uə t i b̥ ʌ t̪ ʌ lː e lʲ x a ɾ a"
+ },
+ "name_2__v2_mood__s1": {
+  "dur": 1.41,
+  "f0": 265,
+  "whisper": "همودي بطل الحارة",
+  "letters": "كابودي بطل الحارة",
+  "phon": "a m uː d i b a t a l a l h a aː r a",
+  "allo": "ʂ ɒ ɪ m uə d i p o t̪ ɒ lʲ ɒ l̪ lʲ a ʀ a"
+ },
+ "name_2__v2_mood__s2": {
+  "dur": 1.4,
+  "f0": 190,
+  "whisper": "حمودي بطل الحارة",
+  "letters": "حمودي بطّل الحارة",
+  "phon": "h m uː d i b a t a l a l h aː a r a",
+  "allo": "m uə d i b̞ ɒ o tː ʌ ð ɒ l̪ lʲ x a"
+ },
+ "name_2__v2_mood__s3": {
+  "dur": 1.17,
+  "f0": 314,
+  "whisper": "حمودي بطل الحارة",
+  "letters": "حبؤت بطل الحارة",
+  "phon": "f m uː d iː b a t a l a l ħ aː r a",
+  "allo": "tʂʰ uə k͡p̚ uə ɾʲ i p uə o t ɒ l ɪ o tʂʰ a ð ɒ"
+ },
+ "name_2__v2_mood__s4": {
+  "dur": 1.86,
+  "f0": 256,
+  "whisper": "شمودي بطل الحارة",
+  "letters": "شِمُودِ بَطَّل الحارَة",
+  "phon": "ʃ y m oː d i b a t a l i l aː r a",
+  "allo": "tʂʰ y m uə o d i b ʌ t̪ ʌ l̪ ɪ l̪ x a ð a"
+ },
+ "name_2__v2_ref__s1": {
+  "dur": 1.49,
+  "f0": 253,
+  "whisper": "ما تبطل الحارة",
+  "letters": "هَأَمَْتِ بَطَّلِ الْحَارَةِ",
+  "phon": "a m uː t iː b a t a l e l h aː r a",
+  "allo": "tsʰ ʌ ɴ o e t̪ iː p o t̪ p ɒ l̪ ɪ lʲ x a ð ɪ"
+ },
+ "name_2__v2_ref__s2": {
+  "dur": 1.42,
+  "f0": 256,
+  "whisper": "حمودي بطل الحارة",
+  "letters": "حَمُدِي بَطَّلِ الْحَارَ",
+  "phon": "h a m uː d iː b a t a l e l h aː r a",
+  "allo": "x a ɪ m uə d i b ʌ t̪ ʌ lʲ e l̪ lʲ tʂʰ a ð a"
+ },
+ "name_2__v2_ref__s3": {
+  "dur": 1.33,
+  "f0": 197,
+  "whisper": "حمودي بطل الحارة",
+  "letters": "حمودي بطل الحارة",
+  "phon": "ħ m uː d iː b a t a l a l ħ aː r a",
+  "allo": "ʂ ə m uə t̪ i b̞ ʌ l̪ ɪ l̪ x a ð a"
+ },
+ "name_2__v2_ref__s4": {
+  "dur": 1.7,
+  "f0": 269,
+  "whisper": "شمودي بطل الحارة",
+  "letters": "شيمودي بَطل الحار",
+  "phon": "ʃ y m uː d i b a t a l l h aː r a",
+  "allo": "tʂʰ y m uə d i b ʌ o t̪ ɒ lʲ ʌ lʲ tʰ a ð ɪ o"
+ }
+}
