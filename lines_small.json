@@ -1,0 +1,138 @@
+[
+ {
+  "id": "t2_4",
+  "clip": "voice_t2_4",
+  "text": "يا رجّال!",
+  "tts": [
+   "يَا رَجَّال!"
+  ],
+  "style": "excited"
+ },
+ {
+  "id": "t2_5",
+  "clip": "voice_t2_5",
+  "text": "هههه!",
+  "tts": [
+   "هَهْهَهْهَهْ!",
+   "Hahahaha!"
+  ],
+  "style": "laugh"
+ },
+ {
+  "id": "t3_3",
+  "clip": "voice_t3_3",
+  "text": "خطيير!",
+  "tts": [
+   "خَطِيير!",
+   "خَطِير!"
+  ],
+  "style": "excited"
+ },
+ {
+  "id": "t3_7",
+  "clip": "voice_t3_7",
+  "text": "أنا بطل الحارة!",
+  "tts": [
+   "أَنَا بَطَلْ الحَارَة!"
+  ],
+  "style": "excited"
+ },
+ {
+  "id": "lose_1",
+  "clip": "voice_lose_1",
+  "text": "لااا!",
+  "tts": [
+   "لَااا!"
+  ],
+  "style": "sad"
+ },
+ {
+  "id": "lose_2",
+  "clip": "voice_lose_2",
+  "text": "العنز!",
+  "tts": [
+   "العَنْز!"
+  ],
+  "style": "sad"
+ },
+ {
+  "id": "nv_ohhh",
+  "clip": "voice_nv_ohhh",
+  "text": "أوووه!",
+  "tts": [
+   "أُوووه!",
+   "Ohhh!"
+  ],
+  "style": "sad"
+ },
+ {
+  "id": "kick_3",
+  "clip": "voice_kick_3",
+  "text": "خذ!",
+  "tts": [
+   "خُذْ!",
+   "خُذْهَا!"
+  ],
+  "style": "effort"
+ },
+ {
+  "id": "golden",
+  "clip": "voice_golden",
+  "text": "يا سلام! عنز ذهبية!",
+  "tts": [
+   "يَا سَلَام! عَنْز ذَهَبِيَّة!"
+  ],
+  "style": "excited"
+ },
+ {
+  "id": "t2_3",
+  "clip": "voice_t2_3",
+  "text": "شفت شو سويت؟!",
+  "tts": [
+   "شِفْت شُو سَوَّيت؟!",
+   "شفت شو سوّيت؟!"
+  ],
+  "style": "excited"
+ },
+ {
+  "id": "t3_2",
+  "clip": "voice_t3_2",
+  "text": "أسطورة!",
+  "tts": [
+   "أُسْطُوووورَة!",
+   "أسطووورة!"
+  ],
+  "style": "excited"
+ },
+ {
+  "id": "t3_6",
+  "clip": "voice_t3_6",
+  "text": "وش سوّيت؟!",
+  "tts": [
+   "وِشْ سَوَّيْت؟!",
+   "وش سَوّوويت؟!"
+  ],
+  "style": "excited"
+ },
+ {
+  "id": "name_2",
+  "clip": "voice_name_2",
+  "text": "حمودي بطل الحارة!",
+  "tts": [
+   "حَمُّودِي بَطَلْ الْحَارَة!",
+   "حمودي بطل الحارة!"
+  ],
+  "style": "excited"
+ },
+ {
+  "id": "t1_3",
+  "clip": "voice_t1_3",
+  "text": "حلو!",
+  "tts": [
+   "حِلُو!",
+   "حِلو!",
+   "حِيلُو!"
+  ],
+  "style": "excited"
+ }
+]
