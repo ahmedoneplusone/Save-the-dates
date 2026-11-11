@@ -1,0 +1,194 @@
+{
+ "golden__v0_mood__s10": {
+  "dur": 1.81,
+  "f0": 147,
+  "whisper": "يا سلام عنز ذهبية",
+  "letters": "يا سَلام - عنز ذهبيّة",
+  "phon": "j a s a l aː m a n z d a h a b i j a",
+  "allo": "ij j e ʂ ʌ lʲ ɒ n ð ɪ b i a"
+ },
+ "golden__v0_mood__s11": {
+  "dur": 1.83,
+  "f0": 215,
+  "whisper": "يا سلام عنز ذهبية",
+  "letters": "يا سلام - عن زذهبيّا",
+  "phon": "j a s a l a m a n z ð ə h a b iː a",
+  "allo": "ij j ʂ ɒ lʲ ʌ m ʔ ɒ ð ɪ x b i j ə"
+ },
+ "golden__v0_mood__s12": {
+  "dur": 1.67,
+  "f0": 137,
+  "whisper": "يا سلام أعز ذهبية",
+  "letters": "هيا سلام أععن زذهبيا",
+  "phon": "s a l aː m a ʔ n z ð a h a b iː j a",
+  "allo": "iː ʂ ʌ l̪ ɪ ʔ a ð ɒ x æ b̞ i a"
+ },
+ "golden__v0_mood__s13": {
+  "dur": 1.95,
+  "f0": 311,
+  "whisper": "يا سلام عنزة ذهبية؟",
+  "letters": "هيا سلام - عَزّ ذهبيّة",
+  "phon": "s l m ʔ a n z ð h a b iː j a",
+  "allo": "i ə s ə ð ʌ ɒ d ɪ ð ʌ x a b iː j a"
+ },
+ "golden__v0_mood__s14": {
+  "dur": 1.39,
+  "f0": 393,
+  "whisper": "يا سلام عنز ذهبية",
+  "letters": "يا سلام - عزذهبية",
+  "phon": "j ɔ s a l aː m a n z ð e h a b iː a",
+  "allo": "t͡ɕ o s ɒ l ɒ ð ɒ x ɒ b iː j a"
+ },
+ "golden__v0_mood__s15": {
+  "dur": 2.75,
+  "f0": 352,
+  "whisper": "يا سلام عنز ذهبية",
+  "letters": "يا سلام - أَعنز دهبيا",
+  "phon": "j a s a n aː m a n z d ə h a b i j a",
+  "allo": "ij i j a s ɨ ɳ ɒ ʔ ɒ d̪ ɒ h a b i j a"
+ },
+ "golden__v0_mood__s16": {
+  "dur": 3.99,
+  "f0": 129,
+  "whisper": "يا سلام عنز ذهبية",
+  "letters": "إِيا سَلام - عَن زذَهبِية",
+  "phon": "i j a s a l aː m a n z ð a h a b iː j a",
+  "allo": "iː j ʌ s ɛ l̪ ɪ h ɒ ð ɒ p i j æ"
+ },
+ "golden__v0_mood__s5": {
+  "dur": 2.25,
+  "f0": 274,
+  "whisper": "يا سلام عنز ذهبية",
+  "letters": "إِيا سَلام  - عانز ذهَبيّا",
+  "phon": "i a s a l aː m a z ð a h a b iː j a",
+  "allo": "iː s ʌ lʲ ɒ ʔ ɒ ð ɒ h ɒ b iː j a"
+ },
+ "golden__v0_mood__s6": {
+  "dur": 2.3,
+  "f0": 163,
+  "whisper": "يا سلام عنز ذهبية",
+  "letters": "يا سلام - عنز ذهبية",
+  "phon": "j aː s a l a m a ʔ a n s d a h a b iː j a",
+  "allo": "j a s ə lʲ a m f a ɳ ts ə æ b iː j ə"
+ },
+ "golden__v0_mood__s7": {
+  "dur": 2.31,
+  "f0": 296,
+  "whisper": "يا سلام عنز ذهبية",
+  "letters": "يا سَلام  - أَعَنز ذهبيّة بَرِع",
+  "phon": "aː s a l aː m z d h a b i j a p a r i",
+  "allo": "ə ʂ æ ð ʌ ɒ t ɪ x a b i j a t̪ a ɪ ð e"
+ },
+ "golden__v0_mood__s8": {
+  "dur": 2.18,
+  "f0": 252,
+  "whisper": "يا سلام عنز ذهبية",
+  "letters": "يا سَلام - أعَن زذهبيَّ",
+  "phon": "i s a l a m aː n z ð ə h a b iː j a",
+  "allo": "i ʂ ʌ lʲ ʌ ʔ ɒ n ð ɪ x ɒ b i a"
+ },
+ "golden__v0_mood__s9": {
+  "dur": 2.15,
+  "f0": 191,
+  "whisper": "يا سلام عنز ذهبية؟",
+  "letters": "هي سَلام عَنز ذهبيةً",
+  "phon": "j a s e l a m a n z ð a h a b i j a",
+  "allo": "i e ʂ ʌ lʲ a n ɒ ð ɒ x a b i j a"
+ },
+ "lose_2__v0_mood__s10": {
+  "dur": 3.95,
+  "f0": 342,
+  "whisper": "هالد. هالد.",
+  "letters": "هالد - هل",
+  "phon": "æ l ɪ d f ɛ l ʃ uː h",
+  "allo": "tʂ iː ʌ"
+ },
+ "lose_2__v0_mood__s11": {
+  "dur": 1.28,
+  "f0": 327,
+  "whisper": "هل أنزل؟",
+  "letters": "الْعَنْزَ",
+  "phon": "h aː a l a n z",
+  "allo": "ɒ"
+ },
+ "lose_2__v0_mood__s12": {
+  "dur": 0.57,
+  "f0": 335,
+  "whisper": "ألعنز",
+  "letters": "ها الْعَنْز",
+  "phon": "h ə l a n z",
+  "allo": "k͡p̚ ʌ l̪ a"
+ },
+ "lose_2__v0_mood__s13": {
+  "dur": 0.53,
+  "f0": 324,
+  "whisper": "أهنز",
+  "letters": "أحنز",
+  "phon": "h a n z",
+  "allo": ""
+ },
+ "lose_2__v0_mood__s14": {
+  "dur": 0.75,
+  "f0": 272,
+  "whisper": "ألانس",
+  "letters": "العَن",
+  "phon": "a l a n",
+  "allo": "ʔ l ɒ"
+ },
+ "lose_2__v0_mood__s15": {
+  "dur": 0.54,
+  "f0": 206,
+  "whisper": "قال عنز",
+  "letters": "ما الْعَنْز",
+  "phon": "a l a n z",
+  "allo": "ʔ ɒ lʲ ɒ"
+ },
+ "lose_2__v0_mood__s16": {
+  "dur": 1.75,
+  "f0": 136,
+  "whisper": "الـــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــ",
+  "letters": "ي أنز",
+  "phon": "iː ɹ ɛ n z",
+  "allo": "ʔ æ ʐ ɪ s̪"
+ },
+ "lose_2__v0_mood__s5": {
+  "dur": 0.75,
+  "f0": 278,
+  "whisper": "العنز",
+  "letters": "ا الْعَنْز",
+  "phon": "e l a n z",
+  "allo": "ð e lː ɳ"
+ },
+ "lose_2__v0_mood__s6": {
+  "dur": 0.93,
+  "f0": 228,
+  "whisper": "الأنز",
+  "letters": "الأن",
+  "phon": "a l a z",
+  "allo": "ɒ lʲ a ɳ"
+ },
+ "lose_2__v0_mood__s7": {
+  "dur": 0.74,
+  "f0": 353,
+  "whisper": "ألعنز",
+  "letters": "لْعَن",
+  "phon": "l aː n",
+  "allo": "f ɒ j l ɒ ɳ"
+ },
+ "lose_2__v0_mood__s8": {
+  "dur": 0.66,
+  "f0": 290,
+  "whisper": "ألعنز",
+  "letters": "ا الْعَنْجُ",
+  "phon": "l a n z",
+  "allo": "k͡p̚ ɨ l̪ a ɳ"
+ },
+ "lose_2__v0_mood__s9": {
+  "dur": 1.19,
+  "f0": 377,
+  "whisper": "ههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههذ",
+  "letters": "يالْعَنْز",
+  "phon": "a ɛ l a n z",
+  "allo": "j æ ɒ l a j tʰ"
+ }
+}
