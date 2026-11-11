@@ -1,0 +1,578 @@
+{
+"kid/pose_ball_arrives.png": {
+"width": 330,
+"height": 615,
+"pxPerUnit": 4,
+"pivot": {
+"x": 165,
+"y": 32
+}
+},
+"title/kid.png": {
+"width": 645,
+"height": 903,
+"pxPerUnit": 4,
+"pivot": {
+"x": 260,
+"y": 49
+}
+},
+"shop/icon_thobe_white.png": {
+"width": 241,
+"height": 267,
+"pxPerUnit": 4,
+"pivot": {
+"x": 120.5,
+"y": 133.5
+}
+},
+"shop/icon_thobe_sugar.png": {
+"width": 241,
+"height": 267,
+"pxPerUnit": 4,
+"pivot": {
+"x": 120.5,
+"y": 133.5
+}
+},
+"shop/icon_thobe_grey.png": {
+"width": 241,
+"height": 267,
+"pxPerUnit": 4,
+"pivot": {
+"x": 120.5,
+"y": 133.5
+}
+},
+"shop/icon_thobe_navy.png": {
+"width": 241,
+"height": 267,
+"pxPerUnit": 4,
+"pivot": {
+"x": 120.5,
+"y": 133.5
+}
+},
+"shop/icon_thobe_brown.png": {
+"width": 241,
+"height": 267,
+"pxPerUnit": 4,
+"pivot": {
+"x": 120.5,
+"y": 133.5
+}
+},
+"shop/icon_thobe_green.png": {
+"width": 241,
+"height": 267,
+"pxPerUnit": 4,
+"pivot": {
+"x": 120.5,
+"y": 133.5
+}
+},
+"shop/icon_head_none.png": {
+"width": 188,
+"height": 192,
+"pxPerUnit": 4,
+"pivot": {
+"x": 94,
+"y": 96
+}
+},
+"shop/icon_head_taqiyah.png": {
+"width": 188,
+"height": 201,
+"pxPerUnit": 4,
+"pivot": {
+"x": 94,
+"y": 100.5
+}
+},
+"shop/icon_head_shemagh.png": {
+"width": 218,
+"height": 249,
+"pxPerUnit": 4,
+"pivot": {
+"x": 109,
+"y": 124.5
+}
+},
+"shop/icon_head_shemagh_agal.png": {
+"width": 218,
+"height": 249,
+"pxPerUnit": 4,
+"pivot": {
+"x": 109,
+"y": 124.5
+}
+},
+"shop/icon_head_ghutra.png": {
+"width": 218,
+"height": 249,
+"pxPerUnit": 4,
+"pivot": {
+"x": 109,
+"y": 124.5
+}
+},
+"shop/icon_head_ghutra_agal.png": {
+"width": 218,
+"height": 249,
+"pxPerUnit": 4,
+"pivot": {
+"x": 109,
+"y": 124.5
+}
+},
+"shop/icon_glasses_none.png": {
+"width": 218,
+"height": 221,
+"pxPerUnit": 4,
+"pivot": {
+"x": 109,
+"y": 110.5
+}
+},
+"shop/icon_glasses_round.png": {
+"width": 218,
+"height": 221,
+"pxPerUnit": 4,
+"pivot": {
+"x": 109,
+"y": 110.5
+}
+},
+"shop/icon_glasses_sun.png": {
+"width": 218,
+"height": 221,
+"pxPerUnit": 4,
+"pivot": {
+"x": 109,
+"y": 110.5
+}
+},
+"shop/icon_glasses_colour.png": {
+"width": 218,
+"height": 221,
+"pxPerUnit": 4,
+"pivot": {
+"x": 109,
+"y": 110.5
+}
+},
+"shop/icon_glasses_stars.png": {
+"width": 218,
+"height": 221,
+"pxPerUnit": 4,
+"pivot": {
+"x": 109,
+"y": 110.5
+}
+},
+"shop/icon_hair_kadash.png": {
+"width": 188,
+"height": 192,
+"pxPerUnit": 4,
+"pivot": {
+"x": 94,
+"y": 96
+}
+},
+"shop/icon_hair_naem.png": {
+"width": 188,
+"height": 207,
+"pxPerUnit": 4,
+"pivot": {
+"x": 94,
+"y": 103.5
+}
+},
+"shop/icon_hair_spiky.png": {
+"width": 188,
+"height": 200,
+"pxPerUnit": 4,
+"pivot": {
+"x": 94,
+"y": 100
+}
+},
+"shop/icon_hair_marines.png": {
+"width": 188,
+"height": 170,
+"pxPerUnit": 4,
+"pivot": {
+"x": 94,
+"y": 85
+}
+},
+"shop/icon_hair_combed.png": {
+"width": 188,
+"height": 187,
+"pxPerUnit": 4,
+"pivot": {
+"x": 94,
+"y": 93.5
+}
+},
+"shop/icon_hair_captain.png": {
+"width": 188,
+"height": 206,
+"pxPerUnit": 4,
+"pivot": {
+"x": 94,
+"y": 103
+}
+},
+"shop/look_school.png": {
+"width": 334,
+"height": 646,
+"pxPerUnit": 4,
+"pivot": {
+"x": 165,
+"y": 37
+}
+},
+"shop/look_eid.png": {
+"width": 478,
+"height": 763,
+"pxPerUnit": 4,
+"pivot": {
+"x": 225,
+"y": 37
+}
+},
+"shop/look_winter.png": {
+"width": 388,
+"height": 683,
+"pxPerUnit": 4,
+"pivot": {
+"x": 195,
+"y": 37
+}
+},
+"shop/look_kashta.png": {
+"width": 332,
+"height": 682,
+"pxPerUnit": 4,
+"pivot": {
+"x": 166,
+"y": 37
+}
+},
+"shop/look_captain.png": {
+"width": 336,
+"height": 671,
+"pxPerUnit": 4,
+"pivot": {
+"x": 167,
+"y": 37
+}
+},
+"shop/look_national_day.png": {
+"width": 478,
+"height": 763,
+"pxPerUnit": 4,
+"pivot": {
+"x": 225,
+"y": 37
+}
+},
+"shop/parts/shadow.png": {
+"width": 768,
+"height": 1280,
+"pxPerUnit": 4,
+"pivot": {
+"x": 384,
+"y": 76
+}
+},
+"shop/parts/body_white.png": {
+"width": 768,
+"height": 1280,
+"pxPerUnit": 4,
+"pivot": {
+"x": 384,
+"y": 76
+}
+},
+"shop/parts/arm_front_white.png": {
+"width": 768,
+"height": 1280,
+"pxPerUnit": 4,
+"pivot": {
+"x": 384,
+"y": 76
+}
+},
+"shop/parts/body_sugar.png": {
+"width": 768,
+"height": 1280,
+"pxPerUnit": 4,
+"pivot": {
+"x": 384,
+"y": 76
+}
+},
+"shop/parts/arm_front_sugar.png": {
+"width": 768,
+"height": 1280,
+"pxPerUnit": 4,
+"pivot": {
+"x": 384,
+"y": 76
+}
+},
+"shop/parts/body_grey.png": {
+"width": 768,
+"height": 1280,
+"pxPerUnit": 4,
+"pivot": {
+"x": 384,
+"y": 76
+}
+},
+"shop/parts/arm_front_grey.png": {
+"width": 768,
+"height": 1280,
+"pxPerUnit": 4,
+"pivot": {
+"x": 384,
+"y": 76
+}
+},
+"shop/parts/body_navy.png": {
+"width": 768,
+"height": 1280,
+"pxPerUnit": 4,
+"pivot": {
+"x": 384,
+"y": 76
+}
+},
+"shop/parts/arm_front_navy.png": {
+"width": 768,
+"height": 1280,
+"pxPerUnit": 4,
+"pivot": {
+"x": 384,
+"y": 76
+}
+},
+"shop/parts/body_brown.png": {
+"width": 768,
+"height": 1280,
+"pxPerUnit": 4,
+"pivot": {
+"x": 384,
+"y": 76
+}
+},
+"shop/parts/arm_front_brown.png": {
+"width": 768,
+"height": 1280,
+"pxPerUnit": 4,
+"pivot": {
+"x": 384,
+"y": 76
+}
+},
+"shop/parts/body_green.png": {
+"width": 768,
+"height": 1280,
+"pxPerUnit": 4,
+"pivot": {
+"x": 384,
+"y": 76
+}
+},
+"shop/parts/arm_front_green.png": {
+"width": 768,
+"height": 1280,
+"pxPerUnit": 4,
+"pivot": {
+"x": 384,
+"y": 76
+}
+},
+"shop/parts/head_base.png": {
+"width": 768,
+"height": 1280,
+"pxPerUnit": 4,
+"pivot": {
+"x": 384,
+"y": 76
+}
+},
+"shop/parts/face_default.png": {
+"width": 768,
+"height": 1280,
+"pxPerUnit": 4,
+"pivot": {
+"x": 384,
+"y": 76
+}
+},
+"shop/parts/hair_kadash.png": {
+"width": 768,
+"height": 1280,
+"pxPerUnit": 4,
+"pivot": {
+"x": 384,
+"y": 76
+}
+},
+"shop/parts/hair_naem.png": {
+"width": 768,
+"height": 1280,
+"pxPerUnit": 4,
+"pivot": {
+"x": 384,
+"y": 76
+}
+},
+"shop/parts/hair_spiky.png": {
+"width": 768,
+"height": 1280,
+"pxPerUnit": 4,
+"pivot": {
+"x": 384,
+"y": 76
+}
+},
+"shop/parts/hair_marines.png": {
+"width": 768,
+"height": 1280,
+"pxPerUnit": 4,
+"pivot": {
+"x": 384,
+"y": 76
+}
+},
+"shop/parts/hair_combed.png": {
+"width": 768,
+"height": 1280,
+"pxPerUnit": 4,
+"pivot": {
+"x": 384,
+"y": 76
+}
+},
+"shop/parts/hair_captain.png": {
+"width": 768,
+"height": 1280,
+"pxPerUnit": 4,
+"pivot": {
+"x": 384,
+"y": 76
+}
+},
+"shop/parts/hair_fringe.png": {
+"width": 768,
+"height": 1280,
+"pxPerUnit": 4,
+"pivot": {
+"x": 384,
+"y": 76
+}
+},
+"shop/parts/accessory_bandaid.png": {
+"width": 768,
+"height": 1280,
+"pxPerUnit": 4,
+"pivot": {
+"x": 384,
+"y": 76
+}
+},
+"shop/parts/headwear_shemagh_back.png": {
+"width": 768,
+"height": 1280,
+"pxPerUnit": 4,
+"pivot": {
+"x": 384,
+"y": 76
+}
+},
+"shop/parts/headwear_shemagh_front.png": {
+"width": 768,
+"height": 1280,
+"pxPerUnit": 4,
+"pivot": {
+"x": 384,
+"y": 76
+}
+},
+"shop/parts/headwear_ghutra_back.png": {
+"width": 768,
+"height": 1280,
+"pxPerUnit": 4,
+"pivot": {
+"x": 384,
+"y": 76
+}
+},
+"shop/parts/headwear_ghutra_front.png": {
+"width": 768,
+"height": 1280,
+"pxPerUnit": 4,
+"pivot": {
+"x": 384,
+"y": 76
+}
+},
+"shop/parts/headwear_agal.png": {
+"width": 768,
+"height": 1280,
+"pxPerUnit": 4,
+"pivot": {
+"x": 384,
+"y": 76
+}
+},
+"shop/parts/headwear_taqiyah.png": {
+"width": 768,
+"height": 1280,
+"pxPerUnit": 4,
+"pivot": {
+"x": 384,
+"y": 76
+}
+},
+"shop/parts/glasses_round.png": {
+"width": 768,
+"height": 1280,
+"pxPerUnit": 4,
+"pivot": {
+"x": 384,
+"y": 76
+}
+},
+"shop/parts/glasses_sun.png": {
+"width": 768,
+"height": 1280,
+"pxPerUnit": 4,
+"pivot": {
+"x": 384,
+"y": 76
+}
+},
+"shop/parts/glasses_colour.png": {
+"width": 768,
+"height": 1280,
+"pxPerUnit": 4,
+"pivot": {
+"x": 384,
+"y": 76
+}
+},
+"shop/parts/glasses_stars.png": {
+"width": 768,
+"height": 1280,
+"pxPerUnit": 4,
+"pivot": {
+"x": 384,
+"y": 76
+}
+}
+}
