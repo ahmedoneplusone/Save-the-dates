@@ -1,0 +1,194 @@
+{
+ "t3_2__v0_mood__s1": {
+  "dur": 3.74,
+  "f0": 324,
+  "whisper": "وستورة تامس حلبة تامس با",
+  "letters": "أُسطور تامس حلب تانزب",
+  "phon": "u s t uː r a ts a m s h ɛ l b ɛ t a n z b a l x x a a a",
+  "allo": "uə s t uə ɾ ɒ tɕʰ ɒ m s̪ ɛ l̪ b̞ ɪ tʂ ʌ n b ɒ l̪"
+ },
+ "t3_2__v0_mood__s10": {
+  "dur": 2.24,
+  "f0": 334,
+  "whisper": "أسطورة؟ تراب تباليل؟",
+  "letters": "وُسطُورَة - فِوت بليلا",
+  "phon": "u s t u r a k v e l t b a l eː l ə n",
+  "allo": "m uː s t uə u r a f l ɔ ts ɯ b a iː"
+ },
+ "t3_2__v0_mood__s11": {
+  "dur": 0.65,
+  "f0": 246,
+  "whisper": "أسطورة",
+  "letters": "اُسْطُورَة",
+  "phon": "u s t uː r a",
+  "allo": "ʔ uə s t uə ɾ a"
+ },
+ "t3_2__v0_mood__s12": {
+  "dur": 1.17,
+  "f0": 246,
+  "whisper": "أسطورة",
+  "letters": "أُسْطُورًا",
+  "phon": "u s t u r a",
+  "allo": "ʔ u s t i ɾ a"
+ },
+ "t3_2__v0_mood__s2": {
+  "dur": 0.62,
+  "f0": 321,
+  "whisper": "مستورة",
+  "letters": "أُسْطُورَ",
+  "phon": "u s t u r a",
+  "allo": "ʔ uə ʂ t u ɾ a"
+ },
+ "t3_2__v0_mood__s3": {
+  "dur": 0.81,
+  "f0": 298,
+  "whisper": "أسطورة؟",
+  "letters": "أُسْطُورَ",
+  "phon": "u s t o r a",
+  "allo": "ʔ uə s t uə u ɾ a"
+ },
+ "t3_2__v0_mood__s4": {
+  "dur": 0.91,
+  "f0": 324,
+  "whisper": "أسطورة",
+  "letters": "إُسْطُورَة",
+  "phon": "u s t o r a",
+  "allo": "ʔ u s t o ɾ"
+ },
+ "t3_2__v0_mood__s5": {
+  "dur": 1.1,
+  "f0": 229,
+  "whisper": "أستورا",
+  "letters": "أُسطورا",
+  "phon": "u s t o r a",
+  "allo": "ɨ s u ɾ"
+ },
+ "t3_2__v0_mood__s6": {
+  "dur": 0.62,
+  "f0": 340,
+  "whisper": "أسطورة",
+  "letters": "أسطورة",
+  "phon": "u s t o r a",
+  "allo": "m uə s t u ɾ a"
+ },
+ "t3_2__v0_mood__s7": {
+  "dur": 0.75,
+  "f0": 300,
+  "whisper": "أسطورة",
+  "letters": "أُسْطُورَة",
+  "phon": "u s t o r a",
+  "allo": "u t ɪ ɾ ə"
+ },
+ "t3_2__v0_mood__s8": {
+  "dur": 0.69,
+  "f0": 334,
+  "whisper": "أسطورة",
+  "letters": "اُسْطُورَ",
+  "phon": "u s t o r a",
+  "allo": "uə s t u ɾ a s"
+ },
+ "t3_2__v0_mood__s9": {
+  "dur": 0.7,
+  "f0": 436,
+  "whisper": "أسطورة",
+  "letters": "مُسْطُورَة",
+  "phon": "u s t o r a",
+  "allo": "uə s t o ɾ a"
+ },
+ "t3_2__v1_mood__s1": {
+  "dur": 0.59,
+  "f0": 338,
+  "whisper": "أستورا",
+  "letters": "اُسْطُورَ",
+  "phon": "u s t o r a",
+  "allo": "ʔ uə s t uə ɾ a"
+ },
+ "t3_2__v1_mood__s10": {
+  "dur": 0.73,
+  "f0": 313,
+  "whisper": "أسترى",
+  "letters": "وُسْتُرا",
+  "phon": "h u s t u r a",
+  "allo": "ʔ uː ʂ t u ɾ ɒ ð"
+ },
+ "t3_2__v1_mood__s11": {
+  "dur": 0.7,
+  "f0": 252,
+  "whisper": "أسطورة",
+  "letters": "اُسْطُورَة",
+  "phon": "u s t u r a",
+  "allo": "ʔ uə s t u ɾ a"
+ },
+ "t3_2__v1_mood__s12": {
+  "dur": 1.21,
+  "f0": 246,
+  "whisper": "أسطورة",
+  "letters": "أُسْطُورَا",
+  "phon": "u s t r a",
+  "allo": "ʔ u s t uː ɾ ʌ"
+ },
+ "t3_2__v1_mood__s2": {
+  "dur": 0.64,
+  "f0": 200,
+  "whisper": "أسطورة",
+  "letters": "أُسْتُورَ",
+  "phon": "s t uː r a",
+  "allo": "uː tʂ uə ɾ a"
+ },
+ "t3_2__v1_mood__s3": {
+  "dur": 0.83,
+  "f0": 281,
+  "whisper": "أسطورة؟",
+  "letters": "أُسْطُورَ",
+  "phon": "u s t o r a",
+  "allo": "ʔ uə s t uə u n a"
+ },
+ "t3_2__v1_mood__s4": {
+  "dur": 0.8,
+  "f0": 406,
+  "whisper": "اسطورك",
+  "letters": "ليسطرَكَ",
+  "phon": "iː s t oː r k a",
+  "allo": "o l̪ t͡ɕ a"
+ },
+ "t3_2__v1_mood__s5": {
+  "dur": 1.03,
+  "f0": 183,
+  "whisper": "أسطورة",
+  "letters": "تُسطُورا",
+  "phon": "o s t o r a",
+  "allo": "ɨ"
+ },
+ "t3_2__v1_mood__s6": {
+  "dur": 0.62,
+  "f0": 374,
+  "whisper": "أسطورة",
+  "letters": "تُسْطورَة",
+  "phon": "a s t o r a",
+  "allo": "uə t ɨ"
+ },
+ "t3_2__v1_mood__s7": {
+  "dur": 0.76,
+  "f0": 289,
+  "whisper": "أسترى",
+  "letters": "اسْطورة",
+  "phon": "u s t o r a",
+  "allo": "o s t o ɾ o"
+ },
+ "t3_2__v1_mood__s8": {
+  "dur": 0.71,
+  "f0": 360,
+  "whisper": "أسطورة",
+  "letters": "اُسْطُورَة",
+  "phon": "u s t o r a",
+  "allo": "ʔ uə s t o ɾ a"
+ },
+ "t3_2__v1_mood__s9": {
+  "dur": 0.7,
+  "f0": 436,
+  "whisper": "بس طورة",
+  "letters": "مُسْطُورَة",
+  "phon": "o s t o r a",
+  "allo": "s t u ɾ a"
+ }
+}
