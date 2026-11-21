@@ -73,6 +73,7 @@ jobs:
           shasum -a 256 SaveTheDates.ipa
 
       - name: Keep the .ipa as a run artifact
+        continue-on-error: true   # a full artifact quota must not block the pre-release delivery below
         uses: actions/upload-artifact@v4
         with:
           name: SaveTheDates-ipa
