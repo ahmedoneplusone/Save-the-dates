@@ -23,10 +23,7 @@ namespace Alhaq.Game.Play
             public float lineWidth;       // board units
             public Vector2 tipA, tipB;    // where the bands or the string meet the piece (board units from the grip, unrotated, y up)
             public bool glow;             // the neon one: the bands glow
-            public bool fan, top;         // her tools (update 1.7): المهفّة (a flap sends the حصاة) and الخذروف (a wound-up spin flings it); both bandless
-            public string note = "";      // her tools: the line under them in the shop
             public string sound = "sling";   // what a shot sounds like
-            public bool NoBands => fan || top;
         }
 
         static readonly Dictionary<string, Kit> _weapons = new Dictionary<string, Kit>();
@@ -64,25 +61,6 @@ namespace Alhaq.Game.Play
             Bow("bow_crescent", "#FFFFFF", 3.85f, 19.2f);
             Bow("bow_falcon", "#E6B422", 4.8f, 18.85f);
             Bow("bow_warrior", "#F4ECDC", 2.7f, 16.15f);
-            // رؤيا's tools (update 1.7, Tools/roya/weapons.py): the woven palm-frond fan held up like the fork, which flaps
-            // the حصاة away on a gust (her نبّاطة), and the خذروف, a spinning top she winds up and flings (her bow-slot weapon)
-            _weapons["rw_fan"] = new Kit
-            {
-                id = "rw_fan", piece = "weapons/fork_rw_fan", worn = "weapons/pouch_roya", line = new Color(0, 0, 0, 0), lineWidth = 0f,
-                tipA = new Vector2(-6f, 18.4f), tipB = new Vector2(6f, 18.4f), fan = true, sound = "fan_whoosh",
-                note = "تهفّ بالمهفّة وتطيّر الحصاة مع الهوا",
-            };
-            // the خذروف sits in the bow slot (so the weapon button cycles مهفّة → خذروف → كورة) but is no bow: no arrows, no
-            // quiver, no bow boosts. She winds its string round it and throws it; the top itself flies (ammo.top, upright,
-            // with wind round its waist in BallsView) and the string stays in her hand
-            _weapons["rw_top"] = new Kit
-            {
-                // thrown by its string (WeaponRig.TopThrow): the string is the line, and it stays in her hand
-                id = "rw_top", piece = "weapons/fork_rw_top", worn = "weapons/pouch_roya", line = Art.Hex("#D9B25E"), lineWidth = 1.7f,
-                tipA = new Vector2(-6f, 18.4f), tipB = new Vector2(6f, 18.4f), top = true, sound = "top_whirl",
-                note = "تلفّ الخيط على الخذروف وترميه، يطير وهو يدوّر",
-            };
-
             // the حصى: the streak behind each shot and the particles it sheds
             Add("rk_plain", "#FFFFFF99", "#FFFFFF00", P(Emit.Puff, "#E7DCC8", "#D8CCB6", 26f, 7f, 0.45f, 6f, 4f, 0f, true));
             Add("rk_sand", "#E8C68AAA", "#E8C68A00", P(Emit.Puff, "#E8C68A", "#D9B06A", 14f, 8f, 0.55f, 10f, 3f, 0f, true), P(Emit.Dot, "#A8742F", "#C9944A", 7f, 2.2f, 0.5f, 18f, -6f));
@@ -132,7 +110,7 @@ namespace Alhaq.Game.Play
 
         public sealed class Ammo
         {
-            public string id, rock, arrow, top;    // the same حصى style as a stone (نبّاطة/مهفّة), an arrow (قوس), a spinning top (خذروف)
+            public string id, rock, arrow;         // the same حصى style as a stone (نبّاطة) and an arrow (قوس)
             public Color trailA, trailB;           // the streak behind the shot, from its head to its tail
             public float trailWidth = 0.85f;       // as a share of the shot's width
             public bool rainbow;                   // the streak is a rainbow ribbon
@@ -146,22 +124,22 @@ namespace Alhaq.Game.Play
         static void Add(string id, string trailA, string trailB, Particles p1, Particles p2 = default, float width = 0.85f, bool rainbow = false) =>
             _ammo[id] = new Ammo
             {
-                id = id, rock = "ammo/rock_" + id.Substring(3), arrow = "ammo/arrow_" + id.Substring(3), top = "ammo/top_" + id.Substring(3),
+                id = id, rock = "ammo/rock_" + id.Substring(3), arrow = "ammo/arrow_" + id.Substring(3),
                 trailA = Art.Hex(trailA), trailB = Art.Hex(trailB), trailWidth = width, rainbow = rainbow, p1 = p1, p2 = p2,
             };
 
         public static Ammo GetAmmo(string id) => id != null && _ammo.TryGetValue(id, out var a) ? a : _ammo[Looks.DefaultAmmo];
 
         /// <summary>What a weapon shoots: a special shot keeps its own look, otherwise the حصى style picked (each weapon then
-        /// draws it in its own form — stone, arrow or spinning top — at render time).</summary>
+        /// draws it in its own form, stone or arrow, at render time).</summary>
         public static Ammo AmmoFor(string weaponId, Gear gear, string ammoId)
         {
             var kit = Get(weaponId);
             return Special(gear, kit.bow) ?? GetAmmo(ammoId);
         }
 
-        /// <summary>The sprite the حصى style takes for a weapon: an arrow for a bow, a spinning top for the خذروف, else a stone.</summary>
-        public static string ShotSprite(Ammo ammo, Kit kit) => kit.bow ? ammo.arrow : kit.top ? ammo.top : ammo.rock;
+        /// <summary>The sprite the حصى style takes for a weapon: an arrow for a bow, else a stone.</summary>
+        public static string ShotSprite(Ammo ammo, Kit kit) => kit.bow ? ammo.arrow : ammo.rock;
 
         /// <summary>
         /// The ember and the rocket keep their own looks with any weapon (the look is what they do) and their own trail. The
@@ -177,15 +155,6 @@ namespace Alhaq.Game.Play
                 case Gear.Rocket:
                     return new Ammo { id = "rocket", rock = "gear/rocket_rock", arrow = "gear/rocket_arrow", trailA = Art.Hex("#FFD27ADD"), trailB = Art.Hex("#FF7A1A00"), trailWidth = 0.7f,
                                       p1 = P(Emit.Puff, "#E0E0E8", "#C8CAD6", 9f, 8f, 0.5f, 6f, 4f, 0f, true), p2 = P(Emit.Flame, "#FFFFFF", "#FFE0B0", 12f, 8f, 0.18f, 3f) };
-                case Gear.Candy:
-                    return new Ammo { id = "candy", rock = "gear/candy_rock", arrow = "gear/candy_arrow", trailA = Art.Hex("#FF8FB8BB"), trailB = Art.Hex("#FFC93C00"), trailWidth = 0.7f,
-                                      p1 = P(Emit.Dot, "#FF5FA2", "#FFC93C", 9f, 2.4f, 0.5f, 18f, -6f), p2 = P(Emit.Star, "#FFFFFF", "#FFE29A", 20f, 5f, 0.5f, 8f) };
-                case Gear.Henna:
-                    return new Ammo { id = "henna", rock = "gear/henna_rock", arrow = "gear/henna_arrow", trailA = Art.Hex("#C0583ACC"), trailB = Art.Hex("#7A2A1400"), trailWidth = 0.75f,
-                                      p1 = P(Emit.Petal, "#FFF1E0", "#F2C9A0", 16f, 6f, 0.7f, 10f, -4f, 160f) };
-                case Gear.Incense:
-                    return new Ammo { id = "incense", rock = "gear/incense_rock", arrow = "gear/incense_arrow", trailA = Art.Hex("#B9AECB88"), trailB = Art.Hex("#9C8AB400"), trailWidth = 0.9f,
-                                      p1 = P(Emit.Wisp, "#C9BCD8", "#E6DDF0", 8f, 10f, 1.0f, 6f, 16f, 60f, true), p2 = P(Emit.Dot, "#FF8A2E", "#FFE0A0", 14f, 2f, 0.4f, 10f, 6f) };
                 case Gear.Top:
                     return new Ammo { id = "top", rock = "gear/top_rock", arrow = "gear/top_arrow", trailA = Art.Hex("#FFFFFFAA"), trailB = Art.Hex("#F0C27A00"), trailWidth = 0.8f,
                                       p1 = P(Emit.Ring, "#FFFFFF", "#F0C27A", 18f, 7f, 0.4f, 4f) };

@@ -278,20 +278,15 @@ namespace Alhaq.Game.UI
         }
 
         /// <summary>A boost's picture for the weapon it goes with (the boot and the bag of balls are the football's).</summary>
-        public static string BoostSprite(Alhaq.Core.Boost b, Alhaq.Core.Weapon w, Alhaq.Core.Hero h = Alhaq.Core.Hero.Hamoudi)
+        public static string BoostSprite(Alhaq.Core.Boost b, Alhaq.Core.Weapon w)
         {
             if (w == Alhaq.Core.Weapon.Ball || b == Alhaq.Core.Boost.Sunglasses) return BoostSprite(b);
             bool bow = w == Alhaq.Core.Weapon.Bow;
-            if (h == Alhaq.Core.Hero.Roya)   // her مهفّة and خذروف: no bands, no bowstring, no quiver
-            {
-                if (b == Alhaq.Core.Boost.Boots) return bow ? "gear/boost_top_string" : "gear/boost_fan_gold";
-                return bow ? "gear/boost_top_bag" : "gear/boost_pebble_bag";
-            }
             if (b == Alhaq.Core.Boost.Boots) return bow ? "gear/boost_string" : "gear/boost_band";
             return bow ? "gear/boost_quiver" : "gear/boost_pebble_bag";
         }
 
-        public static string BoostSprite(Alhaq.Core.Boost b, Alhaq.Core.Profile p) => BoostSprite(b, p.weapon, p.hero);
+        public static string BoostSprite(Alhaq.Core.Boost b, Alhaq.Core.Profile p) => BoostSprite(b, p.weapon);
 
         public static string BoostSprite(Alhaq.Core.Boost b)
         {
@@ -316,9 +311,6 @@ namespace Alhaq.Game.UI
                 case Alhaq.Core.Gear.Twin: return bow ? "gear/twin_arrow" : "gear/twin_rock";
                 case Alhaq.Core.Gear.Ember: return bow ? "gear/ember_arrow" : "gear/ember_rock";
                 case Alhaq.Core.Gear.Rocket: return bow ? "gear/rocket_arrow" : "gear/rocket_rock";
-                case Alhaq.Core.Gear.Candy: return bow ? "gear/candy_arrow" : "gear/candy_rock";
-                case Alhaq.Core.Gear.Henna: return bow ? "gear/henna_arrow" : "gear/henna_rock";
-                case Alhaq.Core.Gear.Incense: return bow ? "gear/incense_arrow" : "gear/incense_rock";
                 case Alhaq.Core.Gear.Top: return bow ? "gear/top_arrow" : "gear/top_rock";
                 default: return Alhaq.Core.Looks.WeaponIcon(weaponId);
             }
@@ -332,9 +324,6 @@ namespace Alhaq.Game.UI
                 case Alhaq.Core.Gear.Twin: return "gear/twin_ball";
                 case Alhaq.Core.Gear.Ember: return "gear/ember_ball";
                 case Alhaq.Core.Gear.Rocket: return "gear/rocket_ball";
-                case Alhaq.Core.Gear.Candy: return "gear/candy_ball";
-                case Alhaq.Core.Gear.Henna: return "gear/henna_ball";
-                case Alhaq.Core.Gear.Incense: return "gear/incense_ball";
                 case Alhaq.Core.Gear.Top: return "gear/top_ball";
                 default: return "gear/football";
             }

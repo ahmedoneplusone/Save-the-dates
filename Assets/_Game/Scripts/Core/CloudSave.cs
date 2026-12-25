@@ -97,7 +97,7 @@ namespace Alhaq.Core
                 local.thobe = cloud.thobe; local.head = cloud.head; local.glasses = cloud.glasses; local.hair = cloud.hair;
                 local.ball = cloud.ball; local.sling = cloud.sling; local.bow = cloud.bow; local.ammo = cloud.ammo;
                 local.hero = cloud.hero;
-                local.rDress = cloud.rDress; local.rHead = cloud.rHead; local.rGlasses = cloud.rGlasses; local.rHair = cloud.rHair; local.rWeapon = cloud.rWeapon;
+                local.rDress = cloud.rDress; local.rHead = cloud.rHead; local.rGlasses = cloud.rGlasses; local.rHair = cloud.rHair;
                 local.savedAt = cloud.savedAt;
             }
             local.version = Math.Max(local.version, cloud.version);

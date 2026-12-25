@@ -251,7 +251,6 @@ namespace Alhaq.Core
         {
             Accumulator = 0;
             Sim.BurnEmbers();                                       // كورة الجمر marks burn before the goal check
-            Sim.ApplyHenna();                                       // نقش الحناء rows too
             int shotBreaks = Sim.Breaks, shotHits = Sim.BlockHits;
             Fold();
             Grown.Clear();

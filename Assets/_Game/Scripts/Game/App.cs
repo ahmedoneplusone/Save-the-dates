@@ -481,7 +481,7 @@ namespace Alhaq.Game
                     week = w;
                     extra = w.prize;
                 }
-                Gear? gear = !special && r.firstClear && L.id > before ? Progress.GearUnlockedBy(L.id, Profile.hero) : null;
+                Gear? gear = !special && r.firstClear && L.id > before ? Progress.GearUnlockedBy(L.id) : null;
                 if (gear == Gear.Football) gear = null;          // the football arrives with its own scene at level 4
                 // the map plays this win out next time it shows: new stars fly up, a first clear moves the kid on
                 if (!special && (loop.Stars > r.oldStars || r.firstClear))

@@ -33,7 +33,7 @@ namespace Alhaq.Game.UI.Screens
         static readonly string[] ShelfEn = { "Thobes", "Headwear", "Glasses", "Hair", "Balls", "Slingshots", "Stones", "Bows" };   // the shelves' names in English (Looks.ShelfNames)
         static readonly Shelf[] LookShelves = { Shelf.Thobe, Shelf.Head, Shelf.Glasses, Shelf.Hair };
         static readonly Shelf[] ArmsShelves = { Shelf.Weapon, Shelf.Bow, Shelf.Ammo, Shelf.Ball };   // right to left: the نبّاطات, the bows, the حصى both of them shoot, the balls
-        static readonly string[] ShelfEnRoya = { "Dresses", "Head", "Glasses", "Hair", "Balls", "Fans", "Stones", "Tops" };
+        static readonly string[] ShelfEnRoya = { "Dresses", "Head", "Glasses", "Hair", "Balls", "Slingshots", "Stones", "Bows" };
         Hero Kid => _app.Profile.hero;
         string ShelfName(Shelf s) => Loc.En ? (Kid == Hero.Roya ? ShelfEnRoya : ShelfEn)[(int)s] : Looks.ShelfName(s, Kid);
         readonly Label[] _shelfLabels = new Label[4], _armsLabels = new Label[4];
@@ -57,7 +57,7 @@ namespace Alhaq.Game.UI.Screens
 
         static string IconPath(Look look)
         {
-            if (look.hero == Hero.Roya && (look.shelf == Shelf.Thobe || look.shelf == Shelf.Hair)) return "shop/icon_" + look.id;
+            if (look.hero == Hero.Roya && look.shelf == Shelf.Thobe) return "shop/icon_" + look.id;
             if (look.shelf == Shelf.Ball) return BallsView.SkinSprite(look.id);
             if (Looks.IsWeaponShelf(look.shelf)) return Looks.WeaponIcon(look.id);
             if (look.shelf == Shelf.Ammo) return WeaponLooks.GetAmmo(look.id).rock;
@@ -378,7 +378,7 @@ namespace Alhaq.Game.UI.Screens
             for (int i = 0; i < ArmsShelves.Length; i++)
             {
                 _armsLabels[i].text = ShelfName(ArmsShelves[i]);
-                _armsTabs[i].style.display = DisplayStyle.Flex;   // both have a bow-slot weapon now (his قوس, her خذروف)
+                _armsTabs[i].style.display = DisplayStyle.Flex;
             }
         }
 
@@ -481,7 +481,8 @@ namespace Alhaq.Game.UI.Screens
                     default:            head = new KidHead(bare, look.id, 64, dress); break;   // haircut
                 }
                 head.style.position = Position.Absolute;
-                head.style.top = 6; head.style.left = 20;
+                head.style.top = roya ? 3 : 6;
+                head.style.left = roya ? (104 - KidHead.RoyaW) / 2f : 20;
                 t.Add(head);
             }
             else if (icon != null)
@@ -522,7 +523,16 @@ namespace Alhaq.Game.UI.Screens
             var t = El.Box("tile", _outfits);
             t.style.width = 110; t.style.height = 150;
             t.EnableInClassList("tile-selected", _tryingOutfit == o);
-            if (OutfitArt.TryGetValue(o.id, out var art) || o.hero == Hero.Roya && (art = "look_" + o.id) != null)
+            if (o.hero == Hero.Roya)
+            {
+                // her ready look, worn: the same layers as the mirror, so nothing is cut at a picture's edge
+                var kid = new KidPortrait(60f);
+                kid.Dress(o.thobe, o.head, o.glasses, o.hair);
+                kid.style.position = Position.Absolute;
+                kid.style.top = 5; kid.style.left = 25;
+                t.Add(kid);
+            }
+            else if (OutfitArt.TryGetValue(o.id, out var art))
             {
                 var img = El.Img("shop/" + art, t, 70);
                 img.style.position = Position.Absolute;
@@ -581,7 +591,7 @@ namespace Alhaq.Game.UI.Screens
             El.SetCoins(_coins, p.coins);
             KidTabs();
             for (int i = 0; i < ArmsShelves.Length; i++) _armsTabs[i].EnableInClassList("tab-on", ArmsShelves[i] == _armsShelf);
-            // none yet: the bow slot opens on the first one (his قوس or her خذروف), to try on and buy
+            // no bow yet: the shelf opens on the first one, to try on and buy
             if (_armsShelf == Shelf.Bow && _trying == null && !p.HasBow) _trying = Looks.OnShelf(Shelf.Bow, Kid)[0];
             // the stage shows the piece being tried, or what he has now
             bool arms = Looks.IsWeaponShelf(_armsShelf);
@@ -601,17 +611,14 @@ namespace Alhaq.Game.UI.Screens
             {
                 SetStage(_armsWeapon, Looks.WeaponIcon(weapon));
                 SetStage(_armsBag, WeaponLooks.Get(weapon).worn);
-                _armsNote.text = bow ? Loc.T("مع جعبتها: السهام ترجع لها لحالها") : Looks.IsRoya(weapon) ? Loc.T(WeaponLooks.Get(weapon).note)
-                               : Loc.T("مع مخباتها: الحصى يرجع لها");
+                _armsNote.text = bow ? Loc.T("مع جعبتها: السهام ترجع لها لحالها") : Loc.T("مع مخباتها: الحصى يرجع لها");
             }
             else if (_armsShelf == Shelf.Ammo)
             {
                 var a = WeaponLooks.GetAmmo(ammo);
                 SetStage(_armsStrip, "ammo/strip_" + ammo.Substring(3));
-                // what this حصى turns into with the bow-slot weapon: his arrows, or her خذاريف (she has no bow)
-                bool roya = Kid == Hero.Roya;
-                SetStage(_armsArrow, roya ? a.top : a.arrow);
-                _armsNote.text = roya ? Loc.T("مع الخذروف تصير خذاريف بنفس اللون") : Loc.T("بالقوس تصير سهام بنفس الشكل");
+                SetStage(_armsArrow, a.arrow);              // what this حصى turns into with a bow
+                _armsNote.text = Loc.T("بالقوس تصير سهام بنفس الشكل");
             }
             else SetStage(_armsStrip, "ammo/ballstrip_" + (ball.StartsWith("ball_") ? ball.Substring(5) : "classic"));
             if (_trying != null)
@@ -674,10 +681,10 @@ namespace Alhaq.Game.UI.Screens
             }
             // the special shots: each opens after a boss, then a level played with one uses one
             Header(scroll, Loc.T("الذخيرة الخاصة"), Loc.T("تختارها من بطاقة المستوى، وكل مستوى ياخذ وحدة"));
-            foreach (var g in Progress.SpecialsFor(Kid))
+            foreach (var g in Progress.Specials)
             {
                 var shot = g;
-                Row(scroll, El.ShotSprite(shot, p.weapon, p), Progress.GearName(shot, p.weapon, p.hero), Progress.GearHelp(shot), Progress.SpecialsLeft(p, shot),
+                Row(scroll, El.ShotSprite(shot, p.weapon, p), Progress.GearName(shot, p.weapon), Progress.GearHelp(shot), Progress.SpecialsLeft(p, shot),
                     Progress.Price(shot), Progress.GearOpen(p, shot), Loc.T("تفتح في ") + Ar.Level(GearRules.UnlockLevel(shot)), () => Progress.Buy(p, shot));
             }
             var note = El.Text(Loc.T("كل شي بالتمر اللي تلقطه وأنت تلعب، وما فيه شراء بفلوس"), "muted", null, 12);

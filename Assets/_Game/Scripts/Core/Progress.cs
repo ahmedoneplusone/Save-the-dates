@@ -59,45 +59,38 @@ namespace Alhaq.Core
 
         public static readonly string[] ItemNames = { "هزّ النخلة", "فزعة", "النعال", "حبحبة" };          // by Item
         public static readonly string[] BoostNames = { "الجزمة الذهبية", "النظارة الشمسية", "كيس الكور" }; // by Boost, with the football
-        public static readonly string[] GearNames = { "النبّاطة", "الكورة", "كورة التوأم", "كورة الجمر", "الكورة الصاروخية",
-                                                      "حفنة القرقيعان", "نقش الحناء", "المبخرة", "الدوّامة" }; // by Gear, with the football
+        public static readonly string[] GearNames = { "النبّاطة", "الكورة", "كورة التوأم", "كورة الجمر", "الكورة الصاروخية", "الدوّامة" }; // by Gear, with the football
 
         public static readonly string[] WeaponNames = { "النبّاطة", "الكورة", "القوس" };   // by Weapon
 
         public static string WeaponName(Weapon w) => WeaponNames[(int)w];
 
         /// <summary>A shot's name for the weapon it leaves (the نبّاطة, the bow or the football).</summary>
-        public static string GearName(Gear g, Weapon w, Hero h = Hero.Hamoudi)
+        public static string GearName(Gear g, Weapon w)
         {
             if (w == Weapon.Ball && g != Gear.Pebbles) return GearNames[(int)g];
             bool bow = w == Weapon.Bow && g != Gear.Pebbles;      // the pebble levels are always the نبّاطة
-            if (bow && h == Hero.Roya && g == Gear.Football) return "الخذاريف";   // her bow slot is the خذروف, not a bow
             switch (g)
             {
                 case Gear.Twin: return bow ? "سهم التوأم" : "حصاة التوأم";
                 case Gear.Ember: return bow ? "السهم الناري" : "الجمرة";
                 case Gear.Rocket: return bow ? "السهم الصاروخي" : "الحصاة الصاروخية";
-                case Gear.Candy: case Gear.Henna: case Gear.Incense: case Gear.Top: return GearNames[(int)g];   // her shots and the top keep their names
+                case Gear.Top: return GearNames[(int)g];   // the top keeps its name
                 default: return bow ? "السهام" : "الحصى";
             }
         }
 
         /// <summary>A boost's name for the weapon it goes with: the boot and the bag of balls are the football's.</summary>
-        public static string BoostName(Boost b, Weapon w, Hero h = Hero.Hamoudi)
+        public static string BoostName(Boost b, Weapon w)
         {
             if (w == Weapon.Ball || b == Boost.Sunglasses) return BoostNames[(int)b];
             bool bow = w == Weapon.Bow;
-            if (h == Hero.Roya)       // her مهفّة throws حصى; her bow slot is the خذروف (no bowstring, no quiver)
-            {
-                if (b == Boost.Boots) return bow ? "الخيط الذهبي" : "المهفّة الذهبية";
-                return bow ? "كيس الخذاريف" : "كيس الحصى";
-            }
             if (b == Boost.Boots) return bow ? "الوتر الذهبي" : "المطّاط الذهبي";
             return bow ? "جعبة السهام" : "كيس الحصى";
         }
 
         /// <summary>A boost's name for the weapon the player last picked (outside a level: the shop, gifts, chests).</summary>
-        public static string BoostName(Boost b, Profile p) => BoostName(b, p.weapon, p.hero);
+        public static string BoostName(Boost b, Profile p) => BoostName(b, p.weapon);
 
         public static string ItemHelp(Item i)
         {
@@ -112,16 +105,16 @@ namespace Alhaq.Core
 
         public static string BoostHelp(Boost b) => BoostHelp(b, Weapon.Ball);
 
-        public static string BoostHelp(Boost b, Profile p) => BoostHelp(b, p.weapon, p.hero);
+        public static string BoostHelp(Boost b, Profile p) => BoostHelp(b, p.weapon);
 
-        public static string BoostHelp(Boost b, Weapon w, Hero h = Hero.Hamoudi)
+        public static string BoostHelp(Boost b, Weapon w)
         {
-            bool ball = w == Weapon.Ball, bow = w == Weapon.Bow, top = bow && h == Hero.Roya;
+            bool ball = w == Weapon.Ball, bow = w == Weapon.Bow;
             switch (b)
             {
-                case Boost.Boots: return Loc.T(ball ? "كل كورة تضرب ضربتين" : top ? "كل خذروف يضرب ضربتين" : bow ? "كل سهم يضرب ضربتين" : "كل حصاة تضرب ضربتين");
+                case Boost.Boots: return Loc.T(ball ? "كل كورة تضرب ضربتين" : bow ? "كل سهم يضرب ضربتين" : "كل حصاة تضرب ضربتين");
                 case Boost.Sunglasses: return Loc.T("الخط يوريك الارتداد الثاني");
-                default: return Loc.T(ball ? "+٣ كور من البداية" : top ? "+٣ خذاريف من البداية" : bow ? "+٣ سهام من البداية" : "+٣ حصى من البداية");
+                default: return Loc.T(ball ? "+٣ كور من البداية" : bow ? "+٣ سهام من البداية" : "+٣ حصى من البداية");
             }
         }
 
@@ -133,9 +126,6 @@ namespace Alhaq.Core
                 case Gear.Football: return Loc.T("كل ضربة تنقص ١");
                 case Gear.Twin: return Loc.T("تنقسم ثنتين أول ما تضرب");
                 case Gear.Ember: return Loc.T("كل تمرة تلمسها تنقص ١ زيادة آخر الدور");
-                case Gear.Candy: return Loc.T("تطلع ثلاث حلاوات، كل وحدة تضرب أول تمرة وتتفتت");
-                case Gear.Henna: return Loc.T("تنقش كل تمرة تلمسها، وآخر الدور كل صف منقوش ينقص ١");
-                case Gear.Incense: return Loc.T("دخانها يطلع فوق أول تمرة تضربها: كل اللي فوقها ينقص ١");
                 case Gear.Top: return Loc.T("تدوّر عند أول تمرة تضربها: كل اللي حولها ينقص ١");
                 default: return Loc.T("تخترق أول تمرة تضربها");
             }
@@ -182,7 +172,7 @@ namespace Alhaq.Core
         public static Gear GearFor(Profile p, int levelId)
         {
             var g = GearRules.Resolve(levelId, p.gear, HighestBeaten(p));
-            return IsSpecial(g) && (SpecialsLeft(p, g) <= 0 || !SpecialFor(g, p.hero)) ? Gear.Football : g;
+            return IsSpecial(g) && SpecialsLeft(p, g) <= 0 ? Gear.Football : g;
         }
 
         // ------------------------------------------------------------------ special shots: a stock, like Piffle's super balls
@@ -191,19 +181,8 @@ namespace Alhaq.Core
         // would ever pick the plain one again (the developer's phone test of 1.4.0, 14 November 2026).
 
         /// <summary>The special shots, in the order of their stock in Profile.specials.</summary>
-        public static readonly Gear[] Specials = { Gear.Twin, Gear.Ember, Gear.Rocket, Gear.Candy, Gear.Henna, Gear.Incense, Gear.Top };
+        public static readonly Gear[] Specials = { Gear.Twin, Gear.Ember, Gear.Rocket, Gear.Top };
 
-        /// <summary>Whose special shot it is: his three, her three (update 1.7), and الدوّامة for both.</summary>
-        public static bool SpecialFor(Gear g, Hero h) =>
-            g == Gear.Top || (h == Hero.Roya ? g == Gear.Candy || g == Gear.Henna || g == Gear.Incense : g == Gear.Twin || g == Gear.Ember || g == Gear.Rocket);
-
-        /// <summary>The special shots of the kid being played, in their order.</summary>
-        public static List<Gear> SpecialsFor(Hero h)
-        {
-            var l = new List<Gear>();
-            foreach (var g in Specials) if (SpecialFor(g, h)) l.Add(g);
-            return l;
-        }
         public const int SpecialPrice = 300;
 
         public static bool IsSpecial(Gear g) => g >= Gear.Twin && g <= Gear.Top;
@@ -214,7 +193,7 @@ namespace Alhaq.Core
         public static List<Gear> OpenSpecials(Profile p)
         {
             var l = new List<Gear>();
-            foreach (var g in Specials) if (SpecialFor(g, p.hero) && GearOpen(p, g)) l.Add(g);
+            foreach (var g in Specials) if (GearOpen(p, g)) l.Add(g);
             return l;
         }
 
@@ -251,11 +230,10 @@ namespace Alhaq.Core
             return given;
         }
 
-        /// <summary>Gear that opens when this level is beaten (shown as a new-ball card): the shot of the kid being played.</summary>
-        public static Gear? GearUnlockedBy(int beatenLevel, Hero h = Hero.Hamoudi)
+        /// <summary>Gear that opens when this level is beaten (shown as a new-ball card).</summary>
+        public static Gear? GearUnlockedBy(int beatenLevel)
         {
-            var list = h == Hero.Roya ? new[] { Gear.Football, Gear.Candy, Gear.Henna, Gear.Incense, Gear.Top } : new[] { Gear.Football, Gear.Twin, Gear.Ember, Gear.Rocket, Gear.Top };
-            foreach (Gear g in list)
+            foreach (Gear g in new[] { Gear.Football, Gear.Twin, Gear.Ember, Gear.Rocket, Gear.Top })
                 if (GearRules.UnlockLevel(g) == beatenLevel + 1) return g;
             return null;
         }

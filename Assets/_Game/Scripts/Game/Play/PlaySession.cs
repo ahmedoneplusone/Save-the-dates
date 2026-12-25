@@ -279,9 +279,8 @@ namespace Alhaq.Game.Play
             Sound.VoicePitch = p.IsRoya ? Sound.RoyaVoice : Sound.KidVoice;
             BallsView.FootballSkin = BallsView.SkinSprite(p.ball);
             BallsView.FootballLook = p.ball;
-            // the bow slot is his bow or her خذروف (Profile.rBow); without one, the نبّاطة or مهفّة
             _chosenWeapon = p.weapon == Weapon.Bow && !p.HasBow ? Weapon.Sling : p.weapon;
-            _chosenSling = p.WeaponLook(Weapon.Sling);          // his نبّاطة, or her مهفّة
+            _chosenSling = p.WeaponLook(Weapon.Sling);
             _chosenBow = p.WeaponLook(Weapon.Bow);
             _chosenAmmo = p.ammo;
         }
@@ -877,25 +876,7 @@ namespace Alhaq.Game.Play
                 case SimEventType.Split:
                     _balls.OnSplit(e);
                     break;
-                // her special shots and الدوّامة (update 1.7)
-                case SimEventType.Crumble:
-                    _balls.OnCrumble(e);
-                    _fx.Sparkle(e.Pos, 5);
-                    Sound.I?.Play("candy_crunch", 0.6f, UnityEngine.Random.Range(0.92f, 1.1f), 0.04f);
-                    break;
-                case SimEventType.Henna:
-                    _fx.Sparkle(e.Pos, 6);
-                    Sound.I?.Play("henna_mark", 0.7f, 1f, 0.05f);
-                    break;
-                case SimEventType.HennaRow:
-                    _board.Shake(0.25f);
-                    Sound.I?.Play("henna_mark", 0.9f, 0.8f, 0.05f);
-                    break;
-                case SimEventType.Smoke:
-                    _fx.Pierce(e.Pos, new Vec2(0, -1));
-                    _fx.Ember(e.To);
-                    Sound.I?.Play("smoke_puff", 0.8f, 1f, 0.06f);
-                    break;
+                // الدوّامة (update 1.7)
                 case SimEventType.TopSpin:
                     _fx.Sparkle(e.Pos, 8);
                     _board.Shake(0.3f);

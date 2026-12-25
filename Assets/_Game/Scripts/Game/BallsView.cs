@@ -18,7 +18,7 @@ namespace Alhaq.Game
     /// </summary>
     public sealed class BallsView
     {
-        public enum Shot { Ball, Rock, Arrow, Top }   // Top: the خذروف's spinning top — rock physics, its own sprite
+        public enum Shot { Ball, Rock, Arrow }
 
         readonly Transform _root;
         readonly List<BallView> _balls = new List<BallView>();
@@ -112,7 +112,7 @@ namespace Alhaq.Game
             else
             {
                 bool bow = Looks.IsBow(weaponId);
-                _shot = bow ? Shot.Arrow : WeaponLooks.Get(weaponId).top ? Shot.Top : Shot.Rock;
+                _shot = bow ? Shot.Arrow : Shot.Rock;
                 _ammo = WeaponLooks.AmmoFor(weaponId, gear, ammoId);
                 _ballTrail = null;
             }
@@ -150,12 +150,6 @@ namespace Alhaq.Game
         public void OnLand(in SimEvent e)
         {
             if (e.Ball >= 0 && e.Ball < _balls.Count) _balls[e.Ball].OnLand(e.Time);
-        }
-
-        /// <summary>A sweet of حفنة القرقيعان crumbled on a block: it is gone.</summary>
-        public void OnCrumble(in SimEvent e)
-        {
-            if (e.Ball >= 0 && e.Ball < _balls.Count) _balls[e.Ball].Crumble();
         }
 
         /// <summary>كورة التوأم split: the new ball gets a view of its own, already in flight.</summary>
@@ -238,7 +232,7 @@ namespace Alhaq.Game
             _home.TickPile(dt);
             _wait.TickPile(dt);
             // the heap of حصى on the ground hops into his مخباة as soon as he is close to it
-            if ((_shot == Shot.Rock || _shot == Shot.Top) && _home.Shown && !_home.Hopping && Near(_home.X)) _home.FlyHome(0f);
+            if (_shot == Shot.Rock && _home.Shown && !_home.Hopping && Near(_home.X)) _home.FlyHome(0f);
             _fx.Tick(dt);
         }
 
@@ -320,11 +314,6 @@ namespace Alhaq.Game
             Vector2 _offset;                 // from the kid's weapon to the launch point, eased away after the shot
             Vector3 _hopFrom;
             float _hopAngle0;
-            // the خذروف stays upright and shows its spin with two rings of wind sweeping round its waist (not a turning sprite)
-            LineRenderer[] _swirl;
-            bool _swirlOn;
-            float _topPhase;
-            bool IsTop => _owner._shot == Shot.Top;
 
             public BallView(BallsView owner, int index, string name = null)
             {
@@ -407,7 +396,6 @@ namespace Alhaq.Game
                     float roll = (_gatherTo.x - _gatherFrom.x) / (7.5f * Size * BoardSpace.Scale) * Mathf.Rad2Deg;
                     _spin.localRotation = Quaternion.Euler(0, 0, _spinDeg - roll * k);
                     if (_gatherT >= 1f) _spinDeg -= roll;
-                    if (IsTop) TopPose(dt, 0f, 1f, 1f, 0.8f);
                 }
                 if (_punchT < 1f)
                 {
@@ -436,9 +424,6 @@ namespace Alhaq.Game
                         case Gear.Twin: path = FootballSkin; across = 16f; break;        // the twin keeps the chosen skin
                         case Gear.Ember: path = "gear/ember_ball"; across = 26f; break;
                         case Gear.Rocket: path = "gear/rocket_ball"; across = 24f; break;
-                        case Gear.Candy: path = "gear/candy_ball"; across = 15f; break;
-                        case Gear.Henna: path = "gear/henna_ball"; across = 18f; break;
-                        case Gear.Incense: path = "gear/incense_ball"; across = 20f; break;
                         case Gear.Top: path = "gear/top_ball"; across = 20f; break;
                         default: path = FootballSkin; across = 16f; break;
                     }
@@ -463,18 +448,16 @@ namespace Alhaq.Game
                         _sprite.transform.localScale = new Vector3(k, k, 1);
                     }
                     _oriented = false;
-                    Swirl(false);
                     return;
                 }
                 // حصى and arrows are drawn at their size in board units (the stone 19 across at Size, the arrow 31.5 long)
                 bool arrow = shot == Shot.Arrow;
-                var sprite = UI.Sprites.Get(arrow ? ammo.arrow : shot == Shot.Top ? ammo.top : ammo.rock) ?? (arrow ? null : Art.Pebble());
+                var sprite = UI.Sprites.Get(arrow ? ammo.arrow : ammo.rock) ?? (arrow ? null : Art.Pebble());
                 _sprite.sprite = sprite;
                 float scale = arrow ? 1f : Size;
                 _sprite.transform.localScale = new Vector3(scale, scale, 1);
-                _oriented = (arrow || ammo.id == "rocket") && shot != Shot.Top;
-                Swirl(shot == Shot.Top);
-                float width = arrow ? 7f : shot == Shot.Top ? 8f * Size : 14f * Size;   // the top's wind rings carry its motion; a slimmer streak
+                _oriented = arrow || ammo.id == "rocket";
+                float width = arrow ? 7f : 14f * Size;
                 _trail.widthMultiplier = width * BoardSpace.Scale * ammo.trailWidth;
                 _trail.sharedMaterial = ammo.rainbow ? Rainbow() : Art.Unlit;
                 _trail.startColor = ammo.trailA;
@@ -501,13 +484,6 @@ namespace Alhaq.Game
                 _contactTime = t;
                 Vector2 n = BoardSpace.DirToWorld(normal);
                 _normalAngle = Mathf.Atan2(n.y, n.x) * Mathf.Rad2Deg;
-            }
-
-            public void Crumble()
-            {
-                _merged = true;
-                _trail.emitting = false;
-                _go.SetActive(false);
             }
 
             public void OnLand(double t)
@@ -546,7 +522,7 @@ namespace Alhaq.Game
                     float d = homeX - _rollX, step = RollSpeed * dt;
                     if (Mathf.Abs(d) <= step)
                     {
-                        if ((shot == Shot.Rock || shot == Shot.Top) && _owner.Near(homeX))
+                        if (shot == Shot.Rock && _owner.Near(homeX))
                         {
                             // he is right there: the حصاة hops straight into his مخباة
                             _go.transform.localPosition = BoardSpace.ToWorld(homeX, p.Y, -0.1f);
@@ -641,30 +617,6 @@ namespace Alhaq.Game
                     along = 1.08f;
                     across = 0.93f;
                 }
-                if (shot == Shot.Top)
-                {
-                    // upright, leaning a little into where it goes, a wobble after each hit, a squash as it lands
-                    float lean = s.Landed ? Mathf.Sin(_topPhase * 0.45f) * 4f : -9f * Mathf.Clamp(v.x, -1f, 1f);
-                    if (since >= 0 && since < 0.4)
-                    {
-                        float w = 1f - (float)(since / 0.4);
-                        lean += 15f * Mathf.Sin((float)since * 40f) * w * w * (Mathf.Cos(_normalAngle * Mathf.Deg2Rad) >= 0f ? 1f : -1f);
-                    }
-                    float sx = 1f, sy = 1f;
-                    if (s.Landed && sinceLand < 0.16)
-                    {
-                        float u = (float)(sinceLand / 0.16);
-                        float q = Mathf.Sin(u * Mathf.PI) * (1f - u * 0.4f);
-                        sx = 1f + 0.16f * q; sy = 1f - 0.18f * q;
-                    }
-                    else if (sinceKick >= 0 && sinceKick < 0.13)
-                    {
-                        float q = Mathf.Sin((float)(sinceKick / 0.13) * Mathf.PI);
-                        sx = 1f - 0.1f * q; sy = 1f + 0.12f * q;
-                    }
-                    TopPose(dt, lean, sx, sy, 1f);
-                    return false;
-                }
                 _squash.localRotation = Quaternion.Euler(0, 0, axis);
                 _squash.localScale = new Vector3(along, across, 1);
                 if (!s.Landed) _spinDeg -= SpinDegPerSecond * dt * Mathf.Sign(v.x == 0 ? 1 : v.x);
@@ -738,11 +690,6 @@ namespace Alhaq.Game
                     _squash.localRotation = Quaternion.Euler(0, 0, Mathf.LerpAngle(a, end, Mathf.Clamp01((_hopT - 0.55f) / 0.45f)));
                     _squash.localScale = Vector3.one * Mathf.Lerp(1f, 0.75f, _hopT);
                 }
-                else if (IsTop)
-                {
-                    float sc = Mathf.Lerp(1f, 0.55f, k);
-                    TopPose(dt, 0f, sc, sc, 1f - _hopT * 0.6f);
-                }
                 else
                 {
                     _spinDeg -= 900f * dt;
@@ -805,86 +752,10 @@ namespace Alhaq.Game
                 _go.transform.localPosition = Vector3.Lerp(_gatherFrom, _gatherTo, k);
                 _squash.localRotation = Quaternion.Euler(0, 0, 90f);
                 _squash.localScale = Vector3.one;
-                if (IsTop) TopPose(dt, 0f, 1f, 1f, 0.8f);
                 if (_gatherT < 1f) return false;
                 _merged = true;
                 _go.SetActive(false);
                 return true;
-            }
-
-            // ---- the خذروف: upright, with wind round its waist
-
-            // each ring: height above the sprite's middle, half width, half depth (sprite pixels), and where its gust starts
-            static readonly Vector4[] Rings = { new Vector4(13f, 47f, 11f, 0f), new Vector4(-9f, 38f, 8f, 2.6f) };
-            const int SwirlPoints = 14;
-            const float SwirlSpan = 2.2f;        // radians of ring behind each gust's head
-            const float TopSpin = 19f;           // radians a second: about three turns a second
-
-            /// <summary>Turns the wind rings on (a خذروف shot) or off.</summary>
-            void Swirl(bool on)
-            {
-                _swirlOn = on;
-                if (!on)
-                {
-                    if (_swirl != null) foreach (var l in _swirl) l.enabled = false;
-                    return;
-                }
-                if (_swirl == null)
-                {
-                    _swirl = new LineRenderer[Rings.Length * 2];
-                    for (int i = 0; i < _swirl.Length; i++)
-                    {
-                        var go = new GameObject("Wind " + i);
-                        go.transform.SetParent(_spin, false);
-                        var l = go.AddComponent<LineRenderer>();
-                        l.useWorldSpace = false;
-                        l.sharedMaterial = Art.Unlit;
-                        l.sortingOrder = 57;                       // over the top's body (56)
-                        l.numCapVertices = 3;
-                        l.positionCount = SwirlPoints;
-                        l.widthCurve = new AnimationCurve(new Keyframe(0f, 0.15f), new Keyframe(0.75f, 1f), new Keyframe(1f, 0.85f));
-                        var g = new Gradient();
-                        g.SetKeys(new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
-                                  new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(0.55f, 0.6f), new GradientAlphaKey(0.95f, 1f) });
-                        l.colorGradient = g;
-                        _swirl[i] = l;
-                    }
-                }
-                foreach (var l in _swirl) l.enabled = true;
-            }
-
-            /// <summary>The top's pose this frame: upright (a lean in degrees), squashed by sx/sy, the wind going round.</summary>
-            void TopPose(float dt, float lean, float sx, float sy, float speed)
-            {
-                _topPhase += dt * TopSpin * Mathf.Max(0.2f, speed);
-                _squash.localRotation = Quaternion.Euler(0, 0, lean);
-                _squash.localScale = new Vector3(sx, sy, 1f);
-                _spin.localRotation = Quaternion.identity;
-                if (_swirl == null || !_swirlOn || _sprite.sprite == null) return;
-                float px = _sprite.transform.localScale.x / _sprite.sprite.pixelsPerUnit;     // one sprite pixel, in _spin space
-                float width = 7.5f * px * _spin.lossyScale.x;
-                for (int r = 0; r < Rings.Length; r++)
-                {
-                    var ring = Rings[r];
-                    // two gusts on each ring, half a turn apart; only the front of the ring (its lower half) is drawn,
-                    // and it runs past the body's edges, so the wind wraps round the top as it whirls in place
-                    for (int g = 0; g < 2; g++)
-                    {
-                        var l = _swirl[r * 2 + g];
-                        float head = _topPhase + ring.w + g * Mathf.PI;
-                        l.widthMultiplier = width * (r == 0 ? 1f : 0.85f);
-                        int n = 0;
-                        for (int j = 0; j < SwirlPoints; j++)
-                        {
-                            float th = head - SwirlSpan * (1f - j / (float)(SwirlPoints - 1));
-                            float a = Mathf.Repeat(th, Mathf.PI * 2f);
-                            if (a < Mathf.PI) a = Mathf.PI;                // the back half: held at the edge (hidden by the body)
-                            l.SetPosition(j, new Vector3(Mathf.Cos(a) * ring.y * px, (ring.x + Mathf.Sin(a) * ring.z) * px, 0f));
-                            if (Mathf.Repeat(th, Mathf.PI * 2f) >= Mathf.PI) n++;
-                        }
-                        l.enabled = n >= 2;
-                    }
-                }
             }
 
             /// <summary>An arrow comes down head first: never flat, never pointing up.</summary>

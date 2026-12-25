@@ -70,6 +70,8 @@ def hair_ponytail(tie='#FF5FA2'):
             + '<path d="M-18 -38 C -34 -42, -44 -28, -43 -8" stroke="%s" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0.85"/>' % HAIR_L
             + '<path d="M-22 -31 C -34 -30, -40 -14, -39 6" stroke="%s" stroke-width="0.9" fill="none" opacity="0.8"/>' % HAIR_D
             + '<path d="M-34 34 q -1 -7 1 -13 M-34 34 q -3.4 -5 -4.4 -12" stroke="%s" stroke-width="1.1" fill="none"/>' % HAIR)
+    # the whole tail inside the canvas: drawn as it was, its outer curve ran past the left edge and was cut straight
+    tail = '<g transform="translate(-8 0) scale(0.8 1) translate(8 0)">%s</g>' % tail
     scr = ('<ellipse cx="-10" cy="-35" rx="4.6" ry="6.2" transform="rotate(30 -10 -35)" fill="%s"/>' % tie
            + '<path d="M-12.4 -39.6 q 2.4 3.6 0.6 8.4" stroke="#00000030" stroke-width="0.8" fill="none"/>')
     back = head(hair_back())

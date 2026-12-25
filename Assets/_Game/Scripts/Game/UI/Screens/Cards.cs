@@ -80,14 +80,14 @@ namespace Alhaq.Game.UI.Screens
             if (!pickWeapon && Progress.IsSpecial(opts.gear)) opts.gear = Gear.Football;      // a special shot is picked on this card only
             Weapon Wpn() => GearRules.WeaponFor(opts.gear, p.weapon);
             var boostSlots = new VisualElement[3];
-            // the boosts follow the weapon and the kid: المطّاط/الوتر الذهبي and كيس الحصى/جعبة السهام for him; المهفّة/الخيط الذهبي and كيس الحصى/الخذاريف for her
+            // the boosts follow the weapon: المطّاط/الوتر الذهبي and كيس الحصى/جعبة السهام
             void ShowBoosts()
             {
                 for (int i = 0; i < 3; i++)
                 {
                     if (boostSlots[i] == null) continue;
-                    El.SetImg(boostSlots[i].Q("icon"), El.BoostSprite((Boost)i, Wpn(), p.hero), 40, 40);
-                    boostSlots[i].Q<Label>().text = Loc.T(Progress.BoostName((Boost)i, Wpn(), p.hero));
+                    El.SetImg(boostSlots[i].Q("icon"), El.BoostSprite((Boost)i, Wpn()), 40, 40);
+                    boostSlots[i].Q<Label>().text = Loc.T(Progress.BoostName((Boost)i, Wpn()));
                 }
             }
             // from level 4: the weapon (one button: نبّاطة, bow, football) and beside it the special shot; every hit takes 1
@@ -103,17 +103,17 @@ namespace Alhaq.Game.UI.Screens
             {
                 var boost = (Boost)i;
                 bool open = Progress.BoostOpen(p, boost);
-                var slot = Slot(slots, El.BoostSprite(boost, Wpn(), p.hero), Progress.BoostName(boost, Wpn(), p.hero), open ? Ar.Digits(p.boosts[i]) : null);
+                var slot = Slot(slots, El.BoostSprite(boost, Wpn()), Progress.BoostName(boost, Wpn()), open ? Ar.Digits(p.boosts[i]) : null);
                 boostSlots[i] = slot;
                 if (!open) { slot.style.opacity = 0.45f; }
                 int k = i;
                 El.Tap(slot, () =>
                 {
-                    if (!Progress.BoostOpen(p, boost)) { ui.Toast(Loc.T(Progress.BoostName(boost, Wpn(), p.hero)) + Loc.T(" يفتح في ") + Ar.Level(Progress.IntroLevel(boost))); return; }
+                    if (!Progress.BoostOpen(p, boost)) { ui.Toast(Loc.T(Progress.BoostName(boost, Wpn())) + Loc.T(" يفتح في ") + Ar.Level(Progress.IntroLevel(boost))); return; }
                     if (!chosen[k] && p.boosts[k] <= 0) { OfferBoost(app, boost, () => { chosen[k] = p.boosts[k] > 0; Refresh(slot, p, k, chosen[k]); }, Wpn()); return; }      // bought from here: it is for this level
                     chosen[k] = !chosen[k];
                     Refresh(slot, p, k, chosen[k]);
-                    if (chosen[k]) ui.Toast(Progress.BoostHelp(boost, Wpn(), p.hero), 1.4f);
+                    if (chosen[k]) ui.Toast(Progress.BoostHelp(boost, Wpn()), 1.4f);
                 });
             }
             ShowBoosts();
@@ -175,7 +175,7 @@ namespace Alhaq.Game.UI.Screens
                 // a special shot is used up by the level (a retry of it keeps the shot); none left: the plain shot
                 if (Progress.IsSpecial(opts.gear) && !Progress.UseSpecial(p, opts.gear))
                 {
-                    ui.Toast(Loc.T("خلصت ") + Loc.T(Progress.GearName(opts.gear, Wpn(), p.hero)) + Loc.T("، تلعب بالعادي"), 2f);
+                    ui.Toast(Loc.T("خلصت ") + Loc.T(Progress.GearName(opts.gear, Wpn())) + Loc.T("، تلعب بالعادي"), 2f);
                     opts.gear = Gear.Football;
                 }
                 opts.practice = practice;
@@ -287,7 +287,6 @@ namespace Alhaq.Game.UI.Screens
         {
             var ui = app.Ui;
             var p = app.Profile;
-            bool roya = p.IsRoya;
             var row = El.Box(null, card);
             row.style.flexDirection = FlexDirection.RowReverse;
             row.style.justifyContent = Justify.Center;
@@ -325,9 +324,7 @@ namespace Alhaq.Game.UI.Screens
             {
                 var w = Wpn();
                 El.SetImg(weaponIcon, w == Weapon.Ball ? "gear/football" : Looks.WeaponIcon(p.WeaponLook(w)), 26, 26);
-                // رؤيا's weapon reads by its own name (المهفّة/الخذروف); his نبّاطة, قوس or كورة by the weapon's name
-                var tool = roya && w != Weapon.Ball ? Looks.Find(p.WeaponLook(w)) : null;
-                weaponName.text = tool != null ? Loc.T(tool.name) : Loc.T(Progress.WeaponName(w));
+                weaponName.text = Loc.T(Progress.WeaponName(w));
                 ChipStyle(weapon, true);
                 for (int i = 0; i < round.Length; i++)
                 {
@@ -336,9 +333,9 @@ namespace Alhaq.Game.UI.Screens
                 }
                 // the special shot picked, or (none picked) the first that is open, dimmed; before the first boss, locked
                 bool on = Progress.IsSpecial(opts.gear);
-                var g = on ? opts.gear : open.Count > 0 ? open[0] : Progress.SpecialsFor(p.hero)[0];
+                var g = on ? opts.gear : open.Count > 0 ? open[0] : Progress.Specials[0];
                 El.SetImg(shotIcon, El.ShotSprite(g, w, p), 26, 26);
-                shotName.text = Loc.T(Progress.GearName(g, w, p.hero));
+                shotName.text = Loc.T(Progress.GearName(g, w));
                 ChipStyle(shot, on);
                 shot.style.opacity = open.Count == 0 ? 0.45f : on ? 1f : 0.85f;
                 locked.style.display = open.Count == 0 ? DisplayStyle.Flex : DisplayStyle.None;
@@ -347,7 +344,7 @@ namespace Alhaq.Game.UI.Screens
             }
             El.Tap(weapon, () =>
             {
-                // مهفّة (نبّاطة) → خذروف (قوس) once bought → كورة, the same cycle for both kids
+                // نبّاطة → قوس once one is bought → كورة, the same for both kids
                 p.weapon = GearRules.NextWeapon(p.weapon, p.HasBow);
                 app.Save();
                 Show();
@@ -1699,9 +1696,9 @@ namespace Alhaq.Game.UI.Screens
             var p = app.Profile;
             int price = Progress.Price(boost);
             VisualElement card = null;
-            card = El.Card(ui, Progress.BoostName(boost, w, p.hero), 300, 360, () => ui.Pop(card));
-            El.Img(El.BoostSprite(boost, w, p.hero), card, 70).style.marginTop = 10;
-            El.Text(Progress.BoostHelp(boost, w, p.hero), "body", card, 15).style.marginTop = 8;
+            card = El.Card(ui, Progress.BoostName(boost, w), 300, 360, () => ui.Pop(card));
+            El.Img(El.BoostSprite(boost, w), card, 70).style.marginTop = 10;
+            El.Text(Progress.BoostHelp(boost, w), "body", card, 15).style.marginTop = 8;
             BuyButton(card, price, p.coins >= price, () =>
             {
                 if (!Progress.Buy(p, boost)) { ui.Toast(Loc.T("ما عندك تمر كافي")); return; }
@@ -1720,7 +1717,7 @@ namespace Alhaq.Game.UI.Screens
             var p = app.Profile;
             int price = Progress.Price(g);
             VisualElement card = null;
-            card = El.Card(ui, Progress.GearName(g, w, p.hero), 300, 390, () => ui.Pop(card));
+            card = El.Card(ui, Progress.GearName(g, w), 300, 390, () => ui.Pop(card));
             El.Img(El.ShotSprite(g, w, p), card, 70).style.marginTop = 10;
             El.Text(Progress.GearHelp(g), "body", card, 15).style.marginTop = 8;
             El.Text(Loc.T("خلصت. كل مستوى تلعبه فيها ياخذ وحدة"), "muted", card, 13).style.marginTop = 6;
@@ -1757,7 +1754,7 @@ namespace Alhaq.Game.UI.Screens
             VisualElement card = null;
             bool item = r.kind == RewardKind.Item, special = r.kind == RewardKind.Special;
             var p = app.Profile;
-            string name = item ? Progress.ItemNames[r.index] : special ? Progress.GearName((Gear)r.index, p.weapon, p.hero)
+            string name = item ? Progress.ItemNames[r.index] : special ? Progress.GearName((Gear)r.index, p.weapon)
                         : Progress.BoostName((Boost)r.index, p);
             card = El.Card(ui, Loc.T("جديد!"), 300, 400, () => { ui.Pop(card); closed?.Invoke(); });
             var icon = El.Img(El.RewardIcon(r), card, 90);
@@ -1780,7 +1777,7 @@ namespace Alhaq.Game.UI.Screens
             var icon = El.Img(El.ShotSprite(g, p.weapon, p), card, 100);
             icon.style.marginTop = 6;
             Anim.Stamp(icon, 0.2f);
-            El.Text(Progress.GearName(g, p.weapon, p.hero), "h2", card, 24).style.marginTop = 4;
+            El.Text(Progress.GearName(g, p.weapon), "h2", card, 24).style.marginTop = 4;
             El.Text(Progress.GearHelp(g), "body", card, 15).style.marginTop = 6;
             if (Progress.IsSpecial(g)) El.Text(Loc.T("هدية: ") + Ar.Times(Progress.StarterSupply), "h3", card, 15).style.marginTop = 6;
             El.Text(Loc.T(Progress.IsSpecial(g) ? "اختارها من بطاقة المستوى، كل مستوى ياخذ وحدة" : "اختارها من بطاقة المستوى"), "muted", card, 13).style.marginTop = 6;

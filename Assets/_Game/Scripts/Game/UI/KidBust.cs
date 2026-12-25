@@ -26,6 +26,7 @@ namespace Alhaq.Game.UI
 
         // the shot
         const float ViewX = 228f, ViewY = 340f, ViewR = 265f;
+        const float RoyaViewY = 335f, RoyaViewR = 310f;   // hers from a little further back: her bun was cut by the circle's edge
         // points of the kit the rig turns about
         static readonly Vector2 Shoulder = new Vector2(283f, 452f), Neck = new Vector2(220.6f, 437f), HeadAt = new Vector2(220.6f, 333f);
         static readonly Vector2 Mouth = new Vector2(224f, 408f), BasketAt = new Vector2(311f, 516f);
@@ -63,7 +64,7 @@ namespace Alhaq.Game.UI
             public float a1, a2;              // solved joint angles (deg)
         }
 
-        readonly float _d, _k;
+        readonly float _d, _k, _viewY;
         readonly VisualElement _kid, _head, _face, _basketBack, _basketFront, _arm, _upper, _fore, _date, _hand, _fx;
         readonly VisualElement _hairBack;     // رؤيا only: the back of her hair, behind the dress but moving with her head
         readonly Rays _rays;
@@ -78,7 +79,8 @@ namespace Alhaq.Game.UI
         public KidBust(Profile p, float diameter)
         {
             _d = diameter;
-            _k = diameter / (2f * ViewR);
+            _viewY = p.IsRoya ? RoyaViewY : ViewY;
+            _k = diameter / (2f * (p.IsRoya ? RoyaViewR : ViewR));
             pickingMode = PickingMode.Ignore;
             style.position = Position.Absolute;
             style.left = 0; style.top = 0; style.width = _d; style.height = _d;
@@ -133,7 +135,7 @@ namespace Alhaq.Game.UI
 
         // ------------------------------------------------------------------ building
 
-        Vector2 UI(Vector2 c) => new Vector2((c.x - ViewX) * _k + _d / 2f, (c.y - ViewY) * _k + _d / 2f);
+        Vector2 UI(Vector2 c) => new Vector2((c.x - ViewX) * _k + _d / 2f, (c.y - _viewY) * _k + _d / 2f);
 
         VisualElement Layer(VisualElement parent)
         {

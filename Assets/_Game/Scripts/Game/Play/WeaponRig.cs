@@ -36,25 +36,17 @@ namespace Alhaq.Game.Play
 
         readonly Transform _root, _kid, _body;
         readonly LineRenderer _edgeR, _edgeL, _sleeveR, _sleeveL, _line, _glow, _shadowR, _shadowL;
-        readonly SpriteRenderer _handR, _handL, _piece, _nocked, _patch, _worn, _chest, _wound;
+        readonly SpriteRenderer _handR, _handL, _piece, _nocked, _patch, _worn, _chest;
         readonly SpriteMask _mask;
         readonly Vector3[] _pts = new Vector3[3];
         WeaponLooks.Kit _kit;
         WeaponLooks.Ammo _ammo;
         bool _on, _shown;
-        float _flapT = 1f;                   // المهفّة's flap after each shot (0 to 1)
         float _aimK, _side, _sideK, _t, _since = 9f, _hold, _bumpT = 1f, _wornScale = 1f;
         int _elbowR, _elbowL;
         Vec2 _p;
         Vector2 _d = Vector2.up;
         bool _hasAim;
-        // الخذروف: how far the string is wound round the top in her hand (0 just thrown, 1 wound), and the string's points
-        float _windK = 1f;
-        readonly Vector3[] _str = new Vector3[StrPoints];
-        const int StrPoints = 12;
-        const float TopInHand = 1.6f;       // the top drawn a little big in her hand, so its wound string reads
-        static readonly Vector2 StringEnd = new Vector2(43f, 24.5f);   // where the string leaves the wound top (sprite pixels from its middle)
-
         /// <summary>A نبّاطة or a bow this level (not the football).</summary>
         public bool On => _on;
         public bool Bow => _on && _kit.bow;
@@ -92,8 +84,6 @@ namespace Alhaq.Game.Play
             _line = Line("Bands", 54, 2.2f, false, null);
             _patch = Art.SpriteObj("Sling pouch", root, Art.Pill(9f, 3f), Leather, 54);
             _nocked = Art.SpriteObj("Nocked", root, null, Color.white, 55);
-            _wound = Art.SpriteObj("Wound string", _nocked.transform, null, Color.white, 54);
-            _wound.enabled = false;
             _handL = Art.SpriteObj("Hand L", root, Art.Disc(), Skin, 56);
             _handR = Art.SpriteObj("Hand R", root, Art.Disc(), Skin, 57);
             _handL.transform.localScale = _handR.transform.localScale = new Vector3(HandD / 32f, HandD / 32f, 1f);   // the disc is 32 units across
@@ -142,8 +132,7 @@ namespace Alhaq.Game.Play
             if (!_on) { Show(false); _worn.enabled = false; return; }
             _kit = WeaponLooks.Get(weaponId);
             _ammo = WeaponLooks.AmmoFor(_kit.id, gear, ammoId);
-            _piece.sprite = _kit.piece != null && !_kit.top ? Sprites.Get(_kit.piece) : null;   // the top is held, not a fork
-            _flapT = 1f;
+            _piece.sprite = Sprites.Get(_kit.piece);
             float ps = _kit.bow ? BowScale : ForkScale;
             _piece.transform.localScale = new Vector3(ps, ps, 1f);
             _nocked.sprite = Sprites.Get(WeaponLooks.ShotSprite(_ammo, _kit));
@@ -154,17 +143,6 @@ namespace Alhaq.Game.Play
             _piece.sortingOrder = 53;
             _line.sortingOrder = 54;
             _nocked.sortingOrder = 55;
-            _windK = 1f;
-            _wound.sprite = _kit.top ? Sprites.Get("ammo/top_wound") : null;
-            _wound.enabled = false;
-            if (_kit.top)
-            {
-                // the top, its wound string, then the loose string to her finger, all under her hands (56, 57)
-                _nocked.sortingOrder = 53;
-                _wound.sortingOrder = 54;
-                _line.sortingOrder = 55;
-                _line.positionCount = 0;
-            }
             var g = _kit.line;
             g.a = 0.55f;
             _glow.startColor = _glow.endColor = g;
@@ -196,11 +174,11 @@ namespace Alhaq.Game.Play
             _edgeR.enabled = _edgeL.enabled = _sleeveR.enabled = _sleeveL.enabled = on;
             _handR.enabled = _handL.enabled = on;
             _piece.enabled = on && _piece.sprite != null;
-            _line.enabled = on && !(_on && _kit.fan);
+            _line.enabled = on;
             _mask.enabled = _chest.enabled = _shadowR.enabled = _shadowL.enabled = on;
             _glow.enabled = on && _on && _kit.glow;
-            _patch.enabled = on && _on && !_kit.bow && !_kit.NoBands;
-            if (!on) _nocked.enabled = _wound.enabled = false;
+            _patch.enabled = on && _on && !_kit.bow;
+            if (!on) _nocked.enabled = false;
         }
 
         /// <summary>His body's picture (with or without its arms): the shade and the arm shadows stay inside it.</summary>
@@ -218,11 +196,9 @@ namespace Alhaq.Game.Play
         /// <summary>A shot left: the pouch or string snaps forward.</summary>
         public void Shot()
         {
-            _flapT = 0f;
             _t = 0f;
             _since = 0f;
             _hold = 0.35f;
-            _windK = 0f;
         }
 
         /// <summary>A حصاة or an arrow went into his bag: it bumps.</summary>
@@ -288,7 +264,6 @@ namespace Alhaq.Game.Play
             Vector3 anchor = BodyPoint(new Vector2(side * ax / Canvas, AnchorY / Canvas));
             Vector3 perp = rightSide ? new Vector3(-_d.y, _d.x, 0f) : new Vector3(_d.y, -_d.x, 0f);   // across the shot, upward
             Vector3 grip, pull;
-            Vector3? topGuide = null;
             float rot;
             if (_kit.bow)
             {
@@ -320,11 +295,6 @@ namespace Alhaq.Game.Play
                 if (nock) Place(_nocked.transform, pull - back * (ArrowHalf * S), rot + 180f, Z - 0.002f);
                 ShotOrigin = BoardSpace.ToBoard(anchor + d * (15.75f * S));      // a flying arrow's middle as it leaves the string
             }
-            else if (_kit.top)
-            {
-                TopThrow(dt, k, sk, rightSide, loaded, streaming, draw, restR, restL, anchor, d, perp, aimAngle, lean, out grip, out pull, out topGuide);
-                rot = 0f;
-            }
             else
             {
                 // the fork: upright in his fist at rest, its bands hanging slack between the prongs; in the aim it stands
@@ -333,29 +303,14 @@ namespace Alhaq.Game.Play
                 float forkRot = Mathf.Atan2(perp.y, perp.x) * Mathf.Rad2Deg - 90f;
                 grip = Vector3.Lerp(restR, tips - perp * (18.4f * ForkScale * S), k);
                 rot = Mathf.LerpAngle(lean - 12f + raise * 20f, forkRot, k);
-                if (_kit.fan && _flapT < 1f)
-                {
-                    // the fan swings forward through the shot and springs back: the gust that sends it
-                    _flapT = Mathf.Min(1f, _flapT + Time.deltaTime / 0.28f);
-                    rot += (rightSide ? -1f : 1f) * 38f * Mathf.Sin(_flapT * Mathf.PI) * (1f - 0.4f * _flapT);
-                }
                 Place(_piece.transform, grip, rot);
                 Vector3 tipA = grip + Turn(rot, _kit.tipA * ForkScale), tipB = grip + Turn(rot, _kit.tipB * ForkScale);
                 Vector3 up2 = Quaternion.Euler(0, 0, rot) * Vector3.up;
                 Vector3 slack = (tipA + tipB) * 0.5f - up2 * (7f * S);
                 Vector3 q = Vector3.Lerp(slack, anchor, draw);
                 _pts[0] = tipA; _pts[1] = q; _pts[2] = tipB;
-                if (_kit.NoBands)
-                {
-                    // no bands: she holds the حصاة in her pulling hand, drawn back to her jaw, until the flap or the spin-release
-                    _line.positionCount = 0;
-                    if (_kit.top) q = Vector3.Lerp(grip, anchor, draw);
-                }
-                else
-                {
-                    _line.positionCount = 3;
-                    _line.SetPositions(_pts);
-                }
+                _line.positionCount = 3;
+                _line.SetPositions(_pts);
                 if (_glow.enabled) { _glow.positionCount = 3; _glow.SetPositions(_pts); }
                 Place(_patch.transform, q, Mathf.Atan2(_d.y, _d.x) * Mathf.Rad2Deg * k + rot * (1f - k), Z - 0.001f);
                 bool nock = loaded && k > 0.6f;
@@ -366,7 +321,7 @@ namespace Alhaq.Game.Play
             }
             // the hands: the weapon in the hand on the aim side; the other holds the pouch or string at his jaw, flies back
             // with each shot, or rests (the left on his hip)
-            Vector3 pullHand = topGuide ?? (loaded ? pull : anchor - d * (9f * follow * S));
+            Vector3 pullHand = loaded ? pull : anchor - d * (9f * follow * S);
             Vector3 targetR = Vector3.Lerp(grip, Vector3.Lerp(restR, pullHand, k), sk);
             Vector3 targetL = Vector3.Lerp(Vector3.Lerp(restL, pullHand, k), grip, sk);
             _handR.sortingOrder = rightSide ? 57 : 56;
@@ -383,99 +338,6 @@ namespace Alhaq.Game.Play
             var sc = Shade;
             sc.a *= k;
             _chest.color = sc;
-        }
-
-        /// <summary>
-        /// الخذروف, thrown by its string (no fork, no pouch): the hand on the aim side holds the top, wound with its
-        /// string, the string's end round her finger. Loading cocks it back past her jaw, further the more the pull
-        /// stretches (trembling a little at full stretch), while her other hand reaches out to line the throw up. The throw
-        /// whips her hand out along the aim; the string unspools after the top, springs back and hangs from her finger.
-        /// In a stream she winds the next one, her free hand circling it as the coils come back.
-        /// </summary>
-        void TopThrow(float dt, float k, float sk, bool rightSide, bool loaded, bool streaming, float draw, Vector3 restR, Vector3 restL,
-                      Vector3 anchor, Vector3 d, Vector3 perp, float aimAngle, float lean, out Vector3 grip, out Vector3 hand, out Vector3? guide)
-        {
-            _piece.enabled = false;
-            _patch.enabled = false;
-            bool holding = loaded || _since > (streaming ? 0.3f : 0.42f);       // a new top is in her hand
-            if (holding) _windK = Mathf.MoveTowards(_windK, 1f, dt / (streaming ? 0.22f : 0.3f));
-            // the throwing hand: cocked back along the shot line (and a touch outward), or whipped out past the anchor
-            float cock = loaded ? draw : holding ? 0.45f * k : 0f;
-            // cocked at her shoulder (below her chin, clear of her face), drawn further back and out as the pull stretches
-            Vector3 outward = new Vector3(rightSide ? 1f : -1f, 0f, 0f);
-            Vector3 cocked = anchor - d * ((11f + 15f * cock) * S) + outward * ((3f + 9f * cock) * S);
-            if (cock > 0.85f) cocked += perp * (Mathf.Sin(Time.time * 58f) * 0.55f * S * (cock - 0.85f) / 0.15f);
-            Vector3 thrown = anchor + d * (20f * S) + outward * (18f * S);   // the follow-through passes beside her head, not over her face
-            float whip = holding ? 0f : _since < 0.07f ? Ease.OutQuad(_since / 0.07f) : Mathf.Max(0f, 1f - Ease.InOutQuad((_since - 0.07f) / 0.35f));
-            Vector3 aimHand = Vector3.Lerp(cocked, thrown, whip);
-            grip = Vector3.Lerp(restR, aimHand, k);
-            hand = grip;
-            // the top in her fingers, its tip in her palm, leaning a little with her wrist
-            float topRot = Mathf.LerpAngle(lean - 6f, aimAngle - 90f, 0.3f * k) + (rightSide ? -1f : 1f) * 14f * cock;
-            Vector3 topUp = Quaternion.Euler(0, 0, topRot) * Vector3.up;
-            Vector3 topAt = grip + topUp * (8.5f * TopInHand * S);
-            _nocked.enabled = holding;
-            _wound.enabled = holding && _wound.sprite != null;
-            if (holding)
-            {
-                Place(_nocked.transform, topAt, topRot, Z - 0.002f);
-                // winding: the coils come back as she winds (a little squeeze as each turn goes on)
-                var wc = Color.white; wc.a = Mathf.Clamp01(_windK * 1.4f - 0.15f);
-                _wound.color = wc;
-                _wound.transform.localPosition = new Vector3(0f, 0f, -0.0005f);
-                float pulse = _windK < 1f ? 1f + 0.05f * Mathf.Sin(_windK * Mathf.PI * 6f) : 1f;
-                _nocked.transform.localScale = new Vector3(TopInHand * pulse, TopInHand, 1f);
-            }
-            // her other hand: raised beside her head on its own side, leaning toward the target, while she aims (reaching
-            // across, it covered her face); circling the top while she winds it
-            Vector3 guideShoulder = BodyPoint(rightSide ? ShoulderL : ShoulderR);
-            Vector3 lineUp = guideShoulder + (-outward * 25f + Vector3.up * 11f + d * 7f) * S;
-            Vector3 g = lineUp;
-            if (holding && _windK < 1f)
-            {
-                float a = _windK * Mathf.PI * 6f;
-                g = topAt + (Quaternion.Euler(0, 0, topRot) * new Vector3(Mathf.Cos(a) * 11f * S, (2f + Mathf.Sin(a) * 4f) * S, 0f));
-            }
-            guide = g;                                                         // Tick eases it in from her rest pose
-            // the string: from her finger to the wound top; or flying out after the thrown top and springing back;
-            // or, the top gone and the next not in her hand yet, hanging slack from her finger
-            Vector3 finger = grip + topUp * (2.5f * S);
-            float ppu = _nocked.sprite != null ? _nocked.sprite.pixelsPerUnit : 600f;
-            if (holding)
-            {
-                Vector3 end = topAt + Quaternion.Euler(0, 0, topRot) * new Vector3(StringEnd.x / ppu * TopInHand, StringEnd.y / ppu * TopInHand, 0f);
-                for (int i = 0; i < StrPoints; i++)
-                {
-                    float u = i / (float)(StrPoints - 1);
-                    Vector3 p = Vector3.Lerp(finger, end, u);
-                    p.y -= Mathf.Sin(u * Mathf.PI) * 2.2f * S;                   // a little slack
-                    _str[i] = p;
-                }
-            }
-            else
-            {
-                float t = _since;
-                // out: the string pays out after the top (as long as the hand-to-top flight), then springs back with a whip
-                float len = t < 0.09f ? 46f * Ease.OutQuad(t / 0.09f) : Mathf.Lerp(46f, 11f, Ease.OutQuad(Mathf.Clamp01((t - 0.09f) / 0.24f)));
-                float wave = t < 0.09f ? 3f : 7f * Mathf.Max(0f, 1f - (t - 0.09f) / 0.3f);
-                float sag = Mathf.Clamp01((t - 0.12f) / 0.25f);              // back at her hand, it falls and hangs
-                Vector3 outDir = Vector3.Slerp(d, Vector3.down, sag * 0.85f).normalized;
-                Vector3 side2 = new Vector3(-outDir.y, outDir.x, 0f);
-                for (int i = 0; i < StrPoints; i++)
-                {
-                    float u = i / (float)(StrPoints - 1);
-                    Vector3 p = finger + outDir * (len * u * S);
-                    p += side2 * (Mathf.Sin(u * Mathf.PI * 2.2f - t * 38f) * wave * u * (1f - 0.35f * u) * S);
-                    p.x += Mathf.Sin(Time.time * 3.1f + u * 2f) * 1.2f * u * sag * S;    // it sways a little as it hangs
-                    _str[i] = p;
-                }
-            }
-            for (int i = 0; i < StrPoints; i++) _str[i].z = Z - 0.001f;
-            _line.startColor = _line.endColor = _kit.line;
-            _line.widthMultiplier = _kit.lineWidth * S;
-            _line.positionCount = StrPoints;
-            _line.SetPositions(_str);
-            ShotOrigin = BoardSpace.ToBoard(anchor + d * (13f * S) + outward * (16f * S));   // where the top leaves her hand, beside her head
         }
 
         /// <summary>Where a shot leaves his weapon (board units): the pouch at his jaw, or an arrow's middle on the string.

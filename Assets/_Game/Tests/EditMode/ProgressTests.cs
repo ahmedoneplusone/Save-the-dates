@@ -155,20 +155,15 @@ namespace Alhaq.Tests
         }
 
         [Test]
-        public void HerTopNeverGetsTheBowsBoosts()
+        public void HerBoostsAreNamedByTheWeaponLikeHis()
         {
-            // the خذروف sits in the bow slot, but it has no bowstring and no quiver
-            Assert.AreEqual("كيس الخذاريف", Progress.BoostName(Boost.Sack, Weapon.Bow, Hero.Roya));
-            Assert.AreEqual("الخيط الذهبي", Progress.BoostName(Boost.Boots, Weapon.Bow, Hero.Roya));
-            Assert.AreEqual("المهفّة الذهبية", Progress.BoostName(Boost.Boots, Weapon.Sling, Hero.Roya));
-            Assert.AreEqual("كيس الحصى", Progress.BoostName(Boost.Sack, Weapon.Sling, Hero.Roya));
-            Assert.AreEqual("الخذاريف", Progress.GearName(Gear.Football, Weapon.Bow, Hero.Roya));
             var p = new Profile { hero = Hero.Roya };
-            p.owned.Add("rw_top");
-            p.Equip(Looks.Find("rw_top"));
+            p.owned.Add("bow_crescent");
+            p.Equip(Looks.Find("bow_crescent"));
             Assert.AreEqual(Weapon.Bow, p.weapon);
-            Assert.AreEqual("كيس الخذاريف", Progress.BoostName(Boost.Sack, p));
-            StringAssert.DoesNotContain("سه", Progress.BoostHelp(Boost.Sack, p), "no arrows in her help text");
+            Assert.AreEqual("جعبة السهام", Progress.BoostName(Boost.Sack, p));
+            p.weapon = Weapon.Sling;
+            Assert.AreEqual("كيس الحصى", Progress.BoostName(Boost.Sack, p));
         }
 
         [Test]

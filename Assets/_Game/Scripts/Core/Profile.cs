@@ -18,7 +18,7 @@ namespace Alhaq.Core
         public int[] best = new int[MaxLevel + 1];        // best score by level id
         public int[] items = new int[4];                  // by Item
         public int[] boosts = new int[3];                 // by Boost
-        public int[] specials = new int[7];               // special shots left, by Progress.Specials (twin, ember, rocket; her candy, henna, incense; the top)
+        public int[] specials = new int[4];               // special shots left, by Progress.Specials (twin, ember, rocket, the top), for either kid
         public int introduced;                            // bit per item (0..3), boost (8..10) and special shot (16..18) whose starter supply was given
         public Gear gear = Gear.Football;                 // the shot last chosen on the level card (plain or a special)
         public Weapon weapon = Weapon.Sling;              // from level 4: play with the نبّاطة, the bow or the football (looks only)
@@ -27,11 +27,9 @@ namespace Alhaq.Core
         public Hero hero = Hero.Hamoudi;                  // who he plays as: حمودي or his sister رؤيا (update 1.7)
         // her look, kept beside his so each kid wears their own (her glasses are her own pick from the shared shelf)
         public string rDress = Looks.RoyaDress, rHead = Looks.RoyaHead, rGlasses = Looks.DefaultGlasses, rHair = Looks.RoyaHair;
-        public string rWeapon = Looks.RoyaWeapon;         // her مهفّة (looks only), in the نبّاطة's place
         public string ball = Looks.DefaultBall;           // football skin (looks only)
-        public string sling = Looks.DefaultWeapon;        // the نبّاطة he shoots with (looks only)
-        public string bow = "";                           // his bow, once one is bought from السلاح (looks only); "" = none yet
-        public string rBow = "";                          // her الخذروف, her bow-slot weapon, once bought (looks only); "" = none yet
+        public string sling = Looks.DefaultWeapon;        // the نبّاطة, whoever is played (looks only)
+        public string bow = "";                           // the bow, once one is bought from السلاح, whoever is played (looks only); "" = none yet
         public string ammo = Looks.DefaultAmmo;           // the حصى and its trail, for the نبّاطة and the bow alike (looks only)
         public bool music = true, sfx = true, haptics = true;
         public bool allLevels;                            // every level open (the unlock purchase, once it is on sale)
@@ -93,8 +91,8 @@ namespace Alhaq.Core
                 case Shelf.Glasses: return r ? rGlasses : glasses;
                 case Shelf.Hair: return r ? rHair : hair;
                 case Shelf.Ball: return ball;
-                case Shelf.Weapon: return r ? rWeapon : sling;
-                case Shelf.Bow: return r ? rBow : bow;   // his bow, or her الخذروف
+                case Shelf.Weapon: return sling;
+                case Shelf.Bow: return bow;
                 default: return ammo;
             }
         }
@@ -105,11 +103,11 @@ namespace Alhaq.Core
         public (string thobe, string head, string glasses, string hair) Wearing(Hero h) =>
             h == Hero.Roya ? (rDress, rHead, rGlasses, rHair) : (thobe, head, glasses, hair);
 
-        /// <summary>A bow-slot weapon to play with: his bow or her الخذروف, once bought. The bow slot joins the level card then.</summary>
-        public bool HasBow => IsRoya ? !string.IsNullOrEmpty(rBow) : !string.IsNullOrEmpty(bow);
+        /// <summary>A bow has been bought: it joins the level card's weapon button, for either kid.</summary>
+        public bool HasBow => !string.IsNullOrEmpty(bow);
 
-        /// <summary>The look a weapon is drawn with: the bow slot (his bow or her الخذروف) while owned, else his نبّاطة or her مهفّة.</summary>
-        public string WeaponLook(Weapon w) => w == Weapon.Bow && HasBow ? (IsRoya ? rBow : bow) : IsRoya ? rWeapon : sling;
+        /// <summary>The look a weapon is drawn with: the bow while one is owned, else the نبّاطة. The same for both kids.</summary>
+        public string WeaponLook(Weapon w) => w == Weapon.Bow && HasBow ? bow : sling;
 
         /// <summary>
         /// Wear a piece. A نبّاطة, a bow or a ball skin from السلاح is also what he plays with from then on (he can switch
@@ -117,18 +115,16 @@ namespace Alhaq.Core
         /// </summary>
         public void Equip(Look look)
         {
-            // her pieces go on her, his on him; a shared one (glasses) on whoever is being played
+            // her pieces go on her, his on him; the glasses on whoever is being played; the weapons are shared
             bool r = look.hero == Hero.Roya || look.hero == null && IsRoya;
-            if (r && (look.shelf == Shelf.Thobe || look.shelf == Shelf.Head || look.shelf == Shelf.Glasses || look.shelf == Shelf.Hair || look.shelf == Shelf.Weapon || look.shelf == Shelf.Bow))
+            if (r && (look.shelf == Shelf.Thobe || look.shelf == Shelf.Head || look.shelf == Shelf.Glasses || look.shelf == Shelf.Hair))
             {
                 switch (look.shelf)
                 {
                     case Shelf.Thobe: rDress = look.id; break;
                     case Shelf.Head: rHead = look.id; break;
                     case Shelf.Glasses: rGlasses = look.id; break;
-                    case Shelf.Hair: rHair = look.id; break;
-                    case Shelf.Bow: rBow = look.id; weapon = Weapon.Bow; break;   // her الخذروف
-                    default: rWeapon = look.id; if (weapon == Weapon.Bow || weapon == Weapon.Ball) weapon = Weapon.Sling; break;
+                    default: rHair = look.id; break;
                 }
                 return;
             }
@@ -172,12 +168,10 @@ namespace Alhaq.Core
                 ["rHead"] = rHead,
                 ["rGlasses"] = rGlasses,
                 ["rHair"] = rHair,
-                ["rWeapon"] = rWeapon,
                 ["ball"] = ball,
                 ["weapon"] = weapon.ToString(),
                 ["sling"] = sling,
                 ["bow"] = bow,
-                ["rBow"] = rBow,
                 ["ammo"] = ammo,
                 ["music"] = music,
                 ["sfx"] = sfx,
@@ -266,13 +260,19 @@ namespace Alhaq.Core
             }
             ReadInts(o.Get("items"), p.items, 0, 999);
             ReadInts(o.Get("boosts"), p.boosts, 0, 999);
-            ReadInts(o.Get("specials"), p.specials, 0, 999);
             p.introduced = o.Int("introduced");
-            if (Enum.TryParse(o.Str("gear", "Football"), out Gear g) && g != Gear.Pebbles) p.gear = g;
+            ReadSpecials(o.Get("specials"), p);
+            string gearName = o.Str("gear", "Football");
+            gearName = gearName == "Candy" ? "Twin" : gearName == "Henna" ? "Ember" : gearName == "Incense" ? "Rocket" : gearName;   // her old shots
+            if (Enum.TryParse(gearName, out Gear g) && g != Gear.Pebbles) p.gear = g;
             var owned = Json.Arr(o.Get("owned"));
             if (owned != null)
                 foreach (var x in owned)
-                    if (x is string s && Looks.Find(s) != null && !p.owned.Contains(s)) p.owned.Add(s);
+                    if (x is string s)
+                    {
+                        if (Looks.Find(s) != null) { if (!p.owned.Contains(s)) p.owned.Add(s); }
+                        else p.coins += Looks.Refund(s);              // once: the piece is not written back
+                    }
             p.thobe = ValidLook(o.Str("thobe"), Shelf.Thobe, p);
             p.head = ValidLook(o.Str("head"), Shelf.Head, p);
             p.glasses = ValidLook(o.Str("glasses"), Shelf.Glasses, p);
@@ -283,11 +283,9 @@ namespace Alhaq.Core
             p.rHead = ValidLook(o.Str("rHead"), Shelf.Head, p, Hero.Roya);
             p.rGlasses = ValidLook(o.Str("rGlasses"), Shelf.Glasses, p, Hero.Roya);
             p.rHair = ValidLook(o.Str("rHair"), Shelf.Hair, p, Hero.Roya);
-            p.rWeapon = ValidLook(o.Str("rWeapon"), Shelf.Weapon, p, Hero.Roya);
             string oldSling = o.Str("sling");
             p.sling = ValidLook(oldSling, Shelf.Weapon, p);
             p.bow = ValidLook(o.Str("bow"), Shelf.Bow, p);          // "" when he has none
-            p.rBow = ValidLook(o.Str("rBow"), Shelf.Bow, p, Hero.Roya);   // her الخذروف, "" when she has none
             p.ammo = ValidLook(o.Str("ammo"), Shelf.Ammo, p);
             if (Enum.TryParse(o.Str("weapon", "Sling"), out Weapon wpn) && Enum.IsDefined(typeof(Weapon), wpn)) p.weapon = wpn;
             // until update 1.6 a bow was worn in the نبّاطة's place: it is his bow now (and what he plays with, if he played
@@ -380,6 +378,24 @@ namespace Alhaq.Core
             p.english = o.Bool("english");
             Progress.IntroduceSpecials(p);                    // saves from before the special shots were a stock: a starter supply each
             return p;
+        }
+
+        /// <summary>
+        /// The special shots' stock. Update 1.7 saved seven (twin, ember, rocket, رؤيا's three, the top); hers were dropped
+        /// on 25 December 2026, so what was left of them joins his: the handful the twin, the henna the ember, the incense
+        /// the rocket. The "starter supply given" bits (16 up) move the same way.
+        /// </summary>
+        static void ReadSpecials(object src, Profile p)
+        {
+            var l = Json.Arr(src);
+            if (l == null || l.Count != 7) { ReadInts(src, p.specials, 0, 999); return; }
+            var old = new int[7];
+            ReadInts(src, old, 0, 999);
+            for (int i = 0; i < 3; i++) p.specials[i] = Math.Min(999, old[i] + old[i + 3]);
+            p.specials[3] = old[6];
+            bool top = (p.introduced & (1 << 22)) != 0;
+            p.introduced &= ~(0xF << 19);
+            if (top) p.introduced |= 1 << 19;
         }
 
         static List<object> IntList(int[] a)

@@ -20,10 +20,6 @@ namespace Alhaq.Core
         Split,       // a twin ball split in two (Ball = the new ball)
         Pierce,      // a rocket ball went through a block
         Burn,        // an ember mark burnt a block at the end of the turn
-        Crumble,     // a sweet of حفنة القرقيعان crumbled on the block it hit (it is gone, counted as landed)
-        Henna,       // a نقش الحناء mark went on a block (BlockId); at the end of the turn, each block of its row takes a Burn-like hit
-        HennaRow,    // a henna-marked row lost its 1 at the end of the turn (Pos = the mark, BlockId = the marked block)
-        Smoke,       // المبخرة's smoke rose up a column (Pos = the block hit, To = the top of the column)
         TopSpin,     // الدوّامة spun on the block it hit (Pos)
     }
 
@@ -65,7 +61,7 @@ namespace Alhaq.Core
         public Gear Kind;
         public bool Split;       // a twin that has already split (and every twin it made)
         public bool Pierced;     // a rocket that has already gone through a block
-        public bool Spent;       // her shots and الدوّامة: the special part has happened (a sweet: it was one of a handful)
+        public bool Spent;       // الدوّامة: it has spun on its first block
         public int Inside;       // pass-through piece the ball is still inside after using it (-1: none)
         public int Ignore;       // block the ball is passing through (honeycomb drop, rocket); cleared on the next contact (-1: none)
         public int StuckOn;      // honeycomb holding the ball (-1: none)
@@ -105,7 +101,6 @@ namespace Alhaq.Core
         public int Dates { get; private set; }              // dates dropped by broken blocks
         public int BlockHits { get; private set; }          // every contact with a solid piece (for «ارتدادات!»)
         public readonly HashSet<int> EmberTouched = new HashSet<int>();
-        public readonly HashSet<int> HennaMarked = new HashSet<int>();
 
         /// <summary>A windy level's sideways push (Weather.Wind): added to a ball's unit direction per second, so it curves.</summary>
         public double Wind;
@@ -128,7 +123,6 @@ namespace Alhaq.Core
         {
             Breaks = GoldBreaks = Pickups = Score = Dates = BlockHits = 0;
             EmberTouched.Clear();
-            HennaMarked.Clear();
         }
 
         /// <summary>Limit an aim direction to at least the minimum launch angle above the ground; returns a unit vector.</summary>
@@ -207,17 +201,6 @@ namespace Alhaq.Core
                     b.PrevPos = _start;
                     b.Dir = _dir;
                     Events.Add(new SimEvent(SimEventType.Launch, t0, i, _start, Vec2.Zero, _dir, ContactKind.Wall, -1, 0));
-                    if (b.Kind == Gear.Candy && !b.Spent)
-                    {
-                        // حفنة القرقيعان: the handful opens as it leaves: two more sweets either side of the aim
-                        b.Spent = true;
-                        foreach (double a in new[] { -R.CandySpreadDeg, R.CandySpreadDeg })
-                        {
-                            var sweet = b;
-                            sweet.Dir = ClampAim(_dir.Rotated(a), R);
-                            _spawns.Add(sweet);
-                        }
-                    }
                     // the ball only flies for the part of this step after its launch time
                     Move(ref b, i, Math.Max(0, Time + dt - t0), Math.Max(Time, t0));
                     continue;
@@ -312,16 +295,6 @@ namespace Alhaq.Core
                 {
                     BlockHits++;
                     if (b.Kind == Gear.Ember) EmberTouched.Add(blk.Id);
-                    if (b.Kind == Gear.Henna && b.Spent) HennaMarked.Add(blk.Id);     // after the first (Special marks it), every block it touches
-                    if (b.Kind == Gear.Candy)
-                    {
-                        // a sweet hits the first block it meets and crumbles there: it is gone (no bounce)
-                        HitBlock(ref b, index, blk, t, n);
-                        b.Landed = true;
-                        _landedCount++;
-                        Events.Add(new SimEvent(SimEventType.Crumble, t, index, b.Pos, n, b.Dir, kind, blk.Id, blk.Hp));
-                        return;
-                    }
                     if (b.Kind == Gear.Rocket && !b.Pierced)
                     {
                         // الكورة الصاروخية: the first block it meets takes the hit and the ball flies straight through
@@ -358,10 +331,10 @@ namespace Alhaq.Core
                         _spawns.Add(clone);
                     }
                 }
-                if (kind == ContactKind.Block && !b.Spent && (b.Kind == Gear.Henna || b.Kind == Gear.Incense || b.Kind == Gear.Top))
+                if (kind == ContactKind.Block && !b.Spent && b.Kind == Gear.Top)
                 {
                     b.Spent = true;
-                    Special(b.Kind, blk, t, index, b.Pos);
+                    SpinTop(blk, t, index, b.Pos);
                 }
                 if (kind == ContactKind.Block && blk.Kind == PieceKind.Honeycomb && blk.Alive)
                 {
@@ -449,72 +422,18 @@ namespace Alhaq.Core
             }
         }
 
-        /// <summary>
-        /// Her shots and الدوّامة, on the first block one hits (after its own hit): نقش الحناء marks it for the end of the turn
-        /// (and every block it touches after that);
-        /// المبخرة's smoke takes IncenseSmoke off every block above it in its column; الدوّامة takes TopSpin off each of
-        /// the 8 round it.
-        /// </summary>
-        void Special(Gear kind, Block blk, double t, int ball, Vec2 pos)
+        /// <summary>الدوّامة, on the first block it hits (after its own hit): TopSpin off each of the 8 round it.</summary>
+        void SpinTop(Block blk, double t, int ball, Vec2 pos)
         {
-            switch (kind)
-            {
-                case Gear.Henna:
-                    HennaMarked.Add(blk.Id);
-                    Events.Add(new SimEvent(SimEventType.Henna, t, ball, blk.Centre, Vec2.Zero, Vec2.Zero, ContactKind.Block, blk.Id, blk.Hp));
-                    break;
-                case Gear.Incense:
+            Events.Add(new SimEvent(SimEventType.TopSpin, t, ball, pos, Vec2.Zero, Vec2.Zero, ContactKind.Block, blk.Id, blk.Hp));
+            for (int dr = -1; dr <= 1; dr++)
+                for (int dc = -1; dc <= 1; dc++)
                 {
-                    Vec2 top = blk.Centre;
-                    var above = new List<Block>();
-                    foreach (var o in Board.Blocks)
-                        if (o.Alive && o.Solid && o.Row >= 0 && o.Col == blk.Col && o.Row < blk.Row) above.Add(o);
-                    above.Sort((x, y) => y.Row.CompareTo(x.Row));            // nearest first, as the smoke rises
-                    if (above.Count > 0) top = above[above.Count - 1].Centre;
-                    Events.Add(new SimEvent(SimEventType.Smoke, t, ball, blk.Centre, Vec2.Zero, Vec2.Zero, ContactKind.Block, blk.Id, blk.Hp, top));
-                    foreach (var o in above) Damage(o, R.IncenseSmoke, t, ball, o.Centre, Vec2.Zero, Vec2.Zero);
-                    break;
+                    if (dr == 0 && dc == 0) continue;
+                    Block nb = Board.At(blk.Row + dr, blk.Col + dc);
+                    if (nb == null || !nb.Solid || nb.Row < 0) continue;
+                    Damage(nb, R.TopSpin, t, ball, nb.Centre, Vec2.Zero, Vec2.Zero);
                 }
-                case Gear.Top:
-                    Events.Add(new SimEvent(SimEventType.TopSpin, t, ball, pos, Vec2.Zero, Vec2.Zero, ContactKind.Block, blk.Id, blk.Hp));
-                    for (int dr = -1; dr <= 1; dr++)
-                        for (int dc = -1; dc <= 1; dc++)
-                        {
-                            if (dr == 0 && dc == 0) continue;
-                            Block nb = Board.At(blk.Row + dr, blk.Col + dc);
-                            if (nb == null || !nb.Solid || nb.Row < 0) continue;
-                            Damage(nb, R.TopSpin, t, ball, nb.Centre, Vec2.Zero, Vec2.Zero);
-                        }
-                    break;
-            }
-        }
-
-        /// <summary>
-        /// نقش الحناء: at the end of the turn every block in the row of a marked block loses HennaRow (each block once, however
-        /// many marks its row has; the marked block too, if it still stands).
-        /// </summary>
-        public void ApplyHenna()
-        {
-            if (HennaMarked.Count == 0) return;
-            var rows = new Dictionary<int, Block>();
-            foreach (int id in HennaMarked)
-            {
-                Block m = Board.Find(id);
-                if (m == null) continue;
-                if (!rows.ContainsKey(m.Row) || m.Id < rows[m.Row].Id) rows[m.Row] = m;
-            }
-            HennaMarked.Clear();
-            var keys = new List<int>(rows.Keys);
-            keys.Sort();
-            foreach (int row in keys)
-            {
-                var mark = rows[row];
-                Events.Add(new SimEvent(SimEventType.HennaRow, Time, -1, mark.Centre, Vec2.Zero, Vec2.Zero, ContactKind.Block, mark.Id, 0));
-                var inRow = new List<Block>();
-                foreach (var o in Board.Blocks) if (o.Alive && o.Solid && o.Row == row) inRow.Add(o);
-                inRow.Sort((x, y) => x.Col.CompareTo(y.Col));
-                foreach (var o in inRow) Damage(o, R.HennaRow, Time, -1, o.Centre, Vec2.Zero, Vec2.Zero, SimEventType.Burn);
-            }
         }
 
         /// <summary>كورة الجمر: at the end of the turn every block an ember ball touched loses EmberBurn more.</summary>

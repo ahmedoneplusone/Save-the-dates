@@ -67,8 +67,7 @@ namespace Alhaq.Game.UI
             caption.style.unityTextAlign = TextAnchor.MiddleCenter;
             caption.style.color = new Color(0.47f, 0.3f, 0.12f);
             var weapon = GearRules.WeaponFor(gear, p.weapon);           // the نبّاطة or the bow, for LoadKind.Sling
-            string words = kind == LoadKind.Eat ? Loc.T("على الخريطة") : kind == LoadKind.Sling ? (p.IsRoya ? (p.WeaponLook(weapon) == "rw_top" ? Loc.T("نجهّز الخذروف") : Loc.T("نجهّز المهفّة"))
-                : weapon == Weapon.Bow ? Loc.T("نجهّز القوس") : Loc.T("نجهّز النبّاطة")) : Loc.T("نسخّن الكورة");
+            string words = kind == LoadKind.Eat ? Loc.T("على الخريطة") : kind == LoadKind.Sling ? (weapon == Weapon.Bow ? Loc.T("نجهّز القوس") : Loc.T("نجهّز النبّاطة")) : Loc.T("نسخّن الكورة");
 
             Anim.Run(In, k =>
             {
@@ -143,7 +142,6 @@ namespace Alhaq.Game.UI
             float sw = kit.bow ? 34f : 40f;
             var piece = El.Img(kit.piece ?? ammo.rock, stage, sw);
             piece.style.position = Position.Absolute;
-            if (kit.piece == null) piece.style.display = DisplayStyle.None;      // التيلة: only the marble in her fingers
             float sh = piece.style.height.value.value;
             float scale = sprite != null ? sw / sprite.rect.width : 1f;                    // UI px for a picture px
             Vector2 pivot = sprite != null ? new Vector2(sprite.pivot.x, sprite.rect.height - sprite.pivot.y) * scale : new Vector2(sw / 2f, sh * 0.75f);
@@ -158,8 +156,7 @@ namespace Alhaq.Game.UI
             Vector2 tipB = grip + new Vector2(flip * kit.tipB.x, -kit.tipB.y) * (px * scale);
             Vector2 rest = kit.bow ? (tipA + tipB) / 2f : (tipA + tipB) / 2f + new Vector2(0f, 6f);
             Vector2 pulled = kit.bow ? rest + new Vector2(-20f, 0f) : new Vector2(grip.x + 18f, grip.y + 22f);
-            // the leather pouch dot belongs to his نبّاطة only — her مهفّة and التيلة have no bands or pouch
-            var band = new Band(tipA, tipB, rest, kit.line, kit.bow ? 1.6f : 3f, !kit.bow && !kit.NoBands);
+            var band = new Band(tipA, tipB, rest, kit.line, kit.bow ? 1.6f : 3f, !kit.bow);
             stage.Add(band);
             band.BringToFront();
             // the حصاة in the pouch, or the arrow on the string
@@ -178,14 +175,9 @@ namespace Alhaq.Game.UI
                     float e = Anim.InOut(t / pull);
                     pouch = Vector2.Lerp(rest, pulled, e);
                     kid.style.rotate = new Rotate(-5f * e);
-                    // the مهفّة tilts back for its flap; his نبّاطة barely moves as the pouch is drawn
-                    // the خذروف winds back as the string is pulled; the مهفّة tilts back for its flap; his نبّاطة barely moves
-                    piece.style.rotate = new Rotate((kit.top ? -40f : kit.fan ? -15f : 4f) * e);
-                    if (!kit.NoBands)   // the ratchet of a drawn band — her tools have none
-                    {
-                        int tick = Mathf.FloorToInt(e * 4f);
-                        if (tick != ticks) { ticks = tick; Sound.I?.Play("aim_tick", 0.35f, 0.8f + 0.1f * tick, 0.02f); }
-                    }
+                    piece.style.rotate = new Rotate(4f * e);
+                    int tick = Mathf.FloorToInt(e * 4f);           // the ratchet of a drawn band
+                    if (tick != ticks) { ticks = tick; Sound.I?.Play("aim_tick", 0.35f, 0.8f + 0.1f * tick, 0.02f); }
                 }
                 else if (t < release) pouch = pulled + new Vector2(Mathf.Sin(t * 90f) * 0.8f, 0);      // holding, trembling a little
                 else
@@ -194,9 +186,7 @@ namespace Alhaq.Game.UI
                     if (ticks < 99) { ticks = 99; Sound.I?.Play(kit.sound, 0.9f); Sound.I?.Buzz(15); }
                     pouch = Vector2.LerpUnclamped(pulled, rest, Anim.OutElastic(Mathf.Clamp01(e * 1.6f)));
                     kid.style.rotate = new Rotate(Mathf.Lerp(-5f, 4f, Mathf.Clamp01(e * 3f)) * (1f - e));
-                    // the مهفّة swings forward from its tilt-back — the flap that sends the حصاة
-                    // on release the خذروف whirls fast; the مهفّة swings forward from its tilt — the flap that sends the حصاة
-                    piece.style.rotate = new Rotate(kit.top ? -40f + 400f * Anim.OutCubic(e) : (kit.fan ? -15f : 4f) * (1f - Mathf.Clamp01(e * 3f)));
+                    piece.style.rotate = new Rotate(4f * (1f - Mathf.Clamp01(e * 3f)));
                 }
                 band.Pouch = pouch;
                 band.MarkDirtyRepaint();

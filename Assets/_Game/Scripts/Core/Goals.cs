@@ -35,7 +35,7 @@ namespace Alhaq.Core
                 var opens = new List<(int at, string name)>();
                 foreach (Item i in Enum.GetValues(typeof(Item))) opens.Add((Progress.IntroLevel(i), Progress.ItemNames[(int)i]));
                 foreach (Boost b in Enum.GetValues(typeof(Boost))) opens.Add((Progress.IntroLevel(b), Progress.BoostNames[(int)b]));
-                foreach (var g in Progress.SpecialsFor(p.hero)) opens.Add((GearRules.UnlockLevel(g), Progress.GearNames[(int)g]));
+                foreach (var g in Progress.Specials) opens.Add((GearRules.UnlockLevel(g), Progress.GearNames[(int)g]));
                 opens.Sort((a, b) => a.at.CompareTo(b.at));
                 foreach (var o in opens)
                 {

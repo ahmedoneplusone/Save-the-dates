@@ -156,11 +156,61 @@ def shop_entry(name, size, note):
     entries.append({'name': 'shop/' + name, 'file': 'shop/%s.png' % name, 'category': 'shop', 'width': size[0], 'height': size[1],
                     'pxPerUnit': 4, 'pivot': {'x': size[0] / 2, 'y': size[1] / 2}, 'notes': NOTE + ' ' + note})
 
-HEADBOX = (150, 40, 618, 640)
 for did, name, price, fn in R.DRESSES:
     t, c, sh, cuff, _ = fn()
     ba, fa = R.arms(c, cuff=cuff)
-    size = render(svg(body(R.legs_shoes(sh, '#FFFFFF') + t + ba + fa)), os.path.join(SHOP, 'icon_' + did.replace('dress_', 'rdress_') + '.png'), (150, 560, 640, 1220))
+    size = render(svg(body(R.legs_shoes(sh, '#FFFFFF') + t + ba + fa)), os.path.join(SHOP, 'icon_' + did.replace('dress_', 'rdress_') + '.png'), (136, 576, 692, 1224))
+    shop_entry('icon_' + did.replace('dress_', 'rdress_'), size, 'Shop tile: the جلابية.')
+# (haircuts, head pieces and ready looks need no pictures: the shop stacks the layers themselves, KidHead and KidPortrait)
+
+json.dump(entries, open(os.path.join(OUT, 'manifest_roya.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+print(len(entries), 'parts')
+
+# ---- her loader close-up (KidBust): seven eating faces made from her face like his (Tools/kid/faces.py), and her
+# sleeves in each جلابية's colour (his white ones recoloured)
+LOADER = os.path.join(OUT, 'loader'); os.makedirs(LOADER, exist_ok=True)
+env = dict(os.environ, ROYA_FACE=os.path.join(PARTS, 'roya_face_default.png'), ROYA_OUT=LOADER)
+subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'roya_faces.py')], env=env, check=True)
+for f in ('smirk', 'look', 'eager', 'aah', 'chew1', 'chew2', 'yum'):
+    entries.append({'name': 'loader/roya_face_' + f, 'file': 'loader/roya_face_%s.png' % f, 'category': 'loader', 'width': 395, 'height': 329,
+                    'pxPerUnit': 4, 'pivot': {'x': 198, 'y': 165}, 'notes': NOTE + ' Her eating face in the loader (Tools/roya/roya_faces.py).'})
+
+def sleeve(src, dst, colour):
+    a = np.array(Image.open(src).convert('RGBA')).astype(float)
+    c = np.array([int(colour[i:i + 2], 16) for i in (1, 3, 5)], float)
+    cloth = (a[..., :3].min(-1) > 200) & (a[..., 3] > 0)
+    k = a[..., :3].mean(-1, keepdims=True) / 250.0
+    a[..., :3] = np.where(cloth[..., None], np.clip(c * k, 0, 255), a[..., :3])
+    Image.fromarray(a.astype(np.uint8), 'RGBA').save(dst)
+
+for did, name, price, fn in R.DRESSES:
+    k = KEY[did]
+    _, c, sh, _, _ = fn()
+    for part, (w, h, px, py) in (('arm_upper', (101, 331, 50, 281)), ('arm_fore', (106, 293, 53, 242))):
+        sleeve(os.path.join(SRC, part + '_white.png'), os.path.join(LOADER, 'roya_%s_%s.png' % (part, k)), c)
+        entries.append({'name': 'loader/roya_%s_%s' % (part, k), 'file': 'loader/roya_%s_%s.png' % (part, k), 'category': 'loader', 'width': w, 'height': h,
+                        'pxPerUnit': 4, 'pivot': {'x': px, 'y': py}, 'notes': NOTE + ' Her sleeve in the loader, in this جلابية\'s colour.'})
+
+# ---- shop pictures: each piece on her (a جلابية on its own, a haircut or head piece on her head), and her ready looks
+SHOP = os.path.join(OUT, 'shop'); os.makedirs(SHOP, exist_ok=True)
+
+def render(svg_text, path, box):
+    tmp = path + '.svg'
+    open(tmp, 'w').write(svg_text)
+    subprocess.run(['rsvg-convert', '-w', '768', '-h', '1280', tmp, '-o', path], check=True)
+    os.remove(tmp)
+    im = Image.open(path).convert('RGBA').crop(box)
+    im.save(path)
+    return im.size
+
+def shop_entry(name, size, note):
+    entries.append({'name': 'shop/' + name, 'file': 'shop/%s.png' % name, 'category': 'shop', 'width': size[0], 'height': size[1],
+                    'pxPerUnit': 4, 'pivot': {'x': size[0] / 2, 'y': size[1] / 2}, 'notes': NOTE + ' ' + note})
+
+for did, name, price, fn in R.DRESSES:
+    t, c, sh, cuff, _ = fn()
+    ba, fa = R.arms(c, cuff=cuff)
+    size = render(svg(body(R.legs_shoes(sh, '#FFFFFF') + t + ba + fa)), os.path.join(SHOP, 'icon_' + did.replace('dress_', 'rdress_') + '.png'), (136, 576, 692, 1224))
     shop_entry('icon_' + did.replace('dress_', 'rdress_'), size, 'Shop tile: the جلابية.')
 for hid, name, price, fn in R.HAIRS:
     size = render(R.compose(hair=hid, headp='head_none'), os.path.join(SHOP, 'icon_r' + hid + '.png'), HEADBOX if hid not in ('hair_braids', 'hair_long', 'hair_side_braid', 'hair_ponytail') else (110, 120, 658, 900))

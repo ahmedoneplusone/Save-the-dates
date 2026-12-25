@@ -11,8 +11,8 @@ namespace Alhaq.Core
 
     /// <summary>
     /// Who the player plays as: حمودي, or his sister رؤيا (update 1.7, the developer's request of 15 November 2026). Each
-    /// has a wardrobe of their own (his ثياب, شماغ and قصّات; her جلابيات, طرح and قصّات) and their own weapons (his
-    /// نبّاطات and bows; her مهافات and التيلة); the glasses, balls and حصى are shared.
+    /// has a wardrobe of their own (his ثياب, شماغ and قصّات; her جلابيات, طرح and قصّات); everything they play with is shared:
+    /// the نبّاطات, bows, balls, حصى and special shots (her own weapons were dropped on 25 December 2026), and the glasses.
     /// </summary>
     public enum Hero { Hamoudi, Roya }
 
@@ -33,12 +33,12 @@ namespace Alhaq.Core
         public readonly string name;      // Arabic shelf label
         public readonly int price;        // 0 = he already has it
         public readonly string color;     // main colour (thobes) or accent, as #RRGGBB
-        public readonly Hero? hero;       // whose piece it is (null: either kid's, as glasses, balls and حصى)
+        public readonly Hero? hero;       // whose piece it is (null: either kid's, as glasses, weapons, balls and حصى)
 
         public Look(string id, Shelf shelf, string name, int price, string color = "#FFFFFF", Hero? hero = null)
         {
             this.id = id; this.shelf = shelf; this.name = name; this.price = price; this.color = color;
-            this.hero = hero ?? (shelf == Shelf.Thobe || shelf == Shelf.Head || shelf == Shelf.Hair || shelf == Shelf.Weapon || shelf == Shelf.Bow
+            this.hero = hero ?? (shelf == Shelf.Thobe || shelf == Shelf.Head || shelf == Shelf.Hair
                                  ? Hero.Hamoudi : (Hero?)null);
         }
 
@@ -136,16 +136,12 @@ namespace Alhaq.Core
             new Look("sl_falcon", Shelf.Weapon, "الصقر", 1000, "#C08A55"),
             new Look("sl_neon", Shelf.Weapon, "النيون", 1000, "#FF3FD1"),
             new Look("sl_gold", Shelf.Weapon, "الذهب", 1500, "#D4A21C"),
-            // her main weapon (update 1.7): the woven palm-frond fan, her counterpart to his نبّاطة — a flap sends the حصاة on a gust
-            new Look("rw_fan", Shelf.Weapon, "المهفّة", 0, "#C9963F", Hero.Roya),
             // the bows, a weapon of their own and the dearest things in the shop: their own draw and release, and a جعبة on his
             // back the arrows fly back into (none is free: the bow joins the level card's weapon button once one is bought)
             new Look("bow_bedouin", Shelf.Bow, "قوس البدو", 1800, "#A2652F"),
             new Look("bow_crescent", Shelf.Bow, "قوس الهلال", 2200, "#C0C8D8"),
             new Look("bow_falcon", Shelf.Bow, "قوس الصقر", 2600, "#C08A55"),
             new Look("bow_warrior", Shelf.Bow, "قوس المحارب", 3500, "#1C1C24"),
-            // رؤيا's bow-slot weapon: the خذروف (spinning top), her counterpart to his bow — wound up and flung, flinging the حصاة as a spinning top
-            new Look("rw_top", Shelf.Bow, "الخذروف", 900, "#C8923F", Hero.Roya),
 
             // the حصى and the trail each leaves behind it (with a bow, the arrows take the same colours and trail)
             new Look("rk_plain", Shelf.Ammo, "حصاة", 0, "#B09E84"),
@@ -180,11 +176,11 @@ namespace Alhaq.Core
 
         public static readonly string[] ShelfNames = { "ثياب", "شماغ", "نظارات", "قصّات", "كور", "نبّاطات", "حصى", "أقواس" };
         /// <summary>Her shelves' names where they differ from his.</summary>
-        public static readonly string[] ShelfNamesRoya = { "جلابيات", "طرحة", "نظارات", "قصّات", "كور", "مهفّات", "حصى", "خذاريف" };
+        public static readonly string[] ShelfNamesRoya = { "جلابيات", "طرحة", "نظارات", "قصّات", "كور", "نبّاطات", "حصى", "أقواس" };
         public static string ShelfName(Shelf s, Hero h) => (h == Hero.Roya ? ShelfNamesRoya : ShelfNames)[(int)s];
 
-        public const string RoyaDress = "rdress_pink", RoyaHead = "rhead_band", RoyaHair = "rhair_braids", RoyaWeapon = "rw_fan";
-        public static bool IsRoya(string lookId) => lookId != null && (lookId.StartsWith("rdress_") || lookId.StartsWith("rhead_") || lookId.StartsWith("rhair_") || lookId.StartsWith("rw_"));
+        public const string RoyaDress = "rdress_pink", RoyaHead = "rhead_band", RoyaHair = "rhair_braids";
+        public static bool IsRoya(string lookId) => lookId != null && (lookId.StartsWith("rdress_") || lookId.StartsWith("rhead_") || lookId.StartsWith("rhair_"));
 
         /// <summary>A bow, not a نبّاطة: arrows and a جعبة instead of حصى and a مخباة.</summary>
         public static bool IsBow(string weaponId) => weaponId != null && weaponId.StartsWith("bow_");
@@ -198,6 +194,9 @@ namespace Alhaq.Core
             var look = Find(weaponId);
             return "weapons/" + (look != null && IsWeaponShelf(look.shelf) ? weaponId : DefaultWeapon);
         }
+
+        /// <summary>What رؤيا's own weapons cost while they were sold (until 25 December 2026): a save that bought one gets its dates back.</summary>
+        public static int Refund(string lookId) => lookId == "rw_top" ? 900 : lookId == "rw_tila" ? 300 : 0;
 
         static Dictionary<string, Look> _byId;
 
@@ -236,7 +235,6 @@ namespace Alhaq.Core
                 case Shelf.Thobe: return RoyaDress;
                 case Shelf.Head: return RoyaHead;
                 case Shelf.Hair: return RoyaHair;
-                case Shelf.Weapon: return RoyaWeapon;
                 default: return Default(s);
             }
         }

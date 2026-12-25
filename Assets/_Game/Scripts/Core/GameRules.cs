@@ -51,10 +51,6 @@ namespace Alhaq.Core
 
         // ---- gear (Port Plan "Gear")
         public double TwinSplitDeg = 30;         // كورة التوأم: the twin leaves at this angle from the bounce
-        public double CandySpreadDeg = 7;        // حفنة القرقيعان: the two outer sweets leave this far either side of the aim
-        public int HennaRow = 1;                 // نقش الحناء: taken off every block in a marked row, at the end of the turn. It marked only
-                                                 // the first block it hit until the developer asked for her shots to match his (bot: 54% -> 70%)
-        public int IncenseSmoke = 1;             // المبخرة: taken off every block above the first one hit, in its column
         public int TopSpin = 1;                  // الدوّامة: taken off each of the 8 blocks round the first one hit
         public int EmberBurn = 1;                // كورة الجمر: taken off every block it touched, at the end of the turn (one more hit; it was half a hit when hits took 2)
 
@@ -89,11 +85,7 @@ namespace Alhaq.Core
         Twin,        // كورة التوأم (world 1 boss): splits in two on its first block hit
         Ember,       // كورة الجمر (world 2 boss): every block it touches loses 1 more at the end of the turn
         Rocket,      // الكورة الصاروخية (world 3 boss): passes through the first block it hits
-        // رؤيا's special shots (update 1.7), opened by the same bosses as his, and الدوّامة for both kids from world 4
-        Candy,       // حفنة القرقيعان: leaves as three sweets in a fan; each crumbles on the first block it hits
-        Henna,       // نقش الحناء: marks every block it touches; at the end of the turn each marked row loses 1 (each block once)
-        Incense,     // المبخرة: the first block it hits sends smoke up its column: every block above loses 1
-        Top,         // الدوّامة: the first block it hits, it spins on: each of the 8 blocks round it loses 1
+        Top,         // الدوّامة (world 4 boss): the first block it hits, it spins on: each of the 8 blocks round it loses 1
     }
 
     /// <summary>
@@ -139,9 +131,6 @@ namespace Alhaq.Core
                 case Gear.Twin: return Chapters.Last(1) + 1;
                 case Gear.Ember: return Chapters.Last(2) + 1;
                 case Gear.Rocket: return Chapters.Last(3) + 1;
-                case Gear.Candy: return Chapters.Last(1) + 1;
-                case Gear.Henna: return Chapters.Last(2) + 1;
-                case Gear.Incense: return Chapters.Last(3) + 1;
                 case Gear.Top: return Chapters.Last(4) + 1;
                 default: return int.MaxValue;
             }
