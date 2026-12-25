@@ -1,7 +1,6 @@
 name: iOS IPA from the repo (no PC)
 
-# Exports the Xcode project with Unity on Linux (cheap minutes), then compiles it into an unsigned .ipa on a Mac
-# (Mac minutes count ten times on a private repo, so only that step runs there).
+# Exports the Xcode project with Unity on Linux, then compiles it into an unsigned .ipa on a Mac.
 # Started by hand, or by a push to claude/game whose commit message contains [ipa].
 
 on:
@@ -55,8 +54,8 @@ jobs:
 
   ipa:
     needs: export
-    runs-on: macos-15
-    timeout-minutes: 60
+    runs-on: macos-15-intel      # Apple-chip machines ran out on 25 December 2026; this one compiles for the iPhone just the same
+    timeout-minutes: 120
     steps:
       - uses: actions/download-artifact@v4
         with:

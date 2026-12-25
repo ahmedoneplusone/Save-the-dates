@@ -16,17 +16,23 @@ on:
         description: Build number (reads the branch ios-xcode-<build>)
         required: true
         default: "1"
+      machine:
+        description: Mac to build on (the Intel one when GitHub is short of Apple-chip machines)
+        required: false
+        default: macos-15-intel
+        type: choice
+        options: [macos-15-intel, macos-15, macos-14, macos-26]
 
 permissions:
   contents: write
 
 concurrency:
-  group: ios-ipa
+  group: ios-ipa-${{ inputs.machine }}
   cancel-in-progress: false
 
 jobs:
   ipa:
-    runs-on: macos-15
+    runs-on: ${{ inputs.machine }}
     timeout-minutes: 120
     steps:
       - name: Get the Xcode project
