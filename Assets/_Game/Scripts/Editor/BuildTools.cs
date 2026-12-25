@@ -59,7 +59,13 @@ namespace Alhaq.EditorTools
         {
             PrototypeSetup.ApplyProjectSettings();
             if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.iOS)
+            {
+                // the iOS-only editor code (IosPostBuild) is compiled in only after the switch: exporting in the same call
+                // left UserNotifications out of the Xcode project, and build 18 did not link
                 EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.iOS, BuildTarget.iOS);
+                Debug.LogError("[Alhaq] switched to iOS: wait for Unity to finish compiling, then export again.");
+                return null;
+            }
             EditorUserBuildSettings.development = false;
             const string dir = "Builds/iOS/Xcode";
             var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions

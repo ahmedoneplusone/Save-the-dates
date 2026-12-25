@@ -16,6 +16,10 @@ on:
         description: Build number (reads the branch ios-xcode-<build>)
         required: true
         default: "1"
+      from_run:
+        description: Use the Xcode project that this "iOS IPA from the repo" run exported, instead of a branch from the PC
+        required: false
+        default: ""
       machine:
         description: Mac to build on (the Intel one when GitHub is short of Apple-chip machines)
         required: false
@@ -25,6 +29,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: ios-ipa-${{ inputs.machine }}
@@ -36,15 +41,24 @@ jobs:
     timeout-minutes: 120
     steps:
       - name: Get the Xcode project
+        if: inputs.from_run == ''
         uses: actions/checkout@v4
         with:
           ref: ios-xcode-${{ inputs.build }}
           path: dl
           lfs: false
 
+      - name: Get the Xcode project exported on GitHub
+        if: inputs.from_run != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: xcode
+          run-id: ${{ inputs.from_run }}
+          github-token: ${{ github.token }}
+
       - name: Unpack
         run: |
-          cat $(ls dl/xcode.tar.gz.part* | sort) > xcode.tar.gz
+          if [ -d dl ]; then cat $(ls dl/xcode.tar.gz.part* | sort) > xcode.tar.gz; fi
           shasum -a 256 xcode.tar.gz
           mkdir xcode
           tar -xzf xcode.tar.gz -C xcode
