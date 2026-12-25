@@ -489,6 +489,9 @@ namespace Alhaq.Game.UI.Screens
             _dangerK = 0f;
             _danger.style.display = DisplayStyle.None;
             _dangerChip.style.opacity = 0;
+            Anim.Stop(_roundBox);                              // a level left in the middle of «جولة اللقط»
+            _roundBox.style.display = DisplayStyle.None;
+            _roundShownSec = -1;
             _speedShown = false;
             _speedRing.style.display = DisplayStyle.None;
             Anim.Scale(_speed, 1f);
@@ -509,7 +512,7 @@ namespace Alhaq.Game.UI.Screens
         {
             var p = _app.Profile;
             var s = _app.Session;
-            if (s.Loop == null || s.Loop.Phase != Phase.Aim) return;
+            if (s.Loop == null || s.Loop.Phase != Phase.Aim || s.ItemInAir) return;
             if (!Progress.ItemOpen(p, item))
             {
                 _app.Ui.Toast(Loc.T(Progress.ItemNames[(int)item]) + Loc.T(" يفتح في ") + Ar.Level(Progress.IntroLevel(item)));

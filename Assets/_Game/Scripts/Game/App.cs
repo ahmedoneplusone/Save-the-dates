@@ -34,6 +34,8 @@ namespace Alhaq.Game
         enum Page { Title, Map, Play, Shop }
         Page _page;
         int _lastPlayedId;
+        string _day;            // the day the map was last drawn for
+        float _exitAt = -10f;   // the first back press on the title (a second one soon after leaves the game)
         int _levelsStarted;     // the map picks a fresh track after each level
 
         void Awake()
@@ -131,6 +133,7 @@ namespace Alhaq.Game
         void MapPage()
         {
             _page = Page.Map;
+            _day = Progress.DayKey(DateTime.Now);
             _title.Hide(); _shop.Hide(); _hud.Hide();
             RollMissions();
             Session.SetVisible(false);
@@ -195,12 +198,14 @@ namespace Alhaq.Game
             _sharing = true;
             Ui.Toast(Loc.T("نجهّز الصورة..."));
             var (go, rt, root) = UI.ShareCard.Begin();
-            UI.ShareCard.Build(root, this, loop, L);
+            bool built = true;
+            try { UI.ShareCard.Build(root, this, loop, L); }
+            catch (Exception e) { built = false; Debug.LogException(e); }      // else the share button would stay dead
             // two frames so the off-screen panel lays out and paints into the texture
             yield return new WaitForEndOfFrame();
             yield return new WaitForEndOfFrame();
             byte[] png = null;
-            try { png = UI.ShareCard.Capture(rt); }
+            try { if (built) png = UI.ShareCard.Capture(rt); }
             catch (Exception e) { Debug.LogWarning("share capture: " + e.Message); }
             UI.ShareCard.End(go, rt);
             if (png != null && png.Length > 0) Meta.Share.Image(png, UI.ShareCard.Caption(loop, L));
@@ -354,7 +359,9 @@ namespace Alhaq.Game
 
         public void Pause()
         {
-            if (_page != Page.Play || Ui.HasPopup) return;
+            if (_page != Page.Play || Ui.HasPopup || Session.Loop == null) return;
+            // already won or lost, the card is on its way: leaving from here would throw the win away (and the catching round)
+            if (Session.Loop.Phase == Phase.Won || Session.Loop.Phase == Phase.Lost) return;
             Session.Paused = true;
             Cards.Pause(this);
         }
@@ -397,6 +404,9 @@ namespace Alhaq.Game
             if (Session.Revive()) _hud.Show();
         }
 
+        TurnLoop _countedLoop;      // the level whose dates and mission counts were already added, up to these numbers
+        int _countedDates, _countedBroken, _countedGold, _countedPickups;
+
         void OnLevelEnded()
         {
             // a piece on trial goes back after its one level, and is offered once the result card is up
@@ -405,18 +415,28 @@ namespace Alhaq.Game
             {
                 Save();
                 Session.Dress(Profile);
-                if (!Profile.Owns(tried)) Anim.Run(1.4f, _ => { }, () => Cards.TrialOffer(this, tried));
+                // over the result card only: a quick tap on to the next level must not get it dropped into the play
+                var ended = Session.Loop;
+                if (!Profile.Owns(tried)) Anim.Run(1.4f, _ => { }, () =>
+                {
+                    if (_page == Page.Play && Session.Loop == ended && Ui.HasPopup) Cards.TrialOffer(this, tried);
+                });
             }
             var loop = Session.Loop;
             var L = loop.Level;
             bool daily = LevelLibrary.IsDaily(L), weekly = LevelLibrary.IsWeekly(L), special = daily || weekly;
             int coinsBefore = Profile.coins;
+            // a level that goes on after the paid save ends twice: the second time counts only what was added since
+            if (_countedLoop != loop) { _countedLoop = loop; _countedDates = _countedBroken = _countedGold = _countedPickups = 0; }
+            int dates = loop.Dates - _countedDates, broken = loop.Broken - _countedBroken;
+            int gold = loop.GoldBroken - _countedGold, pickups = loop.Pickups - _countedPickups;
+            _countedDates = loop.Dates; _countedBroken = loop.Broken; _countedGold = loop.GoldBroken; _countedPickups = loop.Pickups;
             RollMissions();
             var missionsDone = Missions.Record(Profile, new MissionPlay
             {
                 won = loop.Phase == Phase.Won, practice = loop.Options.practice, daily = daily,
-                special = Progress.IsSpecial(loop.Gear), stars = loop.Stars, broken = loop.Broken,
-                gold = loop.GoldBroken, pickups = loop.Pickups, itemsUsed = Session.ItemsUsed,
+                special = Progress.IsSpecial(loop.Gear), stars = loop.Stars, broken = broken,
+                gold = gold, pickups = pickups, itemsUsed = Session.ItemsUsed,
             });
             if (missionsDone.Count > 0) MissionsDone(missionsDone, 0f);
             // a win adds points to دوري الحواري (update 1.7)
@@ -434,7 +454,7 @@ namespace Alhaq.Game
                 // «بلا نهاية» ends only when the goat eats: the turns lasted are the score
                 int turns = loop.Turn - 1;
                 bool best = Endless.Record(Profile, turns, loop.Score);
-                int coins = Progress.RecordLoss(Profile, loop.Dates);
+                int coins = Progress.RecordLoss(Profile, dates);
                 Save();
                 Cards.EndlessOver(this, loop, turns, best, coins);
                 CheckAchievements(1.5f);
@@ -442,7 +462,7 @@ namespace Alhaq.Game
             }
             if (loop.Phase == Phase.Won && loop.Options.practice)
             {
-                Progress.RecordPractice(Profile, loop.Dates);
+                Progress.RecordPractice(Profile, dates);
                 Save();
                 Cards.PracticeWin(this, L, loop, coinsBefore, Profile.coins);
                 CheckAchievements(2.4f);
@@ -451,7 +471,7 @@ namespace Alhaq.Game
             if (loop.Phase == Phase.Won)
             {
                 int before = Progress.HighestBeaten(Profile);
-                var r = Progress.RecordWin(Profile, L.id, loop.Stars, loop.FinalScore, loop.Dates, DateTime.Now);
+                var r = Progress.RecordWin(Profile, L.id, loop.Stars, loop.FinalScore, dates, DateTime.Now);
                 if (Session.ItemsUsed == 0) Profile.cleanWins++;
                 List<Reward> extra = daily ? Progress.RecordDailyWin(Profile, DateTime.Now) : null;
                 Progress.WeeklyResult? week = null;
@@ -465,7 +485,17 @@ namespace Alhaq.Game
                 if (gear == Gear.Football) gear = null;          // the football arrives with its own scene at level 4
                 // the map plays this win out next time it shows: new stars fly up, a first clear moves the kid on
                 if (!special && (loop.Stars > r.oldStars || r.firstClear))
-                    _celebration = new MapScreen.Celebration { level = L.id, oldStars = r.oldStars, newStars = Mathf.Max(r.oldStars, loop.Stars), advance = r.firstClear && L.id > before };
+                {
+                    var c = new MapScreen.Celebration { level = L.id, oldStars = r.oldStars, newStars = Mathf.Max(r.oldStars, loop.Stars), advance = r.firstClear && L.id > before };
+                    // won again before going back to the map: the first win's stars and the kid's step on are still to be shown
+                    if (_celebration != null && _celebration.level == L.id)
+                    {
+                        c.oldStars = Mathf.Min(c.oldStars, _celebration.oldStars);
+                        c.newStars = Mathf.Max(c.newStars, _celebration.newStars);
+                        c.advance |= _celebration.advance;
+                    }
+                    _celebration = c;
+                }
                 if (Session.CatchRoundCaught > 0)
                 {
                     // «جولة اللقط»: every date caught in the rain is a date in the bag
@@ -478,7 +508,7 @@ namespace Alhaq.Game
             }
             else
             {
-                int coins = Progress.RecordLoss(Profile, loop.Dates);
+                int coins = Progress.RecordLoss(Profile, dates);
                 Save();
                 Cards.Lose(this, L, loop, coins, special);
                 CheckAchievements(1.5f);
@@ -541,7 +571,14 @@ namespace Alhaq.Game
         void OnApplicationPause(bool paused)
         {
             if (Profile == null) return;
-            if (!paused) { Notifications.Clear(); return; }               // back in front: no reminder waiting
+            if (!paused)
+            {
+                Notifications.Clear();                                    // back in front: no reminder waiting
+                // left open overnight on the map: today's missions, gift and challenge instead of yesterday's
+                string today = Progress.DayKey(DateTime.Now);
+                if (_day != today && _page == Page.Map && !Ui.HasPopup && !Loader.Busy && !_map.Celebrating) { _day = today; RollMissions(); RefreshMap(); }
+                return;
+            }
             Save();
             Notifications.Schedule(Profile, DateTime.Now);
             _cloud?.Flush();
@@ -564,7 +601,8 @@ namespace Alhaq.Game
         /// </summary>
         void MaybeAskReminders()
         {
-            if (_page != Page.Map || Ui.HasPopup || Profile.notifyAsked || !Missions.Open(Profile)) return;
+            // not under the loading curtain or over the stars flying up: the question waits its turn
+            if (_page != Page.Map || Ui.HasPopup || Loader.Busy || _map.Celebrating || Profile.notifyAsked || !Missions.Open(Profile)) return;
             Profile.notifyAsked = true;
             Save();
             Cards.AskReminders(this);
@@ -578,11 +616,15 @@ namespace Alhaq.Game
         /// <summary>Try a piece from the shop in the next level (Progress.StartTrial), then come back to the map's level card.</summary>
         public void TryInLevel(Look look)
         {
+            int beaten = Progress.HighestBeaten(Profile);
+            // the first levels are the نبّاطة's own: before level 4 there is no level to try a piece in
+            if (beaten < 3) { Ui.Toast(Loc.Pick("تجرّب القطع بعد ", "You can try pieces after ") + Ar.Level(3)); return; }
             if (!Progress.StartTrial(Profile, look)) return;
             Save();
             Session.Dress(Profile);
             ShowMap();
-            int next = System.Math.Max(4, System.Math.Min(Progress.HighestBeaten(Profile) + 1, Profile.MaxLevel));   // a level with the football and the weapons
+            int next = Math.Min(beaten + 1, Profile.MaxLevel);        // 4 or later: a level with the football and the weapons
+            if (!Progress.IsOpen(Profile, next) && beaten >= 4) next = beaten;      // the next one is not open: a replay of the last
             OpenLevelCard(next);
             Ui.Toast(Loc.T("تجربة: ") + Loc.T(look.name), 2.2f);
         }
@@ -622,15 +664,12 @@ namespace Alhaq.Game
         {
             var k = Keyboard.current;
             if (k == null || !k.escapeKey.wasPressedThisFrame) return;
+            if (Loader.Busy || _page == Page.Map && _map.Celebrating) return;       // the page is changing: nothing to step back from yet
             if (Ui.HasPopup)
             {
                 var top = Ui.TopPopup;
-                var close = top.Q(className: "close");
-                if (close != null)
-                {
-                    Ui.Pop(top);
-                    if (_page == Page.Play) Session.Paused = false;
-                }
+                // exactly what the card's own X does (resume the level, answer «no», show the next card)
+                if (top.userData is Action close) close();
                 return;
             }
             switch (_page)
@@ -638,7 +677,11 @@ namespace Alhaq.Game
                 case Page.Play: Pause(); break;
                 case Page.Shop: ShowMap(); break;
                 case Page.Map: ShowTitle(); break;
-                default: Application.Quit(); break;
+                default:
+                    if (Time.unscaledTime - _exitAt < 2.5f) { Application.Quit(); break; }
+                    _exitAt = Time.unscaledTime;
+                    Ui.Toast(Loc.Pick("اضغط رجوع مرة ثانية للخروج", "Press back again to exit"));
+                    break;
             }
         }
     }

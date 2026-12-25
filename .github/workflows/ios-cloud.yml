@@ -1,0 +1,96 @@
+name: iOS IPA from the repo (no PC)
+
+# Exports the Xcode project with Unity on Linux (cheap minutes), then compiles it into an unsigned .ipa on a Mac
+# (Mac minutes count ten times on a private repo, so only that step runs there).
+# Started by hand, or by a push to claude/game whose commit message contains [ipa].
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/game"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ios-cloud
+  cancel-in-progress: false
+
+jobs:
+  export:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ipa]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-iOS-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: Library-iOS-
+      - name: Export the Xcode project
+        continue-on-error: true      # the exit is ours (manualExit); the next step checks the result
+        uses: game-ci/unity-builder@v6
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          targetPlatform: iOS
+          buildMethod: Alhaq.EditorTools.BuildTools.IosCommandLine
+          manualExit: true
+          allowDirtyBuild: true
+      - name: Pack it
+        run: |
+          test -d Builds/iOS/Xcode/Unity-iPhone.xcodeproj || { echo "::error::Unity did not export the Xcode project."; exit 1; }
+          test -f Builds/iOS/Xcode/prepare_on_mac.sh
+          sudo tar -czf xcode.tar.gz -C Builds/iOS/Xcode .
+          ls -la xcode.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: xcode
+          path: xcode.tar.gz
+          retention-days: 1
+          compression-level: 0
+
+  ipa:
+    needs: export
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: xcode
+      - name: Compile without signing
+        run: |
+          mkdir xcode && tar -xzf xcode.tar.gz -C xcode && rm xcode.tar.gz && cd xcode
+          sh prepare_on_mac.sh
+          xcodebuild -project Unity-iPhone.xcodeproj -scheme Unity-iPhone -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" \
+            build > build.log 2>&1 || { grep -E "error:|fatal" build.log | head -n 60; tail -n 80 build.log; exit 1; }
+      - name: Package
+        run: |
+          APP="$(find xcode/build/Build/Products/Release-iphoneos -maxdepth 1 -name '*.app' | head -n 1)"
+          test -n "$APP"
+          V=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$APP/Info.plist")
+          B=$(/usr/libexec/PlistBuddy -c 'Print CFBundleVersion' "$APP/Info.plist")
+          mkdir Payload && cp -R "$APP" Payload/
+          zip -qry "SaveTheDates-$V.ipa" Payload
+          shasum -a 256 "SaveTheDates-$V.ipa"
+          echo "V=$V" >> "$GITHUB_ENV"; echo "B=$B" >> "$GITHUB_ENV"
+      - name: Publish on a pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="ios-build-$B"
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1 || \
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --prerelease --target "$GITHUB_SHA" \
+              --title "iOS $V build $B (unsigned .ipa)" --notes "Built from $GITHUB_SHA without the PC. Install with Sideloadly."
+          gh release upload "$TAG" "SaveTheDates-$V.ipa" --clobber --repo "$GITHUB_REPOSITORY"
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcode-build-log
+          path: xcode/build.log
+          retention-days: 7

@@ -18,7 +18,17 @@ namespace Alhaq.Game.Play
         public LevelData Level => Loop?.Level;
         public float Speed { get; private set; } = 1f;
         public Item? Targeting { get; private set; }
-        public bool Paused;
+        bool _paused;
+        /// <summary>The level stands still. An aim under way is let go: the finger's release would never be seen.</summary>
+        public bool Paused
+        {
+            get => _paused;
+            set
+            {
+                if (value && !_paused) DropAim();
+                _paused = value;
+            }
+        }
         public bool Active => _root.gameObject.activeSelf;
         /// <summary>The تسريع toggle: switched on while the balls fly, it runs this kick at x2 and goes off again when they are all back.</summary>
         public bool FastOn { get; private set; }
@@ -320,6 +330,10 @@ namespace Alhaq.Game.Play
             _bites.Clear();
             EndFinale();
             _finaleDone = false;
+            _hitStop = 0f;
+            _itemLock = 0f;
+            _goatQuiet = 0;
+            _nearRow.Clear();
             Speed = 1f;
             FastOn = false;
             Targeting = null;
@@ -340,6 +354,14 @@ namespace Alhaq.Game.Play
             SetDanger(false, true);
             Sound.I?.Music(level.boss ? "boss" : "play", level.id);   // a new level picks a new track
             Sound.I?.Ambience(_scenery.AmbienceClip);
+        }
+
+        void DropAim()
+        {
+            if (_aiming || _pulling) { _kid.HidePull(); _kid.HideGuide(); }
+            _aiming = false;
+            _pulling = false;
+            _pressBlocked = true;          // until the next touch: the tap that closes the pause card must not aim or use an item
         }
 
         void SetDanger(bool on, bool quiet = false)
@@ -584,7 +606,7 @@ namespace Alhaq.Game.Play
         /// <summary>Kick the stream in a direction (used by the finger and by the test tools).</summary>
         public bool Fire(Vec2 dir)
         {
-            if (Loop == null || Loop.Phase != Phase.Aim) return false;
+            if (Loop == null || Loop.Phase != Phase.Aim || _itemLock > 0f) return false;
             // the kid kicks from the ball: anything still falling goes into his thobe on the way
             if (_kid.Catching) FinishCatch();
             _fx.CollectAll();
@@ -638,7 +660,7 @@ namespace Alhaq.Game.Play
         /// <summary>Start using an item: فزعة and the shake happen at once; the slipper and watermelon wait for a tap.</summary>
         public bool StartItem(Item i)
         {
-            if (Loop == null || Loop.Phase != Phase.Aim) return false;
+            if (Loop == null || Loop.Phase != Phase.Aim || _itemLock > 0f) return false;
             if (NeedsTarget(i))
             {
                 Targeting = Targeting == i ? (Item?)null : i;
@@ -673,8 +695,16 @@ namespace Alhaq.Game.Play
             _board.ShowTargeting(null);
         }
 
+        // A thrown slipper or watermelon is still in the air: no kick and no other item until it lands, or it would land in
+        // the middle of the kick and be used up for nothing. Counts down by itself, so it can never hold the level.
+        float _itemLock;
+        /// <summary>A thrown item is on its way (the item buttons wait).</summary>
+        public bool ItemInAir => _itemLock > 0f;
+        const float ItemFlight = 3f;
+
         void UseTargetAt(Vec2 p)
         {
+            var thrownIn = Loop;
             var item = Targeting.Value;
             int col = (int)Math.Floor((p.X - _rules.BoardLeft) / _rules.CellPitch);
             int row = (int)Math.Floor((p.Y - _rules.BoardTop) / _rules.CellPitch);
@@ -690,8 +720,11 @@ namespace Alhaq.Game.Play
                 _board.ShowTargeting(null);
                 _pressBlocked = true;
                 Sound.I?.Play("item_slipper");
+                _itemLock = ItemFlight;
                 _fx.Slipper(target, () =>
                 {
+                    if (Loop != thrownIn) return;                 // restarted while it flew
+                    _itemLock = 0f;
                     Loop.UseSlipper(id);
                     RouteEvents();
                     _board.Shake(0.4f);
@@ -707,8 +740,11 @@ namespace Alhaq.Game.Play
                 _pressBlocked = true;
                 Sound.I?.Play("item_watermelon");
                 var centre = new Vec2(_rules.ColX(col) + _rules.CellSize / 2, _rules.RowY(row) + _rules.CellSize / 2);
+                _itemLock = ItemFlight;
                 _fx.Watermelon(centre, () =>
                 {
+                    if (Loop != thrownIn) return;
+                    _itemLock = 0f;
                     Loop.UseWatermelon(row, col);
                     RouteEvents();
                     _board.Shake(0.9f);
@@ -722,8 +758,7 @@ namespace Alhaq.Game.Play
         {
             ItemsUsed++;
             ItemUsed?.Invoke(i);
-            if (Loop.Phase == Phase.Won) OnTurnEnded();
-            else RecheckDanger();
+            if (Loop.Phase != Phase.Won) RecheckDanger();      // a win was already announced by the loop's own TurnEnded
         }
 
         /// <summary>Items and the revive can lift the danger without a turn ending.</summary>
@@ -770,6 +805,7 @@ namespace Alhaq.Game.Play
             }
             if (!Paused) DriveKid();
             float vdt = Paused ? 0f : dt * warp;
+            if (_itemLock > 0f) _itemLock -= vdt;
             if (Loop.Phase == Phase.Flying)
             {
                 float alpha = (float)(Loop.Accumulator / _rules.Dt);
@@ -929,6 +965,7 @@ namespace Alhaq.Game.Play
             switch (Loop.Phase)
             {
                 case Phase.Aim:
+                    if (_itemLock > 0f) { _pressBlocked = pressed; return; }
                     if (Targeting != null)
                     {
                         if (up) UseTargetAt(finger);
@@ -993,6 +1030,11 @@ namespace Alhaq.Game.Play
 
                 case Phase.Flying:
                     if (down) ToggleSpeed();                             // tap the board to speed up, like the تسريع button
+                    break;
+
+                case Phase.Lost:
+                    // the goat has had her bite: a tap goes straight to the card
+                    if (down && _endDelay < 1.3f && _endDelay > 0.15f) _endDelay = 0.15f;
                     break;
             }
         }

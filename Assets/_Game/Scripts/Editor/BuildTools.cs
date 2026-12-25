@@ -114,6 +114,9 @@ namespace Alhaq.EditorTools
             }
         }
 
+        /// <summary>Batch-mode entry point for the cloud (.github/workflows/ios-cloud.yml): exports the Xcode project.</summary>
+        public static void IosCommandLine() => EditorApplication.Exit(IOS() == null ? 1 : 0);
+
         /// <summary>Batch-mode entry point; exits with 0 when the build succeeded.</summary>
         public static void CommandLine()
         {

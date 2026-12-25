@@ -110,7 +110,7 @@ namespace Alhaq.Game.UI.Screens
                 El.Tap(slot, () =>
                 {
                     if (!Progress.BoostOpen(p, boost)) { ui.Toast(Loc.T(Progress.BoostName(boost, Wpn(), p.hero)) + Loc.T(" يفتح في ") + Ar.Level(Progress.IntroLevel(boost))); return; }
-                    if (!chosen[k] && p.boosts[k] <= 0) { OfferBoost(app, boost, () => Refresh(slot, p, k, chosen[k]), Wpn()); return; }
+                    if (!chosen[k] && p.boosts[k] <= 0) { OfferBoost(app, boost, () => { chosen[k] = p.boosts[k] > 0; Refresh(slot, p, k, chosen[k]); }, Wpn()); return; }      // bought from here: it is for this level
                     chosen[k] = !chosen[k];
                     Refresh(slot, p, k, chosen[k]);
                     if (chosen[k]) ui.Toast(Progress.BoostHelp(boost, Wpn(), p.hero), 1.4f);
@@ -468,7 +468,8 @@ namespace Alhaq.Game.UI.Screens
             Row(card, Loc.T("التنبيهات"), Glyph.Kind.Calendar, p.notify && p.notifyAsked, on =>
             {
                 p.notifyAsked = true;
-                app.SetReminders(on);
+                // the phone said no: the switch must not stay on
+                app.SetReminders(on, ok => { if (on && !ok && ui.TopPopup == card) { ui.Pop(card); Settings(app); } });
             });
             // no « » here: Unity's text engine moves a quote mark that starts a line to the far end and points it the
             // wrong way, so the game's name stands on its own

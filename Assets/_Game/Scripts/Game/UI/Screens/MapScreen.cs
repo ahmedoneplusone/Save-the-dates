@@ -972,7 +972,9 @@ namespace Alhaq.Game.UI.Screens
             const float w = 270, h = 132;
             var sign = new VisualElement { pickingMode = PickingMode.Ignore };
             sign.style.position = Position.Absolute;
-            El.Rect(sign, (UiRoot.W - w) / 2f, 300, w, h + 36);
+            El.Rect(sign, 0, 300, w, h + 36);
+            sign.style.left = new Length(50, LengthUnit.Percent);        // the middle of the screen on wide ones (iPad) too
+            sign.style.marginLeft = -w / 2f;
             shade.Add(sign);
             foreach (float px in new[] { w * 0.26f, w * 0.74f - 8f })
             {
@@ -1059,6 +1061,8 @@ namespace Alhaq.Game.UI.Screens
 
         public void Hide() => _root.style.display = DisplayStyle.None;
         public bool Visible => _root.style.display == DisplayStyle.Flex;
+        /// <summary>A win is being played out (or waits for the curtain): taps, back and other cards wait for it.</summary>
+        public bool Celebrating => _blocker.style.display == DisplayStyle.Flex;
 
         public void ScrollToCurrent(bool smooth) => ScrollToLevel(Progress.Current(_app.Profile), smooth);
 

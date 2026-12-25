@@ -345,7 +345,7 @@ namespace Alhaq.Game.UI.Screens
             _looksPage.style.display = page == 0 ? DisplayStyle.Flex : DisplayStyle.None;
             _gearPage.style.display = page == 1 ? DisplayStyle.Flex : DisplayStyle.None;
             _armsPage.style.display = page == 2 ? DisplayStyle.Flex : DisplayStyle.None;
-            if (page == 0) Refresh(); else if (page == 1) BuildGear(); else RefreshArms();
+            if (page == 0) Refresh(); else if (page == 1) { if (_gearList != null) _gearList.scrollOffset = Vector2.zero; BuildGear(); } else RefreshArms();
         }
 
         // ------------------------------------------------------------------ looks
@@ -542,16 +542,24 @@ namespace Alhaq.Game.UI.Screens
             El.Tap(t, () => { _tryingOutfit = o; _trying = null; Refresh(); });
         }
 
+        /// <summary>Not enough dates: say how many are missing, and shake the button that was pressed.</summary>
+        void Short(int price, VisualElement button)
+        {
+            int missing = price - _app.Profile.coins;
+            _app.Ui.Toast(missing > 0 ? Loc.Pick("ناقصك ", "You need ") + Ar.Num(missing) + Loc.Pick(" من التمر", " more dates") : Loc.T("ما عندك تمر كافي"));
+            Anim.Shake(button);
+        }
+
         void Buy()
         {
             var p = _app.Profile;
             if (_tryingOutfit != null)
             {
-                if (!Progress.Buy(p, _tryingOutfit)) { _app.Ui.Toast(Loc.T("ما عندك تمر كافي")); Anim.Shake(_buy); return; }
+                if (!Progress.Buy(p, _tryingOutfit)) { Short(Looks.MissingPrice(p, _tryingOutfit), _buy); return; }
             }
             else if (_trying != null)
             {
-                if (!Progress.Buy(p, _trying)) { _app.Ui.Toast(Loc.T("ما عندك تمر كافي")); Anim.Shake(_buy); return; }
+                if (!Progress.Buy(p, _trying)) { Short(_trying.price, _pageShown == 2 ? _armsBuy : _buy); return; }
                 p.Equip(_trying);
             }
             else return;
@@ -632,17 +640,24 @@ namespace Alhaq.Game.UI.Screens
 
         // ------------------------------------------------------------------ items and boosts
 
+        ScrollView _gearList;
+
         void BuildGear()
         {
             var p = _app.Profile;
             El.SetCoins(_coins, p.coins);
-            _gearPage.Clear();
-            var scroll = new ScrollView(ScrollViewMode.Vertical);
-            El.Rect(scroll, 8, 0, 374, 0);
-            scroll.style.bottom = 0;
-            scroll.style.height = StyleKeyword.Auto;
-            scroll.verticalScrollerVisibility = ScrollerVisibility.Auto;
-            _gearPage.Add(scroll);
+            // the list is filled again after each buy, but it stays the same list: it keeps its place instead of jumping up
+            if (_gearList == null)
+            {
+                _gearList = new ScrollView(ScrollViewMode.Vertical);
+                El.Rect(_gearList, 8, 0, 374, 0);
+                _gearList.style.bottom = 0;
+                _gearList.style.height = StyleKeyword.Auto;
+                _gearList.verticalScrollerVisibility = ScrollerVisibility.Auto;
+                _gearPage.Add(_gearList);
+            }
+            var scroll = _gearList;
+            scroll.Clear();
             Header(scroll, Loc.T("الأغراض"), Loc.T("تستخدمها مرة وحدة وسط المستوى"));
             for (int i = 0; i < 4; i++)
             {
@@ -714,7 +729,7 @@ namespace Alhaq.Game.UI.Screens
             El.Text(Ar.Num(price), "btn-label", b, 16).style.marginLeft = 4;
             El.Tap(b, () =>
             {
-                if (!buy()) { _app.Ui.Toast(Loc.T("ما عندك تمر كافي")); Anim.Shake(b); return; }
+                if (!buy()) { Short(price, b); return; }
                 Sound.I?.Play("coin");
                 _app.Save();
                 BuildGear();

@@ -132,6 +132,8 @@ namespace Alhaq.Game.UI
         public void Pop(VisualElement card)
         {
             if (!_stack.Remove(card)) return;
+            // while it shrinks away its buttons are dead: a quick second tap on العب or التالي would run them twice
+            card.RegisterCallback<PointerDownEvent>(e => e.StopImmediatePropagation(), TrickleDown.TrickleDown);
             Anim.PopOut(card, () => card.RemoveFromHierarchy());
             if (_stack.Count == 0) _dim.style.display = DisplayStyle.None;
             else { _dim.BringToFront(); _stack[_stack.Count - 1].BringToFront(); }

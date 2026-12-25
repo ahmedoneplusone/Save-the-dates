@@ -3,7 +3,9 @@
     "rootNamespace": "Alhaq.EditorTools",
     "references": [
         "Alhaq.Core",
-        "Alhaq.Game"
+        "Alhaq.Game",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
     ],
     "includePlatforms": [
         "Editor"

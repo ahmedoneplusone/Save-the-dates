@@ -61,7 +61,7 @@ namespace Alhaq.Game.Play
         readonly SpriteRenderer[] _legBlur = new SpriteRenderer[7];
         readonly SpriteRenderer[] _bolts = new SpriteRenderer[4];
         readonly SpriteRenderer _legSmear;
-        bool _kicking;
+        bool _kicking, _kickPose;       // _kickPose: the body is the football pose (one leg, the other drawn by the Flash kick)
         float _flashT = -1f, _flashK, _legPh, _boltT;
         // catching dates: he holds the hem of his thobe up as a pouch and runs under the falling dates
         readonly SpriteRenderer _pouch, _pouchHand;
@@ -307,6 +307,9 @@ namespace Alhaq.Game.Play
         void SetBody()
         {
             string body = "shop/parts/" + Pre + "body_" + _colour;
+            // on both feet, except while the Flash kick draws his kicking leg: the plain body is the football pose, its back
+            // leg hidden behind the thobe, so between kicks he stood on one leg (رؤيا always stands on both)
+            if (!_roya && !_kickPose && Sprites.Get(body + "_stand") != null && !Armless) body += "_stand";
             Set("body", Armless && Sprites.Get(body + "_armless") != null ? body + "_armless" : body);
             _rig.SetBodySprite(_parts["body"].sprite);
             SetArm();
@@ -342,9 +345,10 @@ namespace Alhaq.Game.Play
             _weaponOn = _rig.On;
             _footDX = _weaponOn ? -4f : FootDX;          // the shots leave from in front of his tummy, a little left of his middle
             _hem = false;
+            _kickPose = false;
             SetBody();
             _kickT = 1f; _cheerT = _shockT = _shakeT = -1f;
-            _kicking = false; _flashT = -1f; _flashK = 0f; _legPh = 0f; _boltT = 0f;
+            _kicking = _kickPose = false; _flashT = -1f; _flashK = 0f; _legPh = 0f; _boltT = 0f;
             foreach (var g in _legBlur) g.enabled = false;
             foreach (var b in _bolts) b.enabled = false;
             _legSmear.enabled = false;
@@ -614,6 +618,7 @@ namespace Alhaq.Game.Play
             if (_kicking) _flashT = 0.14f; else if (_flashT > 0f) _flashT -= dt;
             bool flash = _flashT > 0f && !_weaponOn;
             _flashK = Mathf.MoveTowards(_flashK, flash ? 1f : 0f, dt * (flash ? 18f : 9f));
+            if (_kickPose != _flashK > 0f) { _kickPose = _flashK > 0f; SetBody(); }
             if (_flashK > 0f)
             {
                 // one swing a ball: back down, then up and out in under half the gap between two balls, to where the next ball leaves

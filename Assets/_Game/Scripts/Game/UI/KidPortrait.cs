@@ -38,19 +38,19 @@ namespace Alhaq.Game.UI
         public float Width => _w;
         public float Height => _w * CanvasH / CanvasW;
 
-        public void Dress(Profile p, bool standing = false)
+        public void Dress(Profile p, bool standing = true)
         {
             var w = p.Wearing();
             Dress(w.thobe, w.head, w.glasses, w.hair, standing);
         }
 
         /// <summary>
-        /// standing: the body standing on both feet (body_*_stand), for the loading curtain where he holds his نبّاطة or
-        /// bow or bounces the ball. The usual body is the football pose, its back leg bent up out of sight behind the
+        /// standing (the default everywhere since 1.7.2: the fitting room, the map and the cards still showed him on one leg):
+        /// the body standing on both feet (body_*_stand). The usual body is the football pose, its back leg bent up out of sight behind the
         /// thobe, which looked like a missing leg there (the developer's phone test of 1.6.1; the same fix as the play rig's
         /// bodies in 1.5, Tools/kid/legs15.py).
         /// </summary>
-        public void Dress(string thobe, string head, string glasses, string hair, bool standing = false)
+        public void Dress(string thobe, string head, string glasses, string hair, bool standing = true)
         {
             var parts = Parts(thobe, head, glasses, hair);
             if (standing && !Looks.IsRoya(thobe)) parts[1] += "_stand";      // she always stands on both feet
