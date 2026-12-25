@@ -933,6 +933,7 @@ namespace Alhaq.Game.UI.Screens
             row.style.marginTop = 10;
             El.Button(Loc.T("أعد المحاولة"), () => { ui.Pop(card); app.Retry(true); }, "", row).style.width = 170;
             El.Button(Loc.T("الخريطة"), () => { ui.Pop(card); app.ShowMap(); }, "btn-white", row).style.width = 110;
+            El.FitHeight(card, ui);
             ui.Push(card);
         }
 
@@ -998,6 +999,7 @@ namespace Alhaq.Game.UI.Screens
             share.style.marginTop = 8;
             share.style.color = new Color(0.2f, 0.55f, 0.85f);
             El.Tap(share, () => app.ShareResult(loop, loop.Level));
+            El.FitHeight(card, ui);
             ui.Push(card);
         }
 
