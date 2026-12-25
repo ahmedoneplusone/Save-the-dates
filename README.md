@@ -234,3 +234,13 @@ key on Google's side, so a lost upload key can be reset through Play Console sup
 - **The loading curtain's kid stands on both feet** (`shop/parts/body_*_stand.png`, `Tools/kid/stand_bodies.py`).
 - **Build 13** (1.6.2, Android versionCode 13, iOS build 13). Files: `Builds/Android/SaveTheDates-1.6.2.apk` (signed with
   the AW upload key) and `Builds/iOS/SaveTheDates-1.6.2.ipa` (unsigned; also on the release `ios-build-13`). 148 tests pass.
+
+## Working from the repo, without the PC (since 1.7.2, 25 December 2026)
+
+- Branch `claude/game` is the game: the whole Unity project. It was copied from the PC and checked file by file (SHA-256).
+- `unity-check.yml` compiles the project and runs the tests on every push. `ios-cloud.yml` makes the unsigned IPA: start it by hand,
+  or put `[ipa]` in the commit message.
+- Both need the repository secrets `UNITY_EMAIL` and `UNITY_PASSWORD`, and GitHub Actions minutes on the account.
+- `ios-ipa.yml` still builds from an export made on the PC (`ios-xcode-<build>`); it needs no Unity secrets.
+- Left out on purpose: `Tools/_signing` (the upload keys and passwords live only on the PC: back them up), Library, Builds, logs.
+- Binaries are in plain git, not LFS.
