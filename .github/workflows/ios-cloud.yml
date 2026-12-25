@@ -78,13 +78,18 @@ jobs:
           zip -qry "SaveTheDates-$V.ipa" Payload
           shasum -a 256 "SaveTheDates-$V.ipa"
           echo "V=$V" >> "$GITHUB_ENV"; echo "B=$B" >> "$GITHUB_ENV"
-      - name: Publish on a pre-release
+      - uses: actions/upload-artifact@v4       # kept first, so a failed publish never loses a finished build
+        with:
+          name: SaveTheDates-ipa
+          path: SaveTheDates-*.ipa
+          retention-days: 14
+      - name: Publish on a pre-release        # --target main: a commit that changes workflows may not be tagged from here
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="ios-build-$B"
           gh release view "$TAG" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1 || \
-            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --prerelease --target "$GITHUB_SHA" \
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --prerelease --target main \
               --title "iOS $V build $B (unsigned .ipa)" --notes "Built from $GITHUB_SHA without the PC. Install with Sideloadly."
           gh release upload "$TAG" "SaveTheDates-$V.ipa" --clobber --repo "$GITHUB_REPOSITORY"
       - if: failure()
