@@ -1,0 +1,262 @@
+{
+  "id": 80,
+  "world": 4,
+  "columns": 7,
+  "startBalls": 10,
+  "seed": 2487,
+  "launchX": 195,
+  "goal": {
+    "type": "gold",
+    "count": 5
+  },
+  "stars": {
+    "two": 15818,
+    "three": 16700
+  },
+  "firstRow": -6,
+  "rows": [
+    {
+      "cells": [
+        {
+          "shape": "tri-tl",
+          "hp": 39
+        },
+        {
+          "shape": "square",
+          "hp": 13
+        },
+        {
+          "special": "honeycomb",
+          "shape": "hex",
+          "hp": 13
+        },
+        {
+          "shape": "square",
+          "hp": 20
+        },
+        {
+          "special": "honeycomb",
+          "shape": "hex",
+          "hp": 13
+        },
+        {
+          "shape": "square",
+          "hp": 13
+        },
+        {
+          "shape": "tri-tr",
+          "hp": 39
+        }]
+    },
+    {
+      "cells": [
+        {
+          "shape": "square",
+          "hp": 11,
+          "gold": true
+        },
+        {
+          "shape": "circle",
+          "hp": 18
+        }, null,
+        {
+          "shape": "square",
+          "hp": 16
+        }, null,
+        {
+          "shape": "circle",
+          "hp": 18
+        },
+        {
+          "shape": "square",
+          "hp": 14
+        }]
+    },
+    {
+      "cells": [
+        {
+          "shape": "circle",
+          "hp": 13
+        },
+        {
+          "shape": "hex",
+          "hp": 34
+        }, null,
+        {
+          "shape": "circle",
+          "hp": 8,
+          "gold": true
+        }, null,
+        {
+          "shape": "hex",
+          "hp": 34
+        },
+        {
+          "shape": "circle",
+          "hp": 13
+        }]
+    },
+    {
+      "cells": [
+        {
+          "shape": "square",
+          "hp": 14
+        }, null, null,
+        {
+          "shape": "square",
+          "hp": 9
+        }, null, null,
+        {
+          "shape": "square",
+          "hp": 14
+        }]
+    },
+    {
+      "cells": [null,
+        {
+          "special": "offshoot",
+          "shape": "square",
+          "hp": 16
+        }, null, null, null,
+        {
+          "special": "offshoot",
+          "shape": "square",
+          "hp": 16
+        }, null]
+    },
+    {
+      "cells": [null, null,
+        {
+          "shape": "square",
+          "hp": 13
+        },
+        {
+          "shape": "circle",
+          "hp": 12
+        },
+        {
+          "shape": "square",
+          "hp": 13
+        }, null, null]
+    },
+    {
+      "cells": [
+        {
+          "shape": "square",
+          "hp": 15
+        },
+        {
+          "shape": "square",
+          "hp": 16
+        }, null,
+        {
+          "shape": "hex",
+          "hp": 13
+        }, null,
+        {
+          "shape": "square",
+          "hp": 13,
+          "gold": true
+        },
+        {
+          "shape": "square",
+          "hp": 15
+        }]
+    },
+    {
+      "cells": [null,
+        {
+          "shape": "square",
+          "hp": 15
+        }, null,
+        {
+          "shape": "circle",
+          "hp": 16
+        }, null,
+        {
+          "shape": "square",
+          "hp": 15
+        }, null]
+    },
+    {
+      "cells": [
+        {
+          "shape": "square",
+          "hp": 16
+        },
+        {
+          "pickup": "ball"
+        },
+        {
+          "shape": "hex",
+          "hp": 16
+        }, null,
+        {
+          "shape": "hex",
+          "hp": 16
+        },
+        {
+          "pickup": "ball"
+        },
+        {
+          "shape": "square",
+          "hp": 16
+        }]
+    },
+    {
+      "cells": [
+        {
+          "shape": "circle",
+          "hp": 16
+        }, null,
+        {
+          "shape": "square",
+          "hp": 16
+        },
+        {
+          "shape": "circle",
+          "hp": 18
+        },
+        {
+          "shape": "square",
+          "hp": 13,
+          "gold": true
+        }, null,
+        {
+          "shape": "circle",
+          "hp": 16
+        }]
+    },
+    {
+      "cells": [null,
+        {
+          "pickup": "pinwheel"
+        },
+        {
+          "shape": "square",
+          "hp": 12,
+          "gold": true
+        },
+        {
+          "special": "firecracker",
+          "shape": "square",
+          "hp": 5
+        },
+        {
+          "shape": "square",
+          "hp": 15
+        },
+        {
+          "pickup": "pinwheel"
+        }, null]
+    },
+    {
+      "cells": [null,
+        {
+          "pickup": "coffee"
+        }, null, null, null,
+        {
+          "pickup": "coffee"
+        }, null]
+    }]
+}

@@ -7,7 +7,8 @@
 # and distributed under MIT License.
 
 # Define macros (only works in top-level gitattributes files)
-[attr]lfs               filter=lfs diff=lfs merge=lfs -text
+# The whole project is about 110 MB, so binaries are kept in plain git: no LFS quota, and every checkout is complete.
+[attr]lfs               -text -diff
 [attr]unity-json        eol=lf linguist-language=json
 [attr]unity-yaml        merge=unityyamlmerge eol=lf linguist-language=yaml
 

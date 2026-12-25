@@ -9,26 +9,72 @@ namespace Alhaq.Core
     public enum Tier { Honey, Apricot, Ruby, Cocoa, Ajwa, Gold }
 
     /// <summary>
-    /// One date block in a 46 x 46 cell. Its outline is kept as collision primitives already grown by
-    /// the ball radius, so a ball is treated as a point and every contact is an exact ray hit.
+    /// What a piece on the board is (Port Plan "Board pieces"). The solid kinds have a number and
+    /// bounce the ball; the pass-through kinds after <see cref="Football"/> have no number and the ball flies through them.
+    /// </summary>
+    public enum PieceKind
+    {
+        Date,        // a plain date block; Gold marks a golden date (تمرة ذهبية)
+        Firecracker, // علبة فرقيع: when broken it bursts and takes FirecrackerBlast off each neighbour
+        Basket,      // زنبيل معلّق: swings one column a turn, two from BasketFastRow down
+        Offshoot,    // فسيلة: grows a SproutHp date block next to it every turn until broken
+        Rock,        // صخرة: falls two rows a turn when the cell below is free
+        Lizard,      // ضب: ignores the first hit each turn
+        Honeycomb,   // شهد: holds a ball for HoneyHold seconds, then drops it straight down
+        Football,    // كورة: +1 ball for the rest of the level (a pile of حصى in levels 1–3)
+        Coffee,      // فنجال قهوة: balls passing through do double damage until they land
+        Door,        // باب نجدي: one of a pair; a ball entering one leaves the other in the same direction
+        Pinwheel,    // فرّارة: sends a ball off in a seeded random direction
+    }
+
+    /// <summary>
+    /// One piece in a 46 x 46 cell. A solid piece keeps its outline as collision primitives already grown
+    /// by the ball radius, so a ball is treated as a point and every contact is an exact ray hit.
+    /// A pass-through piece is a circle the ball centre enters.
     /// </summary>
     public sealed class Block
     {
         public int Id;
         public int Row;
         public int Col;
+        public PieceKind Kind;
         public BlockShape Shape;
         public int Hp;
         public int StartHp;
+        public int Scale = 1;          // from level 4 the numbers were halved (Board.HpScale): a date's kind is picked from StartHp × Scale
         public bool Gold;
         public bool Alive = true;
+
+        public int Link = -1;          // Door: the id of the other door of the pair
+        public int NetHp;              // شبكة on boss levels: hits take from the net first
+        public int NetStartHp;
+        public bool ShieldUp;          // Lizard: the next hit this turn is ignored
+        public bool Guarded;           // نجد's boss: in the column the towers guard this turn (ShieldUp like a lizard)
+        public int SwingDir = 1;       // Basket: +1 right, -1 left
+        public bool Used;              // Coffee, Pinwheel: touched this turn, so it goes at the end of the turn
+
+        public bool Solid => Kind < PieceKind.Football;
+        public bool PassThrough => !Solid;
+        public bool Netted => NetHp > 0;
+
+        /// <summary>An independent copy with its outline rebuilt (the bot plans on copies of the board).</summary>
+        public Block Clone(GameRules r)
+        {
+            var c = new Block
+            {
+                Id = Id, Row = Row, Col = Col, Kind = Kind, Shape = Shape, Hp = Hp, StartHp = StartHp, Scale = Scale, Gold = Gold, Alive = Alive,
+                Link = Link, NetHp = NetHp, NetStartHp = NetStartHp, ShieldUp = ShieldUp, Guarded = Guarded, SwingDir = SwingDir, Used = Used,
+            };
+            c.Rebuild(r);
+            return c;
+        }
 
         public Tier Tier
         {
             get
             {
                 if (Gold) return Tier.Gold;
-                int hp = StartHp;
+                int hp = StartHp * Scale;          // the same kind (and dates) as before the numbers were halved
                 if (hp >= 40) return Tier.Ajwa;
                 if (hp >= 30) return Tier.Cocoa;
                 if (hp >= 20) return Tier.Ruby;
@@ -40,7 +86,7 @@ namespace Alhaq.Core
         // ---- geometry (board units, cell-local outline from the concept art)
         public const double CornerRadius = 7;     // rounded square: inner rect [10, 36] + radius 7
         public const double CircleRadius = 21;    // circle block, centred in the cell
-        public const double BoundRadius = 30;     // covers every shape from the cell centre
+        public const double BoundRadius = 30;     // covers every shape from the cell centre (+ the net pad below)
 
         static readonly Vec2[] HexPts = { new Vec2(23, 1.5), new Vec2(42, 12.5), new Vec2(42, 33.5), new Vec2(23, 44.5), new Vec2(4, 33.5), new Vec2(4, 12.5) };
         static readonly Vec2[] TriTL = { new Vec2(3, 3), new Vec2(43, 3), new Vec2(3, 43) };
@@ -68,15 +114,24 @@ namespace Alhaq.Core
         internal readonly List<Circ> Circs = new List<Circ>(8);
         public Vec2 Origin;     // top-left of the cell
         public Vec2 Centre;     // centre of the cell
+        public double TriggerRadius;   // pass-through pieces: how close the ball centre must come
+        public double Pad;             // extra outline while a net is on
 
-        /// <summary>Rebuild the inflated outline after the block moves (rows come down) or the ball radius changes.</summary>
+        /// <summary>Rebuild the outline after the piece moves (rows come down, a basket swings) or a net comes or goes.</summary>
         public void Rebuild(GameRules r)
         {
             Origin = new Vec2(r.ColX(Col), r.RowY(Row));
             Centre = Origin + new Vec2(23, 23);
             Segs.Clear();
             Circs.Clear();
-            double br = r.BallRadius;
+            if (PassThrough)
+            {
+                TriggerRadius = Kind == PieceKind.Door ? r.DoorRadius : Kind == PieceKind.Football ? r.FootballRadius : r.PickupRadius;
+                Pad = 0;
+                return;
+            }
+            Pad = Netted ? r.NetPad : 0;
+            double br = r.BallRadius + Pad;
             switch (Shape)
             {
                 case BlockShape.Circle:
@@ -145,6 +200,23 @@ namespace Alhaq.Core
             }
             return hit;
         }
+
+        /// <summary>Pass-through pieces: distance along d at which the ball centre enters the trigger circle.</summary>
+        public bool TriggerEntry(Vec2 p, Vec2 d, double maxS, out double s)
+        {
+            s = 0;
+            Vec2 m = p - Centre;
+            double b = m.Dot(d);
+            double cc = m.LengthSq - TriggerRadius * TriggerRadius;
+            if (cc < -1e-9) return false;                    // already inside (it was just used): leave first
+            if (b >= 0) return false;                        // moving away
+            double disc = b * b - cc;
+            if (disc < 0) return false;
+            s = Math.Max(0, -b - Math.Sqrt(disc));
+            return s <= maxS;
+        }
+
+        public bool InsideTrigger(Vec2 p) => (p - Centre).LengthSq < TriggerRadius * TriggerRadius - 1e-9;
 
         /// <summary>True when the point lies inside the inflated outline (used by tests to prove there is no tunnelling).</summary>
         public bool ContainsInflated(Vec2 p, double tolerance)

@@ -112,3 +112,17 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Agent tooling: .NET build output for the Core tests and the level lab, staging for transfers
+/Tools/**/bin/
+/Tools/**/obj/
+/Tools/_stage/
+/Tools/LevelLab/run.log
+/Tools/teen/out/
+/Tools/teen/out_bust/
+
+# Google Play upload key and its password: never commit, always back up
+/Tools/_signing/
+*.keystore
+*.jks
+

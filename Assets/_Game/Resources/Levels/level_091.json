@@ -1,0 +1,229 @@
+{
+  "id": 91,
+  "world": 4,
+  "columns": 7,
+  "startBalls": 13,
+  "seed": 2828,
+  "launchX": 195,
+  "goal": {
+    "type": "clear",
+    "count": 0
+  },
+  "stars": {
+    "two": 20040,
+    "three": 20364
+  },
+  "firstRow": -6,
+  "rows": [
+    {
+      "cells": [null,
+        {
+          "shape": "hex",
+          "hp": 12
+        },
+        {
+          "shape": "circle",
+          "hp": 17
+        },
+        {
+          "shape": "circle",
+          "hp": 17
+        },
+        {
+          "shape": "circle",
+          "hp": 17
+        },
+        {
+          "shape": "hex",
+          "hp": 12
+        }, null]
+    },
+    {
+      "cells": [null, null, null,
+        {
+          "shape": "square",
+          "hp": 23
+        }, null, null, null]
+    },
+    {
+      "cells": [null, null,
+        {
+          "shape": "circle",
+          "hp": 26
+        },
+        {
+          "shape": "circle",
+          "hp": 21
+        },
+        {
+          "shape": "circle",
+          "hp": 26
+        }, null, null]
+    },
+    {
+      "cells": [
+        {
+          "shape": "square",
+          "hp": 18
+        },
+        {
+          "pickup": "pinwheel"
+        }, null, null, null,
+        {
+          "pickup": "pinwheel"
+        },
+        {
+          "shape": "square",
+          "hp": 18
+        }]
+    },
+    {
+      "cells": [null,
+        {
+          "shape": "square",
+          "hp": 23
+        }, null,
+        {
+          "special": "honeycomb",
+          "shape": "hex",
+          "hp": 12
+        }, null,
+        {
+          "shape": "square",
+          "hp": 23
+        }, null]
+    },
+    {
+      "cells": [
+        {
+          "shape": "square",
+          "hp": 21
+        }, null,
+        {
+          "shape": "hex",
+          "hp": 29
+        },
+        {
+          "special": "offshoot",
+          "shape": "square",
+          "hp": 16
+        },
+        {
+          "shape": "hex",
+          "hp": 29
+        }, null,
+        {
+          "shape": "square",
+          "hp": 21
+        }]
+    },
+    {
+      "cells": [
+        {
+          "shape": "circle",
+          "hp": 18
+        }, null,
+        {
+          "shape": "tri-bl",
+          "hp": 14
+        }, null,
+        {
+          "shape": "tri-br",
+          "hp": 14
+        }, null,
+        {
+          "shape": "circle",
+          "hp": 18
+        }]
+    },
+    {
+      "cells": [
+        {
+          "shape": "hex",
+          "hp": 19
+        },
+        {
+          "shape": "circle",
+          "hp": 9
+        },
+        {
+          "special": "offshoot",
+          "shape": "square",
+          "hp": 26
+        }, null,
+        {
+          "special": "offshoot",
+          "shape": "square",
+          "hp": 26
+        },
+        {
+          "shape": "circle",
+          "hp": 9
+        },
+        {
+          "shape": "hex",
+          "hp": 19
+        }]
+    },
+    {
+      "cells": [
+        {
+          "shape": "square",
+          "hp": 19
+        }, null, null,
+        {
+          "shape": "hex",
+          "hp": 11
+        }, null, null,
+        {
+          "shape": "square",
+          "hp": 19
+        }]
+    },
+    {
+      "cells": [null,
+        {
+          "shape": "square",
+          "hp": 18
+        },
+        {
+          "shape": "hex",
+          "hp": 21
+        }, null,
+        {
+          "shape": "hex",
+          "hp": 21
+        },
+        {
+          "shape": "square",
+          "hp": 18
+        }, null]
+    },
+    {
+      "cells": [
+        {
+          "pickup": "ball"
+        },
+        {
+          "shape": "circle",
+          "hp": 18
+        }, null,
+        {
+          "shape": "square",
+          "hp": 12
+        }, null,
+        {
+          "shape": "circle",
+          "hp": 18
+        },
+        {
+          "pickup": "ball"
+        }]
+    },
+    {
+      "cells": [null, null, null,
+        {
+          "pickup": "pinwheel"
+        }, null, null, null]
+    }]
+}

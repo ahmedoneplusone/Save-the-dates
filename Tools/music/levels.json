@@ -1,0 +1,42 @@
+{
+ "music_play_a": {
+  "gain_db": -0.5,
+  "limiter_max_db": -0.24,
+  "lufs_ogg": -14.5,
+  "peak_ogg_db": -0.99,
+  "samples_wav": 1487992,
+  "samples_ogg": 1487992,
+  "seam_jump": 0.0378,
+  "typical_step": 0.0069
+ },
+ "music_play_b": {
+  "gain_db": -0.2,
+  "limiter_max_db": -0.47,
+  "lufs_ogg": -14.5,
+  "peak_ogg_db": -1.05,
+  "samples_wav": 1570877,
+  "samples_ogg": 1570877,
+  "seam_jump": 0.0361,
+  "typical_step": 0.0099
+ },
+ "music_map_a": {
+  "gain_db": -1.6,
+  "limiter_max_db": 0.0,
+  "lufs_ogg": -14.5,
+  "peak_ogg_db": -2.16,
+  "samples_wav": 1804330,
+  "samples_ogg": 1804330,
+  "seam_jump": 0.0064,
+  "typical_step": 0.0045
+ },
+ "music_map_b": {
+  "gain_db": 1.3,
+  "limiter_max_db": 0.0,
+  "lufs_ogg": -14.5,
+  "peak_ogg_db": -1.2,
+  "samples_wav": 2434658,
+  "samples_ogg": 2434658,
+  "seam_jump": 0.0032,
+  "typical_step": 0.0041
+ }
+}

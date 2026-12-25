@@ -1,0 +1,166 @@
+{
+  "id": 13,
+  "world": 1,
+  "columns": 7,
+  "startBalls": 8,
+  "seed": 410,
+  "launchX": 195,
+  "goal": {
+    "type": "break",
+    "count": 24
+  },
+  "stars": {
+    "two": 9875,
+    "three": 10220
+  },
+  "firstRow": -5,
+  "rows": [
+    {
+      "cells": [
+        {
+          "shape": "square",
+          "hp": 21
+        }, null, null, null, null, null,
+        {
+          "shape": "square",
+          "hp": 21
+        }]
+    },
+    {
+      "cells": [null,
+        {
+          "shape": "circle",
+          "hp": 16
+        }, null, null, null,
+        {
+          "shape": "circle",
+          "hp": 16
+        }, null]
+    },
+    {
+      "cells": [
+        {
+          "shape": "square",
+          "hp": 10
+        }, null, null, null, null, null,
+        {
+          "shape": "square",
+          "hp": 10
+        }]
+    },
+    {
+      "cells": [
+        {
+          "shape": "circle",
+          "hp": 12
+        }, null, null,
+        {
+          "shape": "square",
+          "hp": 17
+        }, null, null,
+        {
+          "shape": "circle",
+          "hp": 12
+        }]
+    },
+    {
+      "cells": [
+        {
+          "shape": "square",
+          "hp": 11
+        },
+        {
+          "shape": "circle",
+          "hp": 19
+        }, null,
+        {
+          "pickup": "ball"
+        }, null,
+        {
+          "shape": "circle",
+          "hp": 19
+        },
+        {
+          "shape": "square",
+          "hp": 11
+        }]
+    },
+    {
+      "cells": [
+        {
+          "shape": "circle",
+          "hp": 11
+        },
+        {
+          "pickup": "ball"
+        },
+        {
+          "shape": "circle",
+          "hp": 8
+        },
+        {
+          "shape": "square",
+          "hp": 14
+        },
+        {
+          "shape": "circle",
+          "hp": 8
+        },
+        {
+          "pickup": "ball"
+        },
+        {
+          "shape": "circle",
+          "hp": 11
+        }]
+    },
+    {
+      "cells": [
+        {
+          "shape": "square",
+          "hp": 11
+        },
+        {
+          "shape": "square",
+          "hp": 13
+        }, null, null, null,
+        {
+          "shape": "square",
+          "hp": 13
+        },
+        {
+          "shape": "square",
+          "hp": 11
+        }]
+    },
+    {
+      "cells": [null,
+        {
+          "shape": "square",
+          "hp": 16
+        }, null,
+        {
+          "shape": "square",
+          "hp": 11
+        }, null,
+        {
+          "shape": "square",
+          "hp": 16
+        }, null]
+    },
+    {
+      "cells": [
+        {
+          "shape": "circle",
+          "hp": 7
+        }, null, null,
+        {
+          "shape": "circle",
+          "hp": 14
+        }, null, null,
+        {
+          "shape": "circle",
+          "hp": 7
+        }]
+    }]
+}

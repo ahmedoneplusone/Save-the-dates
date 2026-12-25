@@ -3,7 +3,8 @@
     "rootNamespace": "Alhaq.Game",
     "references": [
         "Alhaq.Core",
-        "Unity.InputSystem"
+        "Unity.InputSystem",
+        "Unity.Notifications.Unified"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

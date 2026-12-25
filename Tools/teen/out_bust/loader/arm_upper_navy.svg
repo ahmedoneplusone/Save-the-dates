@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-21 -21 42 138" width="101" height="331"><defs>
+<linearGradient id="fadeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A3441"/><stop offset="0.55" stop-color="#4F4857" stop-opacity="0.85"/><stop offset="1" stop-color="#6A6070" stop-opacity="0.05"/></linearGradient>
+<pattern id="shm" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#FFFFFF"/><rect y="3.6" width="10" height="2.8" fill="#E8384F"/><rect x="3.6" width="2.8" height="10" fill="#E8384F"/><rect x="3.6" y="3.6" width="2.8" height="2.8" fill="#B01F37"/></pattern>
+<pattern id="shmS" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#E2E5F0"/><rect y="3.6" width="10" height="2.8" fill="#C92E44"/><rect x="3.6" width="2.8" height="10" fill="#C92E44"/><rect x="3.6" y="3.6" width="2.8" height="2.8" fill="#9C1B30"/></pattern>
+<pattern id="shmD" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#CBD0DE"/><rect y="3.6" width="10" height="2.8" fill="#A92539"/><rect x="3.6" width="2.8" height="10" fill="#A92539"/><rect x="3.6" y="3.6" width="2.8" height="2.8" fill="#86172A"/></pattern>
+<linearGradient id="pouchG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E4E7EF"/></linearGradient>
+</defs><path d="M0 0 L0 96" fill="none" stroke="#46557F" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/></svg>

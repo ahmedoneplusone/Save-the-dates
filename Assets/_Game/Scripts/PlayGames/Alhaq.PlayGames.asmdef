@@ -1,0 +1,22 @@
+{
+    "name": "Alhaq.PlayGames",
+    "rootNamespace": "Alhaq.Game.Meta",
+    "references": [
+        "Alhaq.Core",
+        "Alhaq.Game",
+        "Google.Play.Games"
+    ],
+    "includePlatforms": [
+        "Android"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "ALHAQ_PGS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

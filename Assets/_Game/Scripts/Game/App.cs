@@ -1,0 +1,656 @@
+using System;
+using System.Collections.Generic;
+using Alhaq.Core;
+using Alhaq.Game.Meta;
+using Alhaq.Game.Play;
+using Alhaq.Game.UI;
+using Alhaq.Game.UI.Screens;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UIElements;
+
+namespace Alhaq.Game
+{
+    /// <summary>
+    /// The whole game: title → farm map → level card → play → result, plus the shop, settings, the star chest,
+    /// the daily gift and تحدي اليوم. Owns the save file, the sound and the one-ad rule.
+    /// </summary>
+    public sealed class App : MonoBehaviour
+    {
+        public static App I { get; private set; }
+        public Profile Profile { get; private set; }
+        public UiRoot Ui { get; private set; }
+        public PlaySession Session { get; private set; }
+        public GameRules Rules { get; private set; }
+
+        TitleScreen _title;
+        MapScreen _map;
+        ShopScreen _shop;
+        int _leaguePoints;        // what the level just won added to the league, for the win card
+        public int LeaguePoints => _leaguePoints;
+        Hud _hud;
+        CloudSync _cloud;
+        Sound _sound;
+        enum Page { Title, Map, Play, Shop }
+        Page _page;
+        int _lastPlayedId;
+        int _levelsStarted;     // the map picks a fresh track after each level
+
+        void Awake()
+        {
+            I = this;
+            FrameRate.Apply();
+            Application.runInBackground = false;
+            Rules = new GameRules();
+            Profile = ProfileStore.Load();
+            Loc.En = Profile.english;        // Arabic unless English was chosen in the settings
+#if UNITY_EDITOR
+            Loc.Missing = s => Debug.LogWarning("No English yet for: " + s);
+#endif
+            _sound = new Sound(transform);
+            Ui = new UiRoot(transform);
+            El.OnSound = name => _sound.Play(name, 0.7f);
+            Session = new PlaySession(transform, Rules, Ui);
+            Session.Ended += OnLevelEnded;
+            Session.Praised += p => _hud.ShowPraise(p);
+            Session.ComboReached += (tier, line) => _hud.OnCombo(tier, line);
+            Session.KidSaid += line => _hud.ShowBubble(line, 1);
+            Session.GoatSaid += (line, x) => _hud.ShowGoatBubble(line, x);
+            Session.CatchRound += (left, caught) => _hud.ShowCatchRound(left, caught);
+            Session.ItemUsed += i => _hud.OnItemUsed(i);
+            Session.DangerChanged += on => _hud.OnDanger(on);
+            Session.GoldenSaved += () => { Profile.goldenGoats++; Save(); CheckAchievements(2.2f); };
+            Session.ComboReached += (tier, line) => { if (tier >= 3) { Profile.legendCombos++; CheckAchievements(1.2f); } };
+            Session.ComboReached += (tier, line) => { if (tier == 2) Missions.Add(Profile, MissionKind.Combo, 1); };   // saved with the level
+            _title = new TitleScreen(this);
+            _map = new MapScreen(this);
+            _shop = new ShopScreen(this);
+            _hud = new Hud(this);
+            ApplySettings();
+            Session.Dress(Profile);
+            // the save in the player's iCloud or Play Games as well (CloudSync; off in the Editor)
+            _cloud = new CloudSync(() => Profile, OnCloudMerged, gameObject.name);
+            Notifications.Init();
+            Notifications.Clear();                                  // the game is open: nothing waiting on the lock screen
+        }
+
+        void Start()
+        {
+#if UNITY_EDITOR
+            // the Level Editor's Play button: jump straight into that level
+            int test = UnityEditor.EditorPrefs.GetInt("Alhaq.PlayLevel", 0);
+            if (test > 0)
+            {
+                UnityEditor.EditorPrefs.DeleteKey("Alhaq.PlayLevel");
+                _page = Page.Map;
+                Play(LevelLibrary.Get(test), new PlayOptions(Progress.GearFor(Profile, test)));
+                return;
+            }
+#endif
+            ShowTitle();
+        }
+
+        // ------------------------------------------------------------------ pages
+
+        public void ShowTitle()
+        {
+            _page = Page.Title;
+            Ui.PopAll();
+            _map.Hide(); _shop.Hide(); _hud.Hide();
+            Session.ShowScenery(1);
+            Session.SetVisible(false);
+            _title.Show();
+            _sound.Music("title");
+            _sound.Ambience("amb_day");
+        }
+
+        public void FromTitle()
+        {
+            // a brand-new player goes straight into level 1; everyone else lands on the map
+            if (Progress.HighestBeaten(Profile) == 0) { Play(LevelLibrary.Get(1), new PlayOptions(Gear.Pebbles)); return; }
+            // achievements the player already earned before they existed are paid when the map first comes up
+            Loader.Run(Ui, LoadKind.Eat, Profile, Profile.gear, () => { _title.Hide(); MapPage(); }, () => { MaybeChestHint(); CheckAchievements(0.6f); });
+        }
+
+        MapScreen.Celebration _celebration;      // the last win, played out on the map when it next shows
+
+        public void ShowMap()
+        {
+            Ui.PopAll();
+            Session.Paused = false;
+            bool fromPlay = _page == Page.Play;
+            Ads.Between(fromPlay ? _lastPlayedId : 0, () =>
+            {
+                if (!fromPlay) { MapPage(); MaybeChestHint(); return; }
+                // from a level: the kid snacks on dates while the map comes in, then the win plays out on it
+                Loader.Run(Ui, LoadKind.Eat, Profile, Profile.gear, MapPage, () => _map.PlayCelebration(MaybeChestHint));
+            });
+        }
+
+        /// <summary>Switch to the map page (holding the last win's celebration, if there is one, until it is played).</summary>
+        void MapPage()
+        {
+            _page = Page.Map;
+            _title.Hide(); _shop.Hide(); _hud.Hide();
+            RollMissions();
+            Session.SetVisible(false);
+            var c = _celebration;
+            _celebration = null;
+            _map.Show(c);
+            _sound.Music("map", _levelsStarted);
+            _sound.Ambience(null);
+        }
+
+        public void RefreshMap() { if (_map.Visible) _map.Refresh(); }
+
+        public void OpenShop(int page)
+        {
+            if (_page == Page.Play) { Ui.Toast(Loc.T("المتجر من الخريطة")); return; }
+            _page = Page.Shop;
+            Ui.PopAll();
+            _map.Hide();
+            _shop.Show(page);
+        }
+
+        public void OpenSettings() => Cards.Settings(this);
+
+        /// <summary>Arabic or English (the settings are reached from the title and the map, never in a level): every
+        /// screen is built again in the new language, and the settings come back up over the page they were opened on.</summary>
+        public void SetLanguage(bool english)
+        {
+            if (Profile.english == english) return;
+            Profile.english = english;
+            Loc.En = english;
+            Save();
+            Ui.PopAll();
+            Ui.ApplyLanguage();
+            Ui.Screens.Clear();
+            Ui.Stage.Clear();
+            _title = new TitleScreen(this);
+            _map = new MapScreen(this);
+            _shop = new ShopScreen(this);
+            _hud = new Hud(this);
+            if (_page == Page.Map) MapPage(); else ShowTitle();
+            Cards.Settings(this);
+        }
+        public void OpenAchievements() => Cards.Achievements(this);
+        public void OpenChest() => Cards.Chest(this);
+        public void OpenGift() => Cards.Gift(this);
+        public void OpenMissions()
+        {
+            if (!Missions.Open(Profile)) { Ui.Toast(Loc.T("المهمات تفتح بعد ") + Ar.Level(Missions.OpenAfter)); return; }
+            Cards.Missions(this);
+        }
+
+        /// <summary>Builds the brag image for a finished level and opens the OS share sheet (update 1.7).</summary>
+        public void ShareResult(TurnLoop loop, LevelData L)
+        {
+            if (_sharing) return;
+            StartCoroutine(ShareCo(loop, L));
+        }
+
+        bool _sharing;
+        System.Collections.IEnumerator ShareCo(TurnLoop loop, LevelData L)
+        {
+            _sharing = true;
+            Ui.Toast(Loc.T("نجهّز الصورة..."));
+            var (go, rt, root) = UI.ShareCard.Begin();
+            UI.ShareCard.Build(root, this, loop, L);
+            // two frames so the off-screen panel lays out and paints into the texture
+            yield return new WaitForEndOfFrame();
+            yield return new WaitForEndOfFrame();
+            byte[] png = null;
+            try { png = UI.ShareCard.Capture(rt); }
+            catch (Exception e) { Debug.LogWarning("share capture: " + e.Message); }
+            UI.ShareCard.End(go, rt);
+            if (png != null && png.Length > 0) Meta.Share.Image(png, UI.ShareCard.Caption(loop, L));
+            else Ui.Toast(Loc.T("ما قدرنا نجهّز الصورة"));
+            _sharing = false;
+        }
+
+        /// <summary>«لقطة الأسبوع»: the حارة moment.</summary>
+        public void OpenMoment()
+        {
+            if (!Alhaq.Core.Moments.Open(Profile)) { Ui.Toast(Loc.T("تفتح بعد ") + Ar.Level(Alhaq.Core.Moments.OpenAfter)); return; }
+            Cards.Moment(this);
+        }
+
+        /// <summary>«دوري الحواري»: the alleys' league.</summary>
+        public void OpenLeague()
+        {
+            if (!Alhaq.Core.League.Open(Profile)) { Ui.Toast(Loc.T("الدوري يفتح بعد ") + Ar.Level(Alhaq.Core.League.OpenAfter)); return; }
+            Cards.League(this);
+        }
+
+        /// <summary>Today's missions, drawn on the first look of the day (Missions.Roll keeps them all day).</summary>
+        public void RollMissions()
+        {
+            if (!Missions.Open(Profile)) return;
+            string day = Progress.DayKey(DateTime.Now);
+            if (Profile.missionDay == day && Profile.missions.Count == Missions.Count) return;
+            Missions.Roll(Profile, day);
+            Save();
+        }
+
+        /// <summary>Missions just finished: a toast, and the badge on the map does the rest.</summary>
+        void MissionsDone(List<int> done, float delay)
+        {
+            if (done.Count == 0) return;
+            Ui.Toast(Loc.T("خلّصت مهمة! خذ جائزتها من المهمات"), 2.6f);
+        }
+        public void OfferItem(Item i) => Cards.OfferItem(this, i);
+        public void ShowNewGear(Gear g) => Cards.NewGear(this, g);
+
+        public void OpenLevelCard(int id)
+        {
+            // past the free first chapter: the unlock page instead of the level
+            if (!Progress.IsOpen(Profile, id)) { Cards.UnlockAll(this); return; }
+            var L = LevelLibrary.Get(id);
+            Profile.lastLevel = id;
+            Cards.Level(this, L, false);
+        }
+
+        public void PlayDaily()
+        {
+            if (!Progress.DailyOpen(Profile)) { Ui.Toast(Loc.T("تحدي اليوم يفتح بعد ") + Ar.Level(Progress.DailyChallengeLevel - 1)); return; }
+            if (Progress.DailyDone(Profile, Progress.DayKey(DateTime.Now))) { Ui.Toast(Loc.T("خلّصت تحدي اليوم! ارجع بكرة")); return; }
+            Cards.Level(this, LevelLibrary.Daily(DateTime.Now), true);
+        }
+
+        /// <summary>«بلا نهاية»: straight into a new run with the plain shot (no level card: there is nothing to choose).</summary>
+        public void PlayEndless()
+        {
+            if (!Endless.IsOpen(Profile)) { Ui.Toast(Loc.T("بلا نهاية يفتح بعد ") + Ar.Level(Endless.OpenAfter)); return; }
+            Ui.PopAll();
+            Play(Endless.Make(UnityEngine.Random.Range(1, int.MaxValue)), new PlayOptions(Gear.Football));
+        }
+
+        public void PlayWeekly()
+        {
+            if (!Progress.WeeklyOpen(Profile)) { Ui.Toast(Loc.T("تحدي الأسبوع يفتح بعد ") + Ar.Level(Progress.WeeklyChallengeLevel)); return; }
+            Cards.Level(this, LevelLibrary.Weekly(DateTime.Now), true);
+        }
+
+        /// <summary>Pay any achievement just reached and show its banner (after a delay, so it follows the moment that earned it).</summary>
+        public void CheckAchievements(float delay = 0f)
+        {
+            var got = Achievements.Check(Profile);
+            if (got.Count == 0) return;
+            Save();
+            Juice.Achieved(Ui, got, delay);
+            RefreshMap();
+        }
+
+        // ------------------------------------------------------------------ play
+
+        public void Play(LevelData L, PlayOptions opts)
+        {
+            bool special = LevelLibrary.IsSpecial(L);       // تحدي اليوم or تحدي الأسبوع
+            // the level's rules (the نبّاطة in 1–3, a shot that is open); a special shot was already paid for on the level card
+            if (!special) opts.gear = GearRules.Resolve(L.id, opts.gear, Progress.HighestBeaten(Profile));
+            // new items and boosts arrive with a starter supply when their level is reached
+            var given = special ? new List<Reward>() : Progress.Introduce(Profile, L.id);
+            if (given.Count > 0) Save();
+            // the rare golden goat (never in practice, on harvest days or the challenges)
+            opts.goldenGoat = !opts.practice && UnityEngine.Random.value < Progress.GoldenGoatChance(L.id);
+            void Go()
+            {
+                _page = Page.Play;
+                _lastPlayedId = special ? 0 : L.id;
+                _levelsStarted++;
+                _title.Hide(); _map.Hide(); _shop.Hide();
+                Session.Dress(Profile);
+                Session.Begin(L, opts);
+                _hud.Show();
+            }
+            void Started()
+            {
+                if (L.boss) BossBanner();
+                if (given.Count > 0) ShowNew(given, 0);
+                else if (!special && L.id == 4 && !Profile.footballScene) FootballScene();
+                else if (opts.goldenGoat) Ui.Toast(Loc.T("العنز الذهبية معك! لو وصلها التمر تاكل الصف بدالك"), 3f);
+            }
+            if (_page == Page.Play) { Go(); Started(); return; }
+            // the kid gets ready on the way in: the نبّاطة or the bow drawn, or a few keepy-uppies with the football
+            Loader.Run(Ui, GearRules.WeaponFor(opts.gear, Profile.weapon) != Weapon.Ball ? LoadKind.Sling : LoadKind.Ball, Profile, opts.gear, Go, Started);
+        }
+
+        void ShowNew(List<Reward> given, int i)
+        {
+            if (i >= given.Count) return;
+            Session.Paused = true;
+            Cards.NewThing(this, given[i], () => { Session.Paused = false; ShowNew(given, i + 1); });
+        }
+
+        /// <summary>Level 4: a football flies over the wall. From now on he plays with it or the نبّاطة, as the player likes.</summary>
+        void FootballScene()
+        {
+            Profile.footballScene = true;
+            Save();
+            Session.Paused = true;
+            VisualElement card = null;
+            card = El.Card(Ui, Loc.T("الكورة وصلت!"), 300, 420, null);
+            var kid = El.Img("kid/pose_ball_arrives", card, 110);
+            Anim.Stamp(kid, 0.1f);
+            El.Text(Loc.T("من الحين تلعب بالكورة أو بالنبّاطة، اختر من بطاقة المستوى."), "body", card, 15).style.marginTop = 8;
+            El.Button(Loc.T("يلا!"), () => { Ui.Pop(card); Session.Paused = false; }, "", card).style.marginTop = 14;
+            _sound.Play("unlock");
+            Ui.Push(card);
+        }
+
+        void BossBanner()
+        {
+            var banner = El.Img("boss/banner", Ui.Stage, 248, 43);
+            El.Rect(banner, 71, 430, 248, 43);
+            // the region boss's own move (Bosses): its name on the banner, the harvest day in الأحساء
+            var move = Bosses.MoveFor(Session.Loop.Level.id);
+            var l = El.Text(move == BossMove.None || move == BossMove.Harvest ? Loc.T("يوم الصرام!") : Loc.T(Bosses.Name(move)) + "!", "white", banner, 22);
+            El.Rect(l, 0, 0, 248, 40);
+            banner.pickingMode = PickingMode.Ignore;
+            _sound.Play("boss_nets", 0.8f);
+            Anim.PopIn(banner);
+            Anim.Run(0.4f, k => banner.style.opacity = 1f - k, () => banner.RemoveFromHierarchy(), 2.2f);
+        }
+
+        public void Pause()
+        {
+            if (_page != Page.Play || Ui.HasPopup) return;
+            Session.Paused = true;
+            Cards.Pause(this);
+        }
+
+        public void Resume() => Session.Paused = false;
+
+        /// <summary>Play the same level again. quick = straight from the lose card, so no ad follows.</summary>
+        public void Retry(bool quick)
+        {
+            if (quick) Ads.NoteQuickRetry();
+            Ui.PopAll();
+            Session.Paused = false;
+            var L = Session.Loop.Level;
+            if (L.endless) L = Endless.Make(UnityEngine.Random.Range(1, int.MaxValue));   // a new run, new rows
+            var old = Session.Loop.Options;
+            // the same shot (a special one is used once per level, retries included), practice and time of day again
+            // (boosts were used up; the golden goat stays if she came)
+            var opts = new PlayOptions(Session.Loop.Gear) { practice = old.practice, sky = old.sky, goldenGoat = old.goldenGoat };
+            Session.Begin(L, opts);
+            _hud.Show();
+        }
+
+        public void NextLevel()
+        {
+            int next = Mathf.Min(Profile.MaxLevel, _lastPlayedId + 1);
+            Ui.PopAll();
+            Ads.Between(_lastPlayedId, () =>
+            {
+                // the kid snacks on the way, the win plays out on the map, then the next level's card opens
+                Loader.Run(Ui, LoadKind.Eat, Profile, Profile.gear, MapPage, () => _map.PlayCelebration(() =>
+                {
+                    MaybeChestHint();
+                    OpenLevelCard(next);
+                }));
+            });
+        }
+
+        public void Revive()
+        {
+            if (Session.Revive()) _hud.Show();
+        }
+
+        void OnLevelEnded()
+        {
+            // a piece on trial goes back after its one level, and is offered once the result card is up
+            var tried = Progress.EndTrial(Profile);
+            if (tried != null)
+            {
+                Save();
+                Session.Dress(Profile);
+                if (!Profile.Owns(tried)) Anim.Run(1.4f, _ => { }, () => Cards.TrialOffer(this, tried));
+            }
+            var loop = Session.Loop;
+            var L = loop.Level;
+            bool daily = LevelLibrary.IsDaily(L), weekly = LevelLibrary.IsWeekly(L), special = daily || weekly;
+            int coinsBefore = Profile.coins;
+            RollMissions();
+            var missionsDone = Missions.Record(Profile, new MissionPlay
+            {
+                won = loop.Phase == Phase.Won, practice = loop.Options.practice, daily = daily,
+                special = Progress.IsSpecial(loop.Gear), stars = loop.Stars, broken = loop.Broken,
+                gold = loop.GoldBroken, pickups = loop.Pickups, itemsUsed = Session.ItemsUsed,
+            });
+            if (missionsDone.Count > 0) MissionsDone(missionsDone, 0f);
+            // a win adds points to دوري الحواري (update 1.7)
+            var play = new MissionPlay
+            {
+                won = loop.Phase == Phase.Won, practice = loop.Options.practice, daily = daily,
+                stars = loop.Stars,
+            };
+            if (!L.endless)
+            {
+                _leaguePoints = League.Score(Profile, DateTime.Now, League.PointsFor(play));
+            }
+            if (L.endless)
+            {
+                // «بلا نهاية» ends only when the goat eats: the turns lasted are the score
+                int turns = loop.Turn - 1;
+                bool best = Endless.Record(Profile, turns, loop.Score);
+                int coins = Progress.RecordLoss(Profile, loop.Dates);
+                Save();
+                Cards.EndlessOver(this, loop, turns, best, coins);
+                CheckAchievements(1.5f);
+                return;
+            }
+            if (loop.Phase == Phase.Won && loop.Options.practice)
+            {
+                Progress.RecordPractice(Profile, loop.Dates);
+                Save();
+                Cards.PracticeWin(this, L, loop, coinsBefore, Profile.coins);
+                CheckAchievements(2.4f);
+                return;
+            }
+            if (loop.Phase == Phase.Won)
+            {
+                int before = Progress.HighestBeaten(Profile);
+                var r = Progress.RecordWin(Profile, L.id, loop.Stars, loop.FinalScore, loop.Dates, DateTime.Now);
+                if (Session.ItemsUsed == 0) Profile.cleanWins++;
+                List<Reward> extra = daily ? Progress.RecordDailyWin(Profile, DateTime.Now) : null;
+                Progress.WeeklyResult? week = null;
+                if (weekly)
+                {
+                    var w = Progress.RecordWeekly(Profile, DateTime.Now, loop.FinalScore);
+                    week = w;
+                    extra = w.prize;
+                }
+                Gear? gear = !special && r.firstClear && L.id > before ? Progress.GearUnlockedBy(L.id, Profile.hero) : null;
+                if (gear == Gear.Football) gear = null;          // the football arrives with its own scene at level 4
+                // the map plays this win out next time it shows: new stars fly up, a first clear moves the kid on
+                if (!special && (loop.Stars > r.oldStars || r.firstClear))
+                    _celebration = new MapScreen.Celebration { level = L.id, oldStars = r.oldStars, newStars = Mathf.Max(r.oldStars, loop.Stars), advance = r.firstClear && L.id > before };
+                if (Session.CatchRoundCaught > 0)
+                {
+                    // «جولة اللقط»: every date caught in the rain is a date in the bag
+                    Profile.coins += Session.CatchRoundCaught;
+                    Profile.dates += Session.CatchRoundCaught;
+                }
+                Save();
+                Cards.Win(this, L, loop, r, extra, gear, special, week, coinsBefore, Profile.coins);
+                CheckAchievements(2.6f);
+            }
+            else
+            {
+                int coins = Progress.RecordLoss(Profile, loop.Dates);
+                Save();
+                Cards.Lose(this, L, loop, coins, special);
+                CheckAchievements(1.5f);
+            }
+        }
+
+        void MaybeChestHint()
+        {
+            if (Progress.ChestReady(Profile)) Ui.Toast(Loc.T("سلة النجوم مليانة! افتحها فوق"));
+        }
+
+        // ------------------------------------------------------------------ settings and saving
+
+        public void ApplySettings()
+        {
+            _sound.SfxOn = Profile.sfx;
+            _sound.HapticsOn = Profile.haptics;
+            BoardView.LessMotion = Profile.lessMotion;
+            _sound.SetMusic(Profile.music);
+            Save();
+        }
+
+        public void ToggleAllSound()
+        {
+            bool on = !(Profile.sfx || Profile.music);
+            Profile.sfx = on;
+            Profile.music = on;
+            ApplySettings();
+        }
+
+        public void Save()
+        {
+            if (_cloud == null || _cloud.Settled) Profile.savedAt = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+            ProfileStore.Save(Profile);
+            _cloud?.Saved();
+        }
+
+        /// <summary>The cloud copy brought progress from another phone: keep it, and show it.</summary>
+        void OnCloudMerged()
+        {
+            ProfileStore.Save(Profile);
+            if (_page != Page.Play) Session.Dress(Profile);
+            RefreshMap();
+        }
+
+        /// <summary>From AlhaqCloud.mm: another device changed the iCloud copy.</summary>
+        public void OnCloudChanged(string unused) => _cloud?.ChangedElsewhere();
+
+        /// <summary>Start over with a fresh save (used by the test tools).</summary>
+        public void ResetProgress()
+        {
+            ProfileStore.Wipe();
+            Profile = new Profile();
+            Save();
+            ApplySettings();
+            Session.Dress(Profile);
+            RefreshMap();
+        }
+
+        void OnApplicationPause(bool paused)
+        {
+            if (Profile == null) return;
+            if (!paused) { Notifications.Clear(); return; }               // back in front: no reminder waiting
+            Save();
+            Notifications.Schedule(Profile, DateTime.Now);
+            _cloud?.Flush();
+#if !UNITY_EDITOR
+            // a phone call or the home button pauses the level (the Editor losing focus does not)
+            if (_page == Page.Play && Session.Loop != null && Session.Loop.Phase != Phase.Won && Session.Loop.Phase != Phase.Lost && !Ui.HasPopup) Pause();
+#endif
+        }
+
+        void OnApplicationQuit()
+        {
+            if (Profile == null) return;
+            Save();
+            Notifications.Schedule(Profile, DateTime.Now);
+        }
+
+        /// <summary>
+        /// Once the first levels are behind him, on the map with nothing else open, the game asks (its own card first, then
+        /// the system's) whether to remind him of the daily gift. Asked once; the settings can change it later.
+        /// </summary>
+        void MaybeAskReminders()
+        {
+            if (_page != Page.Map || Ui.HasPopup || Profile.notifyAsked || !Missions.Open(Profile)) return;
+            Profile.notifyAsked = true;
+            Save();
+            Cards.AskReminders(this);
+        }
+
+        /// <summary>Where the save lives, for the settings card.</summary>
+        public string CloudStatus => _cloud != null && _cloud.Active
+            ? Loc.T(Application.platform == RuntimePlatform.IPhonePlayer ? "تقدمك محفوظ في iCloud" : "تقدمك محفوظ في Google Play Games")
+            : Loc.T("تقدمك محفوظ على هذا الجوال");
+
+        /// <summary>Try a piece from the shop in the next level (Progress.StartTrial), then come back to the map's level card.</summary>
+        public void TryInLevel(Look look)
+        {
+            if (!Progress.StartTrial(Profile, look)) return;
+            Save();
+            Session.Dress(Profile);
+            ShowMap();
+            int next = System.Math.Max(4, System.Math.Min(Progress.HighestBeaten(Profile) + 1, Profile.MaxLevel));   // a level with the football and the weapons
+            OpenLevelCard(next);
+            Ui.Toast(Loc.T("تجربة: ") + Loc.T(look.name), 2.2f);
+        }
+
+        /// <summary>Turn reminders on (asking the system first) or off.</summary>
+        public void SetReminders(bool on, Action<bool> done = null)
+        {
+            if (!on) { Profile.notify = false; Save(); done?.Invoke(false); return; }
+            StartCoroutine(Notifications.Ask(ok =>
+            {
+                Profile.notify = ok;
+                Save();
+                if (!ok) Ui.Toast(Loc.T("التنبيهات مقفلة من إعدادات الجوال"));
+                done?.Invoke(ok);
+            }));
+        }
+
+        // ------------------------------------------------------------------ frame
+
+        void Update()
+        {
+            if (_sound == null || Session == null) return;      // a script reload in Play mode drops non-serialized state
+            float dt = Time.deltaTime;
+            Anim.Tick(Time.unscaledDeltaTime);
+            _sound.Tick(Time.unscaledDeltaTime);
+            HandleBack();
+            Session.Tick(dt);
+            _hud.Tick();
+            _title.Tick(dt);
+            _map.Tick();
+            _cloud?.Tick(_page != Page.Play);
+            MaybeAskReminders();
+        }
+
+        /// <summary>Android back (Escape in the editor): close the top card, pause the level, or step back a page.</summary>
+        void HandleBack()
+        {
+            var k = Keyboard.current;
+            if (k == null || !k.escapeKey.wasPressedThisFrame) return;
+            if (Ui.HasPopup)
+            {
+                var top = Ui.TopPopup;
+                var close = top.Q(className: "close");
+                if (close != null)
+                {
+                    Ui.Pop(top);
+                    if (_page == Page.Play) Session.Paused = false;
+                }
+                return;
+            }
+            switch (_page)
+            {
+                case Page.Play: Pause(); break;
+                case Page.Shop: ShowMap(); break;
+                case Page.Map: ShowTitle(); break;
+                default: Application.Quit(); break;
+            }
+        }
+    }
+
+    /// <summary>Run at the display's refresh rate (120 Hz where the screen allows it); mobile defaults to 30 otherwise.</summary>
+    public static class FrameRate
+    {
+        public static void Apply()
+        {
+            QualitySettings.vSyncCount = 0;
+            int hz = Mathf.RoundToInt((float)Screen.currentResolution.refreshRateRatio.value);
+            Application.targetFrameRate = hz >= 60 ? hz : 60;
+        }
+    }
+}

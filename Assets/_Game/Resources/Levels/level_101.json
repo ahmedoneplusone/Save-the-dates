@@ -1,0 +1,209 @@
+{
+  "id": 101,
+  "world": 5,
+  "columns": 7,
+  "startBalls": 12,
+  "seed": 3138,
+  "launchX": 195,
+  "goal": {
+    "type": "gold",
+    "count": 4
+  },
+  "stars": {
+    "two": 17553,
+    "three": 18051
+  },
+  "firstRow": -7,
+  "rows": [
+    {
+      "cells": [null, null,
+        {
+          "shape": "tri-bl",
+          "hp": 14
+        },
+        {
+          "shape": "tri-br",
+          "hp": 19
+        },
+        {
+          "shape": "tri-br",
+          "hp": 11,
+          "gold": true
+        }, null, null]
+    },
+    {
+      "cells": [null, null, null,
+        {
+          "shape": "square",
+          "hp": 19,
+          "gold": true
+        }, null, null, null]
+    },
+    {
+      "cells": [
+        {
+          "shape": "square",
+          "hp": 44
+        }, null,
+        {
+          "shape": "square",
+          "hp": 38,
+          "gold": true
+        },
+        {
+          "shape": "square",
+          "hp": 30
+        },
+        {
+          "shape": "square",
+          "hp": 48
+        }, null,
+        {
+          "shape": "square",
+          "hp": 44
+        }]
+    },
+    {
+      "cells": [
+        {
+          "shape": "square",
+          "hp": 33
+        }, null, null, null, null, null,
+        {
+          "shape": "square",
+          "hp": 26,
+          "gold": true
+        }]
+    },
+    {
+      "cells": [null, null,
+        {
+          "shape": "square",
+          "hp": 16
+        },
+        {
+          "special": "lizard",
+          "shape": "circle",
+          "hp": 22
+        },
+        {
+          "shape": "square",
+          "hp": 16
+        }, null, null]
+    },
+    {
+      "cells": [
+        {
+          "special": "offshoot",
+          "shape": "square",
+          "hp": 30
+        }, null, null,
+        {
+          "special": "rock",
+          "shape": "square",
+          "hp": 23
+        }, null, null,
+        {
+          "special": "offshoot",
+          "shape": "square",
+          "hp": 30
+        }]
+    },
+    {
+      "cells": [null,
+        {
+          "special": "rock",
+          "shape": "square",
+          "hp": 24
+        }, null,
+        {
+          "shape": "square",
+          "hp": 14
+        }, null,
+        {
+          "special": "rock",
+          "shape": "square",
+          "hp": 24
+        }, null]
+    },
+    {
+      "cells": [
+        {
+          "pickup": "ball"
+        }, null, null,
+        {
+          "shape": "circle",
+          "hp": 23
+        }, null, null,
+        {
+          "pickup": "ball"
+        }]
+    },
+    {
+      "cells": [
+        {
+          "special": "lizard",
+          "shape": "circle",
+          "hp": 10
+        },
+        {
+          "pickup": "door",
+          "pair": 1
+        }, null, null, null, null,
+        {
+          "special": "lizard",
+          "shape": "circle",
+          "hp": 10
+        }]
+    },
+    {
+      "cells": [
+        {
+          "special": "basket",
+          "shape": "square",
+          "hp": 20
+        },
+        {
+          "shape": "hex",
+          "hp": 12
+        },
+        {
+          "shape": "circle",
+          "hp": 10
+        }, null,
+        {
+          "shape": "circle",
+          "hp": 10
+        },
+        {
+          "shape": "hex",
+          "hp": 12
+        },
+        {
+          "special": "basket",
+          "shape": "square",
+          "hp": 20,
+          "dir": -1
+        }]
+    },
+    {
+      "cells": [null,
+        {
+          "shape": "circle",
+          "hp": 17
+        }, null,
+        {
+          "special": "basket",
+          "shape": "square",
+          "hp": 15
+        }, null,
+        {
+          "shape": "circle",
+          "hp": 17
+        },
+        {
+          "pickup": "door",
+          "pair": 1
+        }]
+    }]
+}

@@ -1,0 +1,38 @@
+{
+ "music_play_a": {
+  "source": "rec1",
+  "beats": 56,
+  "bpm": 108.4,
+  "start": 15.471,
+  "end": 46.47,
+  "seconds": 31.0,
+  "score": 0.546
+ },
+ "music_play_b": {
+  "source": "rec2",
+  "beats": 60,
+  "bpm": 109.99,
+  "start": 21.565,
+  "end": 54.292,
+  "seconds": 32.727,
+  "score": 0.509
+ },
+ "music_map_a": {
+  "source": "rec3",
+  "beats": 56,
+  "bpm": 89.4,
+  "start": 14.712,
+  "end": 52.302,
+  "seconds": 37.59,
+  "score": 0.659
+ },
+ "music_map_b": {
+  "source": "rec4",
+  "beats": 76,
+  "bpm": 89.91,
+  "start": 6.573,
+  "end": 57.295,
+  "seconds": 50.722,
+  "score": 0.483
+ }
+}

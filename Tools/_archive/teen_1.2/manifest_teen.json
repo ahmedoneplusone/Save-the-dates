@@ -1,0 +1,8869 @@
+[
+ {
+  "name": "blocks/honey_square",
+  "file": "blocks/honey_square.png",
+  "category": "blocks",
+  "width": 184,
+  "height": 184,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 92,
+   "y": 92
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-honey-square"
+  },
+  "boardRect": [
+   0,
+   0,
+   46,
+   46
+  ],
+  "notes": "Exact 46x46 cell (viewBox 0 0 46 46) as requested. The symbol has overflow=visible and the hanger cap (1-2 units above the cell) extends outside the cell, so it is cut off here; blocks/full/honey_square.png is the unclipped version with the same centre pivot. No number/label (drawn by the game)."
+ },
+ {
+  "name": "blocks/full/honey_square",
+  "file": "blocks/full/honey_square.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-honey-square"
+  },
+  "boardRect": [
+   -8,
+   -8,
+   62,
+   62
+  ],
+  "notes": "Unclipped: 62x62-unit canvas (248 px) with the 46x46 cell centred (cell = px 32..216). Same centre pivot as the 184 px version, so it is a drop-in replacement at 4 px/unit."
+ },
+ {
+  "name": "blocks/honey_circle",
+  "file": "blocks/honey_circle.png",
+  "category": "blocks",
+  "width": 184,
+  "height": 184,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 92,
+   "y": 92
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-honey-circle"
+  },
+  "boardRect": [
+   0,
+   0,
+   46,
+   46
+  ],
+  "notes": "Exact 46x46 cell (viewBox 0 0 46 46) as requested. The symbol has overflow=visible and the hanger cap (1-2 units above the cell) extends outside the cell, so it is cut off here; blocks/full/honey_circle.png is the unclipped version with the same centre pivot. No number/label (drawn by the game)."
+ },
+ {
+  "name": "blocks/full/honey_circle",
+  "file": "blocks/full/honey_circle.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-honey-circle"
+  },
+  "boardRect": [
+   -8,
+   -8,
+   62,
+   62
+  ],
+  "notes": "Unclipped: 62x62-unit canvas (248 px) with the 46x46 cell centred (cell = px 32..216). Same centre pivot as the 184 px version, so it is a drop-in replacement at 4 px/unit."
+ },
+ {
+  "name": "blocks/honey_hex",
+  "file": "blocks/honey_hex.png",
+  "category": "blocks",
+  "width": 184,
+  "height": 184,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 92,
+   "y": 92
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-honey-hex"
+  },
+  "boardRect": [
+   0,
+   0,
+   46,
+   46
+  ],
+  "notes": "Exact 46x46 cell (viewBox 0 0 46 46) as requested. The symbol has overflow=visible and the hanger cap (2.5 units above the cell) and 0.5 unit at the bottom extends outside the cell, so it is cut off here; blocks/full/honey_hex.png is the unclipped version with the same centre pivot. No number/label (drawn by the game)."
+ },
+ {
+  "name": "blocks/full/honey_hex",
+  "file": "blocks/full/honey_hex.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-honey-hex"
+  },
+  "boardRect": [
+   -8,
+   -8,
+   62,
+   62
+  ],
+  "notes": "Unclipped: 62x62-unit canvas (248 px) with the 46x46 cell centred (cell = px 32..216). Same centre pivot as the 184 px version, so it is a drop-in replacement at 4 px/unit."
+ },
+ {
+  "name": "blocks/honey_tri-tl",
+  "file": "blocks/honey_tri-tl.png",
+  "category": "blocks",
+  "width": 184,
+  "height": 184,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 92,
+   "y": 92
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-honey-tri-tl"
+  },
+  "boardRect": [
+   0,
+   0,
+   46,
+   46
+  ],
+  "notes": "Exact 46x46 cell (viewBox 0 0 46 46) as requested. The symbol has overflow=visible and the hanger cap (1-2 units above the cell) extends outside the cell, so it is cut off here; blocks/full/honey_tri-tl.png is the unclipped version with the same centre pivot. No number/label (drawn by the game)."
+ },
+ {
+  "name": "blocks/full/honey_tri-tl",
+  "file": "blocks/full/honey_tri-tl.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-honey-tri-tl"
+  },
+  "boardRect": [
+   -8,
+   -8,
+   62,
+   62
+  ],
+  "notes": "Unclipped: 62x62-unit canvas (248 px) with the 46x46 cell centred (cell = px 32..216). Same centre pivot as the 184 px version, so it is a drop-in replacement at 4 px/unit."
+ },
+ {
+  "name": "blocks/honey_tri-tr",
+  "file": "blocks/honey_tri-tr.png",
+  "category": "blocks",
+  "width": 184,
+  "height": 184,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 92,
+   "y": 92
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-honey-tri-tr"
+  },
+  "boardRect": [
+   0,
+   0,
+   46,
+   46
+  ],
+  "notes": "Exact 46x46 cell (viewBox 0 0 46 46) as requested. The symbol has overflow=visible and the hanger cap (1-2 units above the cell) extends outside the cell, so it is cut off here; blocks/full/honey_tri-tr.png is the unclipped version with the same centre pivot. No number/label (drawn by the game)."
+ },
+ {
+  "name": "blocks/full/honey_tri-tr",
+  "file": "blocks/full/honey_tri-tr.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-honey-tri-tr"
+  },
+  "boardRect": [
+   -8,
+   -8,
+   62,
+   62
+  ],
+  "notes": "Unclipped: 62x62-unit canvas (248 px) with the 46x46 cell centred (cell = px 32..216). Same centre pivot as the 184 px version, so it is a drop-in replacement at 4 px/unit."
+ },
+ {
+  "name": "blocks/honey_tri-bl",
+  "file": "blocks/honey_tri-bl.png",
+  "category": "blocks",
+  "width": 184,
+  "height": 184,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 92,
+   "y": 92
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-honey-tri-bl"
+  },
+  "boardRect": [
+   0,
+   0,
+   46,
+   46
+  ],
+  "notes": "Exact 46x46 cell (viewBox 0 0 46 46) as requested. The symbol has overflow=visible and the hanger cap (1-2 units above the cell) extends outside the cell, so it is cut off here; blocks/full/honey_tri-bl.png is the unclipped version with the same centre pivot. No number/label (drawn by the game)."
+ },
+ {
+  "name": "blocks/full/honey_tri-bl",
+  "file": "blocks/full/honey_tri-bl.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-honey-tri-bl"
+  },
+  "boardRect": [
+   -8,
+   -8,
+   62,
+   62
+  ],
+  "notes": "Unclipped: 62x62-unit canvas (248 px) with the 46x46 cell centred (cell = px 32..216). Same centre pivot as the 184 px version, so it is a drop-in replacement at 4 px/unit."
+ },
+ {
+  "name": "blocks/honey_tri-br",
+  "file": "blocks/honey_tri-br.png",
+  "category": "blocks",
+  "width": 184,
+  "height": 184,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 92,
+   "y": 92
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-honey-tri-br"
+  },
+  "boardRect": [
+   0,
+   0,
+   46,
+   46
+  ],
+  "notes": "Exact 46x46 cell (viewBox 0 0 46 46) as requested. The symbol has overflow=visible and the hanger cap (1-2 units above the cell) extends outside the cell, so it is cut off here; blocks/full/honey_tri-br.png is the unclipped version with the same centre pivot. No number/label (drawn by the game)."
+ },
+ {
+  "name": "blocks/full/honey_tri-br",
+  "file": "blocks/full/honey_tri-br.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-honey-tri-br"
+  },
+  "boardRect": [
+   -8,
+   -8,
+   62,
+   62
+  ],
+  "notes": "Unclipped: 62x62-unit canvas (248 px) with the 46x46 cell centred (cell = px 32..216). Same centre pivot as the 184 px version, so it is a drop-in replacement at 4 px/unit."
+ },
+ {
+  "name": "blocks/apricot_square",
+  "file": "blocks/apricot_square.png",
+  "category": "blocks",
+  "width": 184,
+  "height": 184,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 92,
+   "y": 92
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-apricot-square"
+  },
+  "boardRect": [
+   0,
+   0,
+   46,
+   46
+  ],
+  "notes": "Exact 46x46 cell (viewBox 0 0 46 46) as requested. The symbol has overflow=visible and the hanger cap (1-2 units above the cell) extends outside the cell, so it is cut off here; blocks/full/apricot_square.png is the unclipped version with the same centre pivot. No number/label (drawn by the game)."
+ },
+ {
+  "name": "blocks/full/apricot_square",
+  "file": "blocks/full/apricot_square.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-apricot-square"
+  },
+  "boardRect": [
+   -8,
+   -8,
+   62,
+   62
+  ],
+  "notes": "Unclipped: 62x62-unit canvas (248 px) with the 46x46 cell centred (cell = px 32..216). Same centre pivot as the 184 px version, so it is a drop-in replacement at 4 px/unit."
+ },
+ {
+  "name": "blocks/apricot_circle",
+  "file": "blocks/apricot_circle.png",
+  "category": "blocks",
+  "width": 184,
+  "height": 184,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 92,
+   "y": 92
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-apricot-circle"
+  },
+  "boardRect": [
+   0,
+   0,
+   46,
+   46
+  ],
+  "notes": "Exact 46x46 cell (viewBox 0 0 46 46) as requested. The symbol has overflow=visible and the hanger cap (1-2 units above the cell) extends outside the cell, so it is cut off here; blocks/full/apricot_circle.png is the unclipped version with the same centre pivot. No number/label (drawn by the game)."
+ },
+ {
+  "name": "blocks/full/apricot_circle",
+  "file": "blocks/full/apricot_circle.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-apricot-circle"
+  },
+  "boardRect": [
+   -8,
+   -8,
+   62,
+   62
+  ],
+  "notes": "Unclipped: 62x62-unit canvas (248 px) with the 46x46 cell centred (cell = px 32..216). Same centre pivot as the 184 px version, so it is a drop-in replacement at 4 px/unit."
+ },
+ {
+  "name": "blocks/apricot_hex",
+  "file": "blocks/apricot_hex.png",
+  "category": "blocks",
+  "width": 184,
+  "height": 184,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 92,
+   "y": 92
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-apricot-hex"
+  },
+  "boardRect": [
+   0,
+   0,
+   46,
+   46
+  ],
+  "notes": "Exact 46x46 cell (viewBox 0 0 46 46) as requested. The symbol has overflow=visible and the hanger cap (2.5 units above the cell) and 0.5 unit at the bottom extends outside the cell, so it is cut off here; blocks/full/apricot_hex.png is the unclipped version with the same centre pivot. No number/label (drawn by the game)."
+ },
+ {
+  "name": "blocks/full/apricot_hex",
+  "file": "blocks/full/apricot_hex.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-apricot-hex"
+  },
+  "boardRect": [
+   -8,
+   -8,
+   62,
+   62
+  ],
+  "notes": "Unclipped: 62x62-unit canvas (248 px) with the 46x46 cell centred (cell = px 32..216). Same centre pivot as the 184 px version, so it is a drop-in replacement at 4 px/unit."
+ },
+ {
+  "name": "blocks/apricot_tri-tl",
+  "file": "blocks/apricot_tri-tl.png",
+  "category": "blocks",
+  "width": 184,
+  "height": 184,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 92,
+   "y": 92
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-apricot-tri-tl"
+  },
+  "boardRect": [
+   0,
+   0,
+   46,
+   46
+  ],
+  "notes": "Exact 46x46 cell (viewBox 0 0 46 46) as requested. The symbol has overflow=visible and the hanger cap (1-2 units above the cell) extends outside the cell, so it is cut off here; blocks/full/apricot_tri-tl.png is the unclipped version with the same centre pivot. No number/label (drawn by the game)."
+ },
+ {
+  "name": "blocks/full/apricot_tri-tl",
+  "file": "blocks/full/apricot_tri-tl.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-apricot-tri-tl"
+  },
+  "boardRect": [
+   -8,
+   -8,
+   62,
+   62
+  ],
+  "notes": "Unclipped: 62x62-unit canvas (248 px) with the 46x46 cell centred (cell = px 32..216). Same centre pivot as the 184 px version, so it is a drop-in replacement at 4 px/unit."
+ },
+ {
+  "name": "blocks/apricot_tri-tr",
+  "file": "blocks/apricot_tri-tr.png",
+  "category": "blocks",
+  "width": 184,
+  "height": 184,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 92,
+   "y": 92
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-apricot-tri-tr"
+  },
+  "boardRect": [
+   0,
+   0,
+   46,
+   46
+  ],
+  "notes": "Exact 46x46 cell (viewBox 0 0 46 46) as requested. The symbol has overflow=visible and the hanger cap (1-2 units above the cell) extends outside the cell, so it is cut off here; blocks/full/apricot_tri-tr.png is the unclipped version with the same centre pivot. No number/label (drawn by the game)."
+ },
+ {
+  "name": "blocks/full/apricot_tri-tr",
+  "file": "blocks/full/apricot_tri-tr.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-apricot-tri-tr"
+  },
+  "boardRect": [
+   -8,
+   -8,
+   62,
+   62
+  ],
+  "notes": "Unclipped: 62x62-unit canvas (248 px) with the 46x46 cell centred (cell = px 32..216). Same centre pivot as the 184 px version, so it is a drop-in replacement at 4 px/unit."
+ },
+ {
+  "name": "blocks/apricot_tri-bl",
+  "file": "blocks/apricot_tri-bl.png",
+  "category": "blocks",
+  "width": 184,
+  "height": 184,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 92,
+   "y": 92
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-apricot-tri-bl"
+  },
+  "boardRect": [
+   0,
+   0,
+   46,
+   46
+  ],
+  "notes": "Exact 46x46 cell (viewBox 0 0 46 46) as requested. The symbol has overflow=visible and the hanger cap (1-2 units above the cell) extends outside the cell, so it is cut off here; blocks/full/apricot_tri-bl.png is the unclipped version with the same centre pivot. No number/label (drawn by the game)."
+ },
+ {
+  "name": "blocks/full/apricot_tri-bl",
+  "file": "blocks/full/apricot_tri-bl.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-apricot-tri-bl"
+  },
+  "boardRect": [
+   -8,
+   -8,
+   62,
+   62
+  ],
+  "notes": "Unclipped: 62x62-unit canvas (248 px) with the 46x46 cell centred (cell = px 32..216). Same centre pivot as the 184 px version, so it is a drop-in replacement at 4 px/unit."
+ },
+ {
+  "name": "blocks/apricot_tri-br",
+  "file": "blocks/apricot_tri-br.png",
+  "category": "blocks",
+  "width": 184,
+  "height": 184,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 92,
+   "y": 92
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-apricot-tri-br"
+  },
+  "boardRect": [
+   0,
+   0,
+   46,
+   46
+  ],
+  "notes": "Exact 46x46 cell (viewBox 0 0 46 46) as requested. The symbol has overflow=visible and the hanger cap (1-2 units above the cell) extends outside the cell, so it is cut off here; blocks/full/apricot_tri-br.png is the unclipped version with the same centre pivot. No number/label (drawn by the game)."
+ },
+ {
+  "name": "blocks/full/apricot_tri-br",
+  "file": "blocks/full/apricot_tri-br.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-apricot-tri-br"
+  },
+  "boardRect": [
+   -8,
+   -8,
+   62,
+   62
+  ],
+  "notes": "Unclipped: 62x62-unit canvas (248 px) with the 46x46 cell centred (cell = px 32..216). Same centre pivot as the 184 px version, so it is a drop-in replacement at 4 px/unit."
+ },
+ {
+  "name": "blocks/ruby_square",
+  "file": "blocks/ruby_square.png",
+  "category": "blocks",
+  "width": 184,
+  "height": 184,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 92,
+   "y": 92
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-ruby-square"
+  },
+  "boardRect": [
+   0,
+   0,
+   46,
+   46
+  ],
+  "notes": "Exact 46x46 cell (viewBox 0 0 46 46) as requested. The symbol has overflow=visible and the hanger cap (1-2 units above the cell) extends outside the cell, so it is cut off here; blocks/full/ruby_square.png is the unclipped version with the same centre pivot. No number/label (drawn by the game)."
+ },
+ {
+  "name": "blocks/full/ruby_square",
+  "file": "blocks/full/ruby_square.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-ruby-square"
+  },
+  "boardRect": [
+   -8,
+   -8,
+   62,
+   62
+  ],
+  "notes": "Unclipped: 62x62-unit canvas (248 px) with the 46x46 cell centred (cell = px 32..216). Same centre pivot as the 184 px version, so it is a drop-in replacement at 4 px/unit."
+ },
+ {
+  "name": "blocks/ruby_circle",
+  "file": "blocks/ruby_circle.png",
+  "category": "blocks",
+  "width": 184,
+  "height": 184,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 92,
+   "y": 92
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-ruby-circle"
+  },
+  "boardRect": [
+   0,
+   0,
+   46,
+   46
+  ],
+  "notes": "Exact 46x46 cell (viewBox 0 0 46 46) as requested. The symbol has overflow=visible and the hanger cap (1-2 units above the cell) extends outside the cell, so it is cut off here; blocks/full/ruby_circle.png is the unclipped version with the same centre pivot. No number/label (drawn by the game)."
+ },
+ {
+  "name": "blocks/full/ruby_circle",
+  "file": "blocks/full/ruby_circle.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-ruby-circle"
+  },
+  "boardRect": [
+   -8,
+   -8,
+   62,
+   62
+  ],
+  "notes": "Unclipped: 62x62-unit canvas (248 px) with the 46x46 cell centred (cell = px 32..216). Same centre pivot as the 184 px version, so it is a drop-in replacement at 4 px/unit."
+ },
+ {
+  "name": "blocks/ruby_hex",
+  "file": "blocks/ruby_hex.png",
+  "category": "blocks",
+  "width": 184,
+  "height": 184,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 92,
+   "y": 92
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-ruby-hex"
+  },
+  "boardRect": [
+   0,
+   0,
+   46,
+   46
+  ],
+  "notes": "Exact 46x46 cell (viewBox 0 0 46 46) as requested. The symbol has overflow=visible and the hanger cap (2.5 units above the cell) and 0.5 unit at the bottom extends outside the cell, so it is cut off here; blocks/full/ruby_hex.png is the unclipped version with the same centre pivot. No number/label (drawn by the game)."
+ },
+ {
+  "name": "blocks/full/ruby_hex",
+  "file": "blocks/full/ruby_hex.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-ruby-hex"
+  },
+  "boardRect": [
+   -8,
+   -8,
+   62,
+   62
+  ],
+  "notes": "Unclipped: 62x62-unit canvas (248 px) with the 46x46 cell centred (cell = px 32..216). Same centre pivot as the 184 px version, so it is a drop-in replacement at 4 px/unit."
+ },
+ {
+  "name": "blocks/ruby_tri-tl",
+  "file": "blocks/ruby_tri-tl.png",
+  "category": "blocks",
+  "width": 184,
+  "height": 184,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 92,
+   "y": 92
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-ruby-tri-tl"
+  },
+  "boardRect": [
+   0,
+   0,
+   46,
+   46
+  ],
+  "notes": "Exact 46x46 cell (viewBox 0 0 46 46) as requested. The symbol has overflow=visible and the hanger cap (1-2 units above the cell) extends outside the cell, so it is cut off here; blocks/full/ruby_tri-tl.png is the unclipped version with the same centre pivot. No number/label (drawn by the game)."
+ },
+ {
+  "name": "blocks/full/ruby_tri-tl",
+  "file": "blocks/full/ruby_tri-tl.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-ruby-tri-tl"
+  },
+  "boardRect": [
+   -8,
+   -8,
+   62,
+   62
+  ],
+  "notes": "Unclipped: 62x62-unit canvas (248 px) with the 46x46 cell centred (cell = px 32..216). Same centre pivot as the 184 px version, so it is a drop-in replacement at 4 px/unit."
+ },
+ {
+  "name": "blocks/ruby_tri-tr",
+  "file": "blocks/ruby_tri-tr.png",
+  "category": "blocks",
+  "width": 184,
+  "height": 184,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 92,
+   "y": 92
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-ruby-tri-tr"
+  },
+  "boardRect": [
+   0,
+   0,
+   46,
+   46
+  ],
+  "notes": "Exact 46x46 cell (viewBox 0 0 46 46) as requested. The symbol has overflow=visible and the hanger cap (1-2 units above the cell) extends outside the cell, so it is cut off here; blocks/full/ruby_tri-tr.png is the unclipped version with the same centre pivot. No number/label (drawn by the game)."
+ },
+ {
+  "name": "blocks/full/ruby_tri-tr",
+  "file": "blocks/full/ruby_tri-tr.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-ruby-tri-tr"
+  },
+  "boardRect": [
+   -8,
+   -8,
+   62,
+   62
+  ],
+  "notes": "Unclipped: 62x62-unit canvas (248 px) with the 46x46 cell centred (cell = px 32..216). Same centre pivot as the 184 px version, so it is a drop-in replacement at 4 px/unit."
+ },
+ {
+  "name": "blocks/ruby_tri-bl",
+  "file": "blocks/ruby_tri-bl.png",
+  "category": "blocks",
+  "width": 184,
+  "height": 184,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 92,
+   "y": 92
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-ruby-tri-bl"
+  },
+  "boardRect": [
+   0,
+   0,
+   46,
+   46
+  ],
+  "notes": "Exact 46x46 cell (viewBox 0 0 46 46) as requested. The symbol has overflow=visible and the hanger cap (1-2 units above the cell) extends outside the cell, so it is cut off here; blocks/full/ruby_tri-bl.png is the unclipped version with the same centre pivot. No number/label (drawn by the game)."
+ },
+ {
+  "name": "blocks/full/ruby_tri-bl",
+  "file": "blocks/full/ruby_tri-bl.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-ruby-tri-bl"
+  },
+  "boardRect": [
+   -8,
+   -8,
+   62,
+   62
+  ],
+  "notes": "Unclipped: 62x62-unit canvas (248 px) with the 46x46 cell centred (cell = px 32..216). Same centre pivot as the 184 px version, so it is a drop-in replacement at 4 px/unit."
+ },
+ {
+  "name": "blocks/ruby_tri-br",
+  "file": "blocks/ruby_tri-br.png",
+  "category": "blocks",
+  "width": 184,
+  "height": 184,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 92,
+   "y": 92
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-ruby-tri-br"
+  },
+  "boardRect": [
+   0,
+   0,
+   46,
+   46
+  ],
+  "notes": "Exact 46x46 cell (viewBox 0 0 46 46) as requested. The symbol has overflow=visible and the hanger cap (1-2 units above the cell) extends outside the cell, so it is cut off here; blocks/full/ruby_tri-br.png is the unclipped version with the same centre pivot. No number/label (drawn by the game)."
+ },
+ {
+  "name": "blocks/full/ruby_tri-br",
+  "file": "blocks/full/ruby_tri-br.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-ruby-tri-br"
+  },
+  "boardRect": [
+   -8,
+   -8,
+   62,
+   62
+  ],
+  "notes": "Unclipped: 62x62-unit canvas (248 px) with the 46x46 cell centred (cell = px 32..216). Same centre pivot as the 184 px version, so it is a drop-in replacement at 4 px/unit."
+ },
+ {
+  "name": "blocks/cocoa_square",
+  "file": "blocks/cocoa_square.png",
+  "category": "blocks",
+  "width": 184,
+  "height": 184,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 92,
+   "y": 92
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-cocoa-square"
+  },
+  "boardRect": [
+   0,
+   0,
+   46,
+   46
+  ],
+  "notes": "Exact 46x46 cell (viewBox 0 0 46 46) as requested. The symbol has overflow=visible and the hanger cap (1-2 units above the cell) extends outside the cell, so it is cut off here; blocks/full/cocoa_square.png is the unclipped version with the same centre pivot. No number/label (drawn by the game)."
+ },
+ {
+  "name": "blocks/full/cocoa_square",
+  "file": "blocks/full/cocoa_square.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-cocoa-square"
+  },
+  "boardRect": [
+   -8,
+   -8,
+   62,
+   62
+  ],
+  "notes": "Unclipped: 62x62-unit canvas (248 px) with the 46x46 cell centred (cell = px 32..216). Same centre pivot as the 184 px version, so it is a drop-in replacement at 4 px/unit."
+ },
+ {
+  "name": "blocks/cocoa_circle",
+  "file": "blocks/cocoa_circle.png",
+  "category": "blocks",
+  "width": 184,
+  "height": 184,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 92,
+   "y": 92
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-cocoa-circle"
+  },
+  "boardRect": [
+   0,
+   0,
+   46,
+   46
+  ],
+  "notes": "Exact 46x46 cell (viewBox 0 0 46 46) as requested. The symbol has overflow=visible and the hanger cap (1-2 units above the cell) extends outside the cell, so it is cut off here; blocks/full/cocoa_circle.png is the unclipped version with the same centre pivot. No number/label (drawn by the game)."
+ },
+ {
+  "name": "blocks/full/cocoa_circle",
+  "file": "blocks/full/cocoa_circle.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-cocoa-circle"
+  },
+  "boardRect": [
+   -8,
+   -8,
+   62,
+   62
+  ],
+  "notes": "Unclipped: 62x62-unit canvas (248 px) with the 46x46 cell centred (cell = px 32..216). Same centre pivot as the 184 px version, so it is a drop-in replacement at 4 px/unit."
+ },
+ {
+  "name": "blocks/cocoa_hex",
+  "file": "blocks/cocoa_hex.png",
+  "category": "blocks",
+  "width": 184,
+  "height": 184,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 92,
+   "y": 92
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-cocoa-hex"
+  },
+  "boardRect": [
+   0,
+   0,
+   46,
+   46
+  ],
+  "notes": "Exact 46x46 cell (viewBox 0 0 46 46) as requested. The symbol has overflow=visible and the hanger cap (2.5 units above the cell) and 0.5 unit at the bottom extends outside the cell, so it is cut off here; blocks/full/cocoa_hex.png is the unclipped version with the same centre pivot. No number/label (drawn by the game)."
+ },
+ {
+  "name": "blocks/full/cocoa_hex",
+  "file": "blocks/full/cocoa_hex.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-cocoa-hex"
+  },
+  "boardRect": [
+   -8,
+   -8,
+   62,
+   62
+  ],
+  "notes": "Unclipped: 62x62-unit canvas (248 px) with the 46x46 cell centred (cell = px 32..216). Same centre pivot as the 184 px version, so it is a drop-in replacement at 4 px/unit."
+ },
+ {
+  "name": "blocks/cocoa_tri-tl",
+  "file": "blocks/cocoa_tri-tl.png",
+  "category": "blocks",
+  "width": 184,
+  "height": 184,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 92,
+   "y": 92
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-cocoa-tri-tl"
+  },
+  "boardRect": [
+   0,
+   0,
+   46,
+   46
+  ],
+  "notes": "Exact 46x46 cell (viewBox 0 0 46 46) as requested. The symbol has overflow=visible and the hanger cap (1-2 units above the cell) extends outside the cell, so it is cut off here; blocks/full/cocoa_tri-tl.png is the unclipped version with the same centre pivot. No number/label (drawn by the game)."
+ },
+ {
+  "name": "blocks/full/cocoa_tri-tl",
+  "file": "blocks/full/cocoa_tri-tl.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-cocoa-tri-tl"
+  },
+  "boardRect": [
+   -8,
+   -8,
+   62,
+   62
+  ],
+  "notes": "Unclipped: 62x62-unit canvas (248 px) with the 46x46 cell centred (cell = px 32..216). Same centre pivot as the 184 px version, so it is a drop-in replacement at 4 px/unit."
+ },
+ {
+  "name": "blocks/cocoa_tri-tr",
+  "file": "blocks/cocoa_tri-tr.png",
+  "category": "blocks",
+  "width": 184,
+  "height": 184,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 92,
+   "y": 92
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-cocoa-tri-tr"
+  },
+  "boardRect": [
+   0,
+   0,
+   46,
+   46
+  ],
+  "notes": "Exact 46x46 cell (viewBox 0 0 46 46) as requested. The symbol has overflow=visible and the hanger cap (1-2 units above the cell) extends outside the cell, so it is cut off here; blocks/full/cocoa_tri-tr.png is the unclipped version with the same centre pivot. No number/label (drawn by the game)."
+ },
+ {
+  "name": "blocks/full/cocoa_tri-tr",
+  "file": "blocks/full/cocoa_tri-tr.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-cocoa-tri-tr"
+  },
+  "boardRect": [
+   -8,
+   -8,
+   62,
+   62
+  ],
+  "notes": "Unclipped: 62x62-unit canvas (248 px) with the 46x46 cell centred (cell = px 32..216). Same centre pivot as the 184 px version, so it is a drop-in replacement at 4 px/unit."
+ },
+ {
+  "name": "blocks/cocoa_tri-bl",
+  "file": "blocks/cocoa_tri-bl.png",
+  "category": "blocks",
+  "width": 184,
+  "height": 184,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 92,
+   "y": 92
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-cocoa-tri-bl"
+  },
+  "boardRect": [
+   0,
+   0,
+   46,
+   46
+  ],
+  "notes": "Exact 46x46 cell (viewBox 0 0 46 46) as requested. The symbol has overflow=visible and the hanger cap (1-2 units above the cell) extends outside the cell, so it is cut off here; blocks/full/cocoa_tri-bl.png is the unclipped version with the same centre pivot. No number/label (drawn by the game)."
+ },
+ {
+  "name": "blocks/full/cocoa_tri-bl",
+  "file": "blocks/full/cocoa_tri-bl.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-cocoa-tri-bl"
+  },
+  "boardRect": [
+   -8,
+   -8,
+   62,
+   62
+  ],
+  "notes": "Unclipped: 62x62-unit canvas (248 px) with the 46x46 cell centred (cell = px 32..216). Same centre pivot as the 184 px version, so it is a drop-in replacement at 4 px/unit."
+ },
+ {
+  "name": "blocks/cocoa_tri-br",
+  "file": "blocks/cocoa_tri-br.png",
+  "category": "blocks",
+  "width": 184,
+  "height": 184,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 92,
+   "y": 92
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-cocoa-tri-br"
+  },
+  "boardRect": [
+   0,
+   0,
+   46,
+   46
+  ],
+  "notes": "Exact 46x46 cell (viewBox 0 0 46 46) as requested. The symbol has overflow=visible and the hanger cap (1-2 units above the cell) extends outside the cell, so it is cut off here; blocks/full/cocoa_tri-br.png is the unclipped version with the same centre pivot. No number/label (drawn by the game)."
+ },
+ {
+  "name": "blocks/full/cocoa_tri-br",
+  "file": "blocks/full/cocoa_tri-br.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-cocoa-tri-br"
+  },
+  "boardRect": [
+   -8,
+   -8,
+   62,
+   62
+  ],
+  "notes": "Unclipped: 62x62-unit canvas (248 px) with the 46x46 cell centred (cell = px 32..216). Same centre pivot as the 184 px version, so it is a drop-in replacement at 4 px/unit."
+ },
+ {
+  "name": "blocks/ajwa_square",
+  "file": "blocks/ajwa_square.png",
+  "category": "blocks",
+  "width": 184,
+  "height": 184,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 92,
+   "y": 92
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-ajwa-square"
+  },
+  "boardRect": [
+   0,
+   0,
+   46,
+   46
+  ],
+  "notes": "Exact 46x46 cell (viewBox 0 0 46 46) as requested. The symbol has overflow=visible and the hanger cap (1-2 units above the cell) extends outside the cell, so it is cut off here; blocks/full/ajwa_square.png is the unclipped version with the same centre pivot. No number/label (drawn by the game)."
+ },
+ {
+  "name": "blocks/full/ajwa_square",
+  "file": "blocks/full/ajwa_square.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-ajwa-square"
+  },
+  "boardRect": [
+   -8,
+   -8,
+   62,
+   62
+  ],
+  "notes": "Unclipped: 62x62-unit canvas (248 px) with the 46x46 cell centred (cell = px 32..216). Same centre pivot as the 184 px version, so it is a drop-in replacement at 4 px/unit."
+ },
+ {
+  "name": "blocks/ajwa_circle",
+  "file": "blocks/ajwa_circle.png",
+  "category": "blocks",
+  "width": 184,
+  "height": 184,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 92,
+   "y": 92
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-ajwa-circle"
+  },
+  "boardRect": [
+   0,
+   0,
+   46,
+   46
+  ],
+  "notes": "Exact 46x46 cell (viewBox 0 0 46 46) as requested. The symbol has overflow=visible and the hanger cap (1-2 units above the cell) extends outside the cell, so it is cut off here; blocks/full/ajwa_circle.png is the unclipped version with the same centre pivot. No number/label (drawn by the game)."
+ },
+ {
+  "name": "blocks/full/ajwa_circle",
+  "file": "blocks/full/ajwa_circle.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-ajwa-circle"
+  },
+  "boardRect": [
+   -8,
+   -8,
+   62,
+   62
+  ],
+  "notes": "Unclipped: 62x62-unit canvas (248 px) with the 46x46 cell centred (cell = px 32..216). Same centre pivot as the 184 px version, so it is a drop-in replacement at 4 px/unit."
+ },
+ {
+  "name": "blocks/ajwa_hex",
+  "file": "blocks/ajwa_hex.png",
+  "category": "blocks",
+  "width": 184,
+  "height": 184,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 92,
+   "y": 92
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-ajwa-hex"
+  },
+  "boardRect": [
+   0,
+   0,
+   46,
+   46
+  ],
+  "notes": "Exact 46x46 cell (viewBox 0 0 46 46) as requested. The symbol has overflow=visible and the hanger cap (2.5 units above the cell) and 0.5 unit at the bottom extends outside the cell, so it is cut off here; blocks/full/ajwa_hex.png is the unclipped version with the same centre pivot. No number/label (drawn by the game)."
+ },
+ {
+  "name": "blocks/full/ajwa_hex",
+  "file": "blocks/full/ajwa_hex.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-ajwa-hex"
+  },
+  "boardRect": [
+   -8,
+   -8,
+   62,
+   62
+  ],
+  "notes": "Unclipped: 62x62-unit canvas (248 px) with the 46x46 cell centred (cell = px 32..216). Same centre pivot as the 184 px version, so it is a drop-in replacement at 4 px/unit."
+ },
+ {
+  "name": "blocks/ajwa_tri-tl",
+  "file": "blocks/ajwa_tri-tl.png",
+  "category": "blocks",
+  "width": 184,
+  "height": 184,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 92,
+   "y": 92
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-ajwa-tri-tl"
+  },
+  "boardRect": [
+   0,
+   0,
+   46,
+   46
+  ],
+  "notes": "Exact 46x46 cell (viewBox 0 0 46 46) as requested. The symbol has overflow=visible and the hanger cap (1-2 units above the cell) extends outside the cell, so it is cut off here; blocks/full/ajwa_tri-tl.png is the unclipped version with the same centre pivot. No number/label (drawn by the game)."
+ },
+ {
+  "name": "blocks/full/ajwa_tri-tl",
+  "file": "blocks/full/ajwa_tri-tl.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-ajwa-tri-tl"
+  },
+  "boardRect": [
+   -8,
+   -8,
+   62,
+   62
+  ],
+  "notes": "Unclipped: 62x62-unit canvas (248 px) with the 46x46 cell centred (cell = px 32..216). Same centre pivot as the 184 px version, so it is a drop-in replacement at 4 px/unit."
+ },
+ {
+  "name": "blocks/ajwa_tri-tr",
+  "file": "blocks/ajwa_tri-tr.png",
+  "category": "blocks",
+  "width": 184,
+  "height": 184,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 92,
+   "y": 92
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-ajwa-tri-tr"
+  },
+  "boardRect": [
+   0,
+   0,
+   46,
+   46
+  ],
+  "notes": "Exact 46x46 cell (viewBox 0 0 46 46) as requested. The symbol has overflow=visible and the hanger cap (1-2 units above the cell) extends outside the cell, so it is cut off here; blocks/full/ajwa_tri-tr.png is the unclipped version with the same centre pivot. No number/label (drawn by the game)."
+ },
+ {
+  "name": "blocks/full/ajwa_tri-tr",
+  "file": "blocks/full/ajwa_tri-tr.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-ajwa-tri-tr"
+  },
+  "boardRect": [
+   -8,
+   -8,
+   62,
+   62
+  ],
+  "notes": "Unclipped: 62x62-unit canvas (248 px) with the 46x46 cell centred (cell = px 32..216). Same centre pivot as the 184 px version, so it is a drop-in replacement at 4 px/unit."
+ },
+ {
+  "name": "blocks/ajwa_tri-bl",
+  "file": "blocks/ajwa_tri-bl.png",
+  "category": "blocks",
+  "width": 184,
+  "height": 184,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 92,
+   "y": 92
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-ajwa-tri-bl"
+  },
+  "boardRect": [
+   0,
+   0,
+   46,
+   46
+  ],
+  "notes": "Exact 46x46 cell (viewBox 0 0 46 46) as requested. The symbol has overflow=visible and the hanger cap (1-2 units above the cell) extends outside the cell, so it is cut off here; blocks/full/ajwa_tri-bl.png is the unclipped version with the same centre pivot. No number/label (drawn by the game)."
+ },
+ {
+  "name": "blocks/full/ajwa_tri-bl",
+  "file": "blocks/full/ajwa_tri-bl.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-ajwa-tri-bl"
+  },
+  "boardRect": [
+   -8,
+   -8,
+   62,
+   62
+  ],
+  "notes": "Unclipped: 62x62-unit canvas (248 px) with the 46x46 cell centred (cell = px 32..216). Same centre pivot as the 184 px version, so it is a drop-in replacement at 4 px/unit."
+ },
+ {
+  "name": "blocks/ajwa_tri-br",
+  "file": "blocks/ajwa_tri-br.png",
+  "category": "blocks",
+  "width": 184,
+  "height": 184,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 92,
+   "y": 92
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-ajwa-tri-br"
+  },
+  "boardRect": [
+   0,
+   0,
+   46,
+   46
+  ],
+  "notes": "Exact 46x46 cell (viewBox 0 0 46 46) as requested. The symbol has overflow=visible and the hanger cap (1-2 units above the cell) extends outside the cell, so it is cut off here; blocks/full/ajwa_tri-br.png is the unclipped version with the same centre pivot. No number/label (drawn by the game)."
+ },
+ {
+  "name": "blocks/full/ajwa_tri-br",
+  "file": "blocks/full/ajwa_tri-br.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-ajwa-tri-br"
+  },
+  "boardRect": [
+   -8,
+   -8,
+   62,
+   62
+  ],
+  "notes": "Unclipped: 62x62-unit canvas (248 px) with the 46x46 cell centred (cell = px 32..216). Same centre pivot as the 184 px version, so it is a drop-in replacement at 4 px/unit."
+ },
+ {
+  "name": "blocks/gold_square",
+  "file": "blocks/gold_square.png",
+  "category": "blocks",
+  "width": 184,
+  "height": 184,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 92,
+   "y": 92
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-gold-square"
+  },
+  "boardRect": [
+   0,
+   0,
+   46,
+   46
+  ],
+  "notes": "Exact 46x46 cell (viewBox 0 0 46 46) as requested. The symbol has overflow=visible and the gold glow (r=29) and sparkles extends outside the cell, so it is cut off here; blocks/full/gold_square.png is the unclipped version with the same centre pivot. No number/label (drawn by the game)."
+ },
+ {
+  "name": "blocks/full/gold_square",
+  "file": "blocks/full/gold_square.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-gold-square"
+  },
+  "boardRect": [
+   -8,
+   -8,
+   62,
+   62
+  ],
+  "notes": "Unclipped: 62x62-unit canvas (248 px) with the 46x46 cell centred (cell = px 32..216). Same centre pivot as the 184 px version, so it is a drop-in replacement at 4 px/unit."
+ },
+ {
+  "name": "blocks/gold_circle",
+  "file": "blocks/gold_circle.png",
+  "category": "blocks",
+  "width": 184,
+  "height": 184,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 92,
+   "y": 92
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-gold-circle"
+  },
+  "boardRect": [
+   0,
+   0,
+   46,
+   46
+  ],
+  "notes": "Exact 46x46 cell (viewBox 0 0 46 46) as requested. The symbol has overflow=visible and the gold glow (r=29) and sparkles extends outside the cell, so it is cut off here; blocks/full/gold_circle.png is the unclipped version with the same centre pivot. No number/label (drawn by the game)."
+ },
+ {
+  "name": "blocks/full/gold_circle",
+  "file": "blocks/full/gold_circle.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-gold-circle"
+  },
+  "boardRect": [
+   -8,
+   -8,
+   62,
+   62
+  ],
+  "notes": "Unclipped: 62x62-unit canvas (248 px) with the 46x46 cell centred (cell = px 32..216). Same centre pivot as the 184 px version, so it is a drop-in replacement at 4 px/unit."
+ },
+ {
+  "name": "blocks/gold_hex",
+  "file": "blocks/gold_hex.png",
+  "category": "blocks",
+  "width": 184,
+  "height": 184,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 92,
+   "y": 92
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-gold-hex"
+  },
+  "boardRect": [
+   0,
+   0,
+   46,
+   46
+  ],
+  "notes": "Exact 46x46 cell (viewBox 0 0 46 46) as requested. The symbol has overflow=visible and the gold glow (r=29) and sparkles extends outside the cell, so it is cut off here; blocks/full/gold_hex.png is the unclipped version with the same centre pivot. No number/label (drawn by the game)."
+ },
+ {
+  "name": "blocks/full/gold_hex",
+  "file": "blocks/full/gold_hex.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-gold-hex"
+  },
+  "boardRect": [
+   -8,
+   -8,
+   62,
+   62
+  ],
+  "notes": "Unclipped: 62x62-unit canvas (248 px) with the 46x46 cell centred (cell = px 32..216). Same centre pivot as the 184 px version, so it is a drop-in replacement at 4 px/unit."
+ },
+ {
+  "name": "blocks/gold_tri-tl",
+  "file": "blocks/gold_tri-tl.png",
+  "category": "blocks",
+  "width": 184,
+  "height": 184,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 92,
+   "y": 92
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-gold-tri-tl"
+  },
+  "boardRect": [
+   0,
+   0,
+   46,
+   46
+  ],
+  "notes": "Exact 46x46 cell (viewBox 0 0 46 46) as requested. The symbol has overflow=visible and the gold glow (r=29) and sparkles extends outside the cell, so it is cut off here; blocks/full/gold_tri-tl.png is the unclipped version with the same centre pivot. No number/label (drawn by the game)."
+ },
+ {
+  "name": "blocks/full/gold_tri-tl",
+  "file": "blocks/full/gold_tri-tl.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-gold-tri-tl"
+  },
+  "boardRect": [
+   -8,
+   -8,
+   62,
+   62
+  ],
+  "notes": "Unclipped: 62x62-unit canvas (248 px) with the 46x46 cell centred (cell = px 32..216). Same centre pivot as the 184 px version, so it is a drop-in replacement at 4 px/unit."
+ },
+ {
+  "name": "blocks/gold_tri-tr",
+  "file": "blocks/gold_tri-tr.png",
+  "category": "blocks",
+  "width": 184,
+  "height": 184,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 92,
+   "y": 92
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-gold-tri-tr"
+  },
+  "boardRect": [
+   0,
+   0,
+   46,
+   46
+  ],
+  "notes": "Exact 46x46 cell (viewBox 0 0 46 46) as requested. The symbol has overflow=visible and the gold glow (r=29) and sparkles extends outside the cell, so it is cut off here; blocks/full/gold_tri-tr.png is the unclipped version with the same centre pivot. No number/label (drawn by the game)."
+ },
+ {
+  "name": "blocks/full/gold_tri-tr",
+  "file": "blocks/full/gold_tri-tr.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-gold-tri-tr"
+  },
+  "boardRect": [
+   -8,
+   -8,
+   62,
+   62
+  ],
+  "notes": "Unclipped: 62x62-unit canvas (248 px) with the 46x46 cell centred (cell = px 32..216). Same centre pivot as the 184 px version, so it is a drop-in replacement at 4 px/unit."
+ },
+ {
+  "name": "blocks/gold_tri-bl",
+  "file": "blocks/gold_tri-bl.png",
+  "category": "blocks",
+  "width": 184,
+  "height": 184,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 92,
+   "y": 92
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-gold-tri-bl"
+  },
+  "boardRect": [
+   0,
+   0,
+   46,
+   46
+  ],
+  "notes": "Exact 46x46 cell (viewBox 0 0 46 46) as requested. The symbol has overflow=visible and the gold glow (r=29) and sparkles extends outside the cell, so it is cut off here; blocks/full/gold_tri-bl.png is the unclipped version with the same centre pivot. No number/label (drawn by the game)."
+ },
+ {
+  "name": "blocks/full/gold_tri-bl",
+  "file": "blocks/full/gold_tri-bl.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-gold-tri-bl"
+  },
+  "boardRect": [
+   -8,
+   -8,
+   62,
+   62
+  ],
+  "notes": "Unclipped: 62x62-unit canvas (248 px) with the 46x46 cell centred (cell = px 32..216). Same centre pivot as the 184 px version, so it is a drop-in replacement at 4 px/unit."
+ },
+ {
+  "name": "blocks/gold_tri-br",
+  "file": "blocks/gold_tri-br.png",
+  "category": "blocks",
+  "width": 184,
+  "height": 184,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 92,
+   "y": 92
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-gold-tri-br"
+  },
+  "boardRect": [
+   0,
+   0,
+   46,
+   46
+  ],
+  "notes": "Exact 46x46 cell (viewBox 0 0 46 46) as requested. The symbol has overflow=visible and the gold glow (r=29) and sparkles extends outside the cell, so it is cut off here; blocks/full/gold_tri-br.png is the unclipped version with the same centre pivot. No number/label (drawn by the game)."
+ },
+ {
+  "name": "blocks/full/gold_tri-br",
+  "file": "blocks/full/gold_tri-br.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "defs symbol#fw-gold-tri-br"
+  },
+  "boardRect": [
+   -8,
+   -8,
+   62,
+   62
+  ],
+  "notes": "Unclipped: 62x62-unit canvas (248 px) with the 46x46 cell centred (cell = px 32..216). Same centre pivot as the 184 px version, so it is a drop-in replacement at 4 px/unit."
+ },
+ {
+  "name": "blocks/stem",
+  "file": "blocks/stem.png",
+  "category": "blocks",
+  "width": 32,
+  "height": 132,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 15,
+   "y": 14
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "420"
+  },
+  "boardRect": [
+   35.25,
+   95.5,
+   8,
+   33
+  ],
+  "notes": "Hanger string (stroke #E0A63A, width 3, round caps), 26 units long: path \"M0 0 C 2 11.2, -1 20.9, 0 25.9\" from the frond down to the block. Pivot = bottom end, which sits on the cell top-centre (cell y=1). Lengths vary per block in the concept (5-26 units); stretch vertically or draw as a line."
+ },
+ {
+  "name": "blocks/stem_short",
+  "file": "blocks/stem_short.png",
+  "category": "blocks",
+  "width": 32,
+  "height": 54,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 15,
+   "y": 14
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "450"
+  },
+  "boardRect": [
+   191.25,
+   167,
+   8,
+   13.5
+  ],
+  "notes": "Short (6 unit) hanger string used when a block hangs right under the frond. Pivot = bottom end."
+ },
+ {
+  "name": "play/background",
+  "file": "play/background.png",
+  "category": "play",
+  "width": 1170,
+  "height": 2532,
+  "pxPerUnit": 3,
+  "pivot": {
+   "x": 585,
+   "y": 1266
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "1-345,351-352,354,361-380,388-419"
+  },
+  "boardRect": [
+   0,
+   0,
+   390,
+   844
+  ],
+  "notes": "Everything behind the board: sky, sun glow/rays, clouds, birds, falcon, balloons, dunes, distant palms, village, mid palms, mud wall, road, date mat, water channel, sand, big side palms (trunks + crowns). Excludes blocks, board fronds, kid, goat, ball, aim dots, UI and the animated townsfolk (see bg_actors). Rows below y=734 are transparent (the bottom bar covers them). full-canvas layer (390x844 board units) rendered at 3 px/unit; stack layers at the same position."
+ },
+ {
+  "name": "play/bg_sky",
+  "file": "play/bg_sky.png",
+  "category": "play",
+  "width": 1170,
+  "height": 2532,
+  "pxPerUnit": 3,
+  "pivot": {
+   "x": 585,
+   "y": 1266
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "1-14"
+  },
+  "boardRect": [
+   0,
+   0,
+   390,
+   844
+  ],
+  "notes": "Layer 1: sky gradient, sun rays (white, low alpha), sun glow and disc, clouds, birds, falcon, balloons. full-canvas layer (390x844 board units) rendered at 3 px/unit; stack layers at the same position."
+ },
+ {
+  "name": "play/bg_far",
+  "file": "play/bg_far.png",
+  "category": "play",
+  "width": 1170,
+  "height": 2532,
+  "pxPerUnit": 3,
+  "pivot": {
+   "x": 585,
+   "y": 1266
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "15-345"
+  },
+  "boardRect": [
+   0,
+   0,
+   390,
+   844
+  ],
+  "notes": "Layer 2: dunes, 5 distant palms, village (tower + houses + 2 sparrows on the tower), 3 mid palms, mud wall with posts. full-canvas layer (390x844 board units) rendered at 3 px/unit; stack layers at the same position."
+ },
+ {
+  "name": "play/bg_ground",
+  "file": "play/bg_ground.png",
+  "category": "play",
+  "width": 1170,
+  "height": 2532,
+  "pxPerUnit": 3,
+  "pivot": {
+   "x": 585,
+   "y": 1266
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "351-352,354,361-372"
+  },
+  "boardRect": [
+   0,
+   0,
+   390,
+   844
+  ],
+  "notes": "Layer 3: road, date mat, water channel, sand with pebbles and grass tufts. full-canvas layer (390x844 board units) rendered at 3 px/unit; stack layers at the same position."
+ },
+ {
+  "name": "play/bg_actors",
+  "file": "play/bg_actors.png",
+  "category": "play",
+  "width": 1170,
+  "height": 2532,
+  "pxPerUnit": 3,
+  "pivot": {
+   "x": 585,
+   "y": 1266
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "346-350,353,355-360"
+  },
+  "boardRect": [
+   0,
+   0,
+   390,
+   844
+  ],
+  "notes": "Layer 4 (optional): ambient townsfolk at their animation rest pose (sleeping cat, walking cat, white cat, 2 sparrows on the wall, grazing goat, grandpa entering at x=-26, coffee man). Pickup, bike, kid goat and Um Saad start invisible (opacity 0) in the concept animation, so they are absent here; use town/ sprites to animate them. In the concept the water/sand are drawn above these actors; the overlap is under 1 unit. full-canvas layer (390x844 board units) rendered at 3 px/unit; stack layers at the same position."
+ },
+ {
+  "name": "play/bg_palms_left",
+  "file": "play/bg_palms_left.png",
+  "category": "play",
+  "width": 1170,
+  "height": 2532,
+  "pxPerUnit": 3,
+  "pivot": {
+   "x": 585,
+   "y": 1266
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "373-376,388-403"
+  },
+  "boardRect": [
+   0,
+   0,
+   390,
+   844
+  ],
+  "notes": "Layer 5: left big palm, trunk + crown (with date clusters). In the concept the board fronds (play/frond_*) sit between the trunk and the crown; use the _trunk/_crown split to reproduce that. full-canvas layer (390x844 board units) rendered at 3 px/unit; stack layers at the same position."
+ },
+ {
+  "name": "play/bg_palms_left_trunk",
+  "file": "play/bg_palms_left_trunk.png",
+  "category": "play",
+  "width": 1170,
+  "height": 2532,
+  "pxPerUnit": 3,
+  "pivot": {
+   "x": 585,
+   "y": 1266
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "373-376"
+  },
+  "boardRect": [
+   0,
+   0,
+   390,
+   844
+  ],
+  "notes": "Left big palm trunk only (draw below the board fronds). full-canvas layer (390x844 board units) rendered at 3 px/unit; stack layers at the same position."
+ },
+ {
+  "name": "play/bg_palms_left_crown",
+  "file": "play/bg_palms_left_crown.png",
+  "category": "play",
+  "width": 1170,
+  "height": 2532,
+  "pxPerUnit": 3,
+  "pivot": {
+   "x": 585,
+   "y": 1266
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "388-403"
+  },
+  "boardRect": [
+   0,
+   0,
+   390,
+   844
+  ],
+  "notes": "Left big palm crown only (draw above the board fronds, below the blocks). full-canvas layer (390x844 board units) rendered at 3 px/unit; stack layers at the same position."
+ },
+ {
+  "name": "play/bg_palms_right",
+  "file": "play/bg_palms_right.png",
+  "category": "play",
+  "width": 1170,
+  "height": 2532,
+  "pxPerUnit": 3,
+  "pivot": {
+   "x": 585,
+   "y": 1266
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "377-380,404-419"
+  },
+  "boardRect": [
+   0,
+   0,
+   390,
+   844
+  ],
+  "notes": "Layer 5: right big palm, trunk + crown. full-canvas layer (390x844 board units) rendered at 3 px/unit; stack layers at the same position."
+ },
+ {
+  "name": "play/bg_palms_right_trunk",
+  "file": "play/bg_palms_right_trunk.png",
+  "category": "play",
+  "width": 1170,
+  "height": 2532,
+  "pxPerUnit": 3,
+  "pivot": {
+   "x": 585,
+   "y": 1266
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "377-380"
+  },
+  "boardRect": [
+   0,
+   0,
+   390,
+   844
+  ],
+  "notes": "Right big palm trunk only. full-canvas layer (390x844 board units) rendered at 3 px/unit; stack layers at the same position."
+ },
+ {
+  "name": "play/bg_palms_right_crown",
+  "file": "play/bg_palms_right_crown.png",
+  "category": "play",
+  "width": 1170,
+  "height": 2532,
+  "pxPerUnit": 3,
+  "pivot": {
+   "x": 585,
+   "y": 1266
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "404-419"
+  },
+  "boardRect": [
+   0,
+   0,
+   390,
+   844
+  ],
+  "notes": "Right big palm crown only. full-canvas layer (390x844 board units) rendered at 3 px/unit; stack layers at the same position."
+ },
+ {
+  "name": "play/frond_1",
+  "file": "play/frond_1.png",
+  "category": "play",
+  "width": 820,
+  "height": 212,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 410,
+   "y": 106
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "381"
+  },
+  "boardRect": [
+   1.5,
+   85,
+   205,
+   53
+  ],
+  "notes": "Board frond the block rows hang on: top row, left half (anchored on the left trunk). Use boardRect for its concept position."
+ },
+ {
+  "name": "play/frond_2",
+  "file": "play/frond_2.png",
+  "category": "play",
+  "width": 828,
+  "height": 211,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 414,
+   "y": 105.5
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "382"
+  },
+  "boardRect": [
+   181.5,
+   85,
+   207,
+   52.75
+  ],
+  "notes": "Board frond the block rows hang on: top row, right half (right trunk). Use boardRect for its concept position."
+ },
+ {
+  "name": "play/frond_3",
+  "file": "play/frond_3.png",
+  "category": "play",
+  "width": 921,
+  "height": 210,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 460.5,
+   "y": 105
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "383"
+  },
+  "boardRect": [
+   158.25,
+   137,
+   230.25,
+   52.5
+  ],
+  "notes": "Board frond the block rows hang on: row 2, from the right trunk. Use boardRect for its concept position."
+ },
+ {
+  "name": "play/frond_4",
+  "file": "play/frond_4.png",
+  "category": "play",
+  "width": 890,
+  "height": 211,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 445,
+   "y": 105.5
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "384"
+  },
+  "boardRect": [
+   1.5,
+   189,
+   222.5,
+   52.75
+  ],
+  "notes": "Board frond the block rows hang on: row 3, from the left trunk. Use boardRect for its concept position."
+ },
+ {
+  "name": "play/frond_5",
+  "file": "play/frond_5.png",
+  "category": "play",
+  "width": 921,
+  "height": 210,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 460.5,
+   "y": 105
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "385"
+  },
+  "boardRect": [
+   158.25,
+   241,
+   230.25,
+   52.5
+  ],
+  "notes": "Board frond the block rows hang on: row 4, from the right trunk. Use boardRect for its concept position."
+ },
+ {
+  "name": "play/frond_6",
+  "file": "play/frond_6.png",
+  "category": "play",
+  "width": 890,
+  "height": 211,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 445,
+   "y": 105.5
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "386"
+  },
+  "boardRect": [
+   1.5,
+   293,
+   222.5,
+   52.75
+  ],
+  "notes": "Board frond the block rows hang on: row 5, from the left trunk. Use boardRect for its concept position."
+ },
+ {
+  "name": "play/frond_7",
+  "file": "play/frond_7.png",
+  "category": "play",
+  "width": 890,
+  "height": 211,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 445,
+   "y": 105.5
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "387"
+  },
+  "boardRect": [
+   1.5,
+   553,
+   222.5,
+   52.75
+  ],
+  "notes": "Board frond the block rows hang on: low frond near the ground (y≈555-604), from the left trunk. Use boardRect for its concept position."
+ },
+ {
+  "name": "play/ball",
+  "file": "play/ball.png",
+  "category": "play",
+  "width": 95,
+  "height": 94,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 47.5,
+   "y": 47
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "538/1"
+  },
+  "boardRect": [
+   254,
+   693.75,
+   23.75,
+   23.5
+  ],
+  "notes": "Football at the kid's feet (from the kid group), on-page size 19 units."
+ },
+ {
+  "name": "play/coin",
+  "file": "play/coin.png",
+  "category": "play",
+  "width": 65,
+  "height": 92,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 32.5,
+   "y": 46
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "587/2"
+  },
+  "boardRect": [
+   31.75,
+   47.75,
+   16.25,
+   23
+  ],
+  "notes": "Coin icon: the red date (rotated -14°)."
+ },
+ {
+  "name": "play/coins_pill",
+  "file": "play/coins_pill.png",
+  "category": "play",
+  "width": 432,
+  "height": 168,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 216,
+   "y": 84
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "587/0,587/1"
+  },
+  "boardRect": [
+   14,
+   40,
+   108,
+   42
+  ],
+  "notes": "Coins pill background (white pill + #D9DEEB drop shadow), no icon/text."
+ },
+ {
+  "name": "play/plus_button",
+  "file": "play/plus_button.png",
+  "category": "play",
+  "width": 104,
+  "height": 104,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 52,
+   "y": 52
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "587/4,587/5"
+  },
+  "boardRect": [
+   93,
+   46,
+   26,
+   26
+  ],
+  "notes": "Teal + button at the right end of the coins pill."
+ },
+ {
+  "name": "play/level_pill",
+  "file": "play/level_pill.png",
+  "category": "play",
+  "width": 520,
+  "height": 168,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 260,
+   "y": 84
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "577/0,577/1"
+  },
+  "boardRect": [
+   130,
+   40,
+   130,
+   42
+  ],
+  "notes": "Level pill background, no text."
+ },
+ {
+  "name": "play/pause_button",
+  "file": "play/pause_button.png",
+  "category": "play",
+  "width": 208,
+  "height": 224,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 104,
+   "y": 112
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "576"
+  },
+  "boardRect": [
+   324,
+   40,
+   52,
+   56
+  ],
+  "notes": "Pause button (rounded square + two bars)."
+ },
+ {
+  "name": "play/starbar_bg",
+  "file": "play/starbar_bg.png",
+  "category": "play",
+  "width": 616,
+  "height": 72,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 308,
+   "y": 36
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "578"
+  },
+  "boardRect": [
+   118,
+   84,
+   154,
+   18
+  ],
+  "notes": "Star progress track: white, 75% opacity, 150x14 units."
+ },
+ {
+  "name": "play/starbar_fill",
+  "file": "play/starbar_fill.png",
+  "category": "play",
+  "width": 448,
+  "height": 56,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 224,
+   "y": 28
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "580"
+  },
+  "boardRect": [
+   158,
+   86,
+   112,
+   14
+  ],
+  "notes": "Star progress fill (#FFC93C), 108x10 units at full length shown in the concept; scale horizontally / 9-slice."
+ },
+ {
+  "name": "play/star_on",
+  "file": "play/star_on.png",
+  "category": "play",
+  "width": 88,
+  "height": 85,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 44,
+   "y": 42.5
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "581-582"
+  },
+  "boardRect": [
+   147,
+   81.5,
+   22,
+   21.25
+  ],
+  "notes": "Progress star, earned (gold)."
+ },
+ {
+  "name": "play/star_off",
+  "file": "play/star_off.png",
+  "category": "play",
+  "width": 88,
+  "height": 85,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 44,
+   "y": 42.5
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "585-586"
+  },
+  "boardRect": [
+   239,
+   81.5,
+   22,
+   21.25
+  ],
+  "notes": "Progress star, not yet earned (grey)."
+ },
+ {
+  "name": "play/btn_shake_palm",
+  "file": "play/btn_shake_palm.png",
+  "category": "play",
+  "width": 208,
+  "height": 224,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 104,
+   "y": 120
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "565-566,575"
+  },
+  "boardRect": [
+   13,
+   745,
+   52,
+   56
+  ],
+  "notes": "Bottom-bar button هزّ النخلة (shake palm), orange: shadow disc + disc + icon, no label, no count badge. Pivot = centre of the top disc."
+ },
+ {
+  "name": "play/btn_faz3a",
+  "file": "play/btn_faz3a.png",
+  "category": "play",
+  "width": 208,
+  "height": 224,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 104,
+   "y": 120
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "560-561,574"
+  },
+  "boardRect": [
+   75,
+   745,
+   52,
+   56
+  ],
+  "notes": "Bottom-bar button فزعة (help from friends), purple: shadow disc + disc + icon, no label, no count badge. Pivot = centre of the top disc."
+ },
+ {
+  "name": "play/btn_slipper",
+  "file": "play/btn_slipper.png",
+  "category": "play",
+  "width": 208,
+  "height": 224,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 104,
+   "y": 120
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "555-556,573"
+  },
+  "boardRect": [
+   137,
+   745,
+   52,
+   56
+  ],
+  "notes": "Bottom-bar button النعال (slipper), red: shadow disc + disc + icon, no label, no count badge. Pivot = centre of the top disc."
+ },
+ {
+  "name": "play/btn_watermelon",
+  "file": "play/btn_watermelon.png",
+  "category": "play",
+  "width": 208,
+  "height": 224,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 104,
+   "y": 120
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "550-551,572"
+  },
+  "boardRect": [
+   199,
+   745,
+   52,
+   56
+  ],
+  "notes": "Bottom-bar button حبحبة (watermelon), teal: shadow disc + disc + icon, no label, no count badge. Pivot = centre of the top disc."
+ },
+ {
+  "name": "play/btn_recall",
+  "file": "play/btn_recall.png",
+  "category": "play",
+  "width": 208,
+  "height": 224,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 104,
+   "y": 120
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "547-548,571"
+  },
+  "boardRect": [
+   267,
+   745,
+   52,
+   56
+  ],
+  "notes": "Bottom-bar button رجّع الكور (recall balls), blue: shadow disc + disc + icon, no label, no count badge. Pivot = centre of the top disc."
+ },
+ {
+  "name": "play/btn_fast_forward",
+  "file": "play/btn_fast_forward.png",
+  "category": "play",
+  "width": 208,
+  "height": 224,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 104,
+   "y": 120
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "544-545,570"
+  },
+  "boardRect": [
+   329,
+   745,
+   52,
+   56
+  ],
+  "notes": "Bottom-bar button تسريع (fast-forward), yellow: shadow disc + disc + icon, no label, no count badge. Pivot = centre of the top disc."
+ },
+ {
+  "name": "play/badge",
+  "file": "play/badge.png",
+  "category": "play",
+  "width": 92,
+  "height": 92,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 46,
+   "y": 46
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "553"
+  },
+  "boardRect": [
+   231.5,
+   739.5,
+   23,
+   23
+  ],
+  "notes": "Count badge disc (#EF3E55, r=9.5); the number is drawn by the game."
+ },
+ {
+  "name": "play/ball_count_bubble",
+  "file": "play/ball_count_bubble.png",
+  "category": "play",
+  "width": 152,
+  "height": 96,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 76,
+   "y": 48
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "539/0"
+  },
+  "boardRect": [
+   267,
+   670,
+   38,
+   24
+  ],
+  "notes": "Ball-count bubble next to the kid (dark pill), no text."
+ },
+ {
+  "name": "play/walk_arrow_left",
+  "file": "play/walk_arrow_left.png",
+  "category": "play",
+  "width": 120,
+  "height": 80,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 60,
+   "y": 40
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "540/0,540/1"
+  },
+  "boardRect": [
+   178,
+   696,
+   30,
+   20
+  ],
+  "notes": "Walk arrows (double chevron) pointing left, white at 95% with the outer chevron at 55%."
+ },
+ {
+  "name": "play/walk_arrow_right",
+  "file": "play/walk_arrow_right.png",
+  "category": "play",
+  "width": 120,
+  "height": 80,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 60,
+   "y": 40
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "540/2,540/3"
+  },
+  "boardRect": [
+   302,
+   696,
+   30,
+   20
+  ],
+  "notes": "Walk arrows pointing right."
+ },
+ {
+  "name": "play/bottombar_bg",
+  "file": "play/bottombar_bg.png",
+  "category": "play",
+  "width": 1576,
+  "height": 480,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 788,
+   "y": 240
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "541-543"
+  },
+  "boardRect": [
+   -2,
+   726,
+   394,
+   120
+  ],
+  "notes": "Bottom item bar background (390x116 units) with its top edge line and divider."
+ },
+ {
+  "name": "play/aim_dot",
+  "file": "play/aim_dot.png",
+  "category": "play",
+  "width": 42,
+  "height": 42,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 21,
+   "y": 21
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "510"
+  },
+  "boardRect": [
+   250,
+   690.75,
+   10.5,
+   10.5
+  ],
+  "notes": "One aim-guide dot (white, r=3; the concept shrinks them to r=2 towards the end)."
+ },
+ {
+  "name": "play/aim_ring",
+  "file": "play/aim_ring.png",
+  "category": "play",
+  "width": 100,
+  "height": 100,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 50,
+   "y": 50
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "524"
+  },
+  "boardRect": [
+   78.5,
+   631.5,
+   25,
+   25
+  ],
+  "notes": "Aim target ring (white stroke, 90% opacity)."
+ },
+ {
+  "name": "play/fx_wobble",
+  "file": "play/fx_wobble.png",
+  "category": "play",
+  "width": 96,
+  "height": 113,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 48,
+   "y": 56.5
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "527"
+  },
+  "boardRect": [
+   82.5,
+   602.25,
+   24,
+   28.25
+  ],
+  "notes": "White wobble/impact lines drawn next to a hit block."
+ },
+ {
+  "name": "kid/pose_confident",
+  "file": "kid/pose_confident.png",
+  "category": "kid",
+  "width": 345,
+  "height": 667,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 173,
+   "y": 37
+  },
+  "source": {
+   "page": "AlhaqStyle.dc.html",
+   "index": "8"
+  },
+  "boardRect": [
+   861.75,
+   246.5,
+   86.25,
+   166.75
+  ],
+  "notes": "Full-body pose واثق (drawn at scale 1.12 on the page). Includes his own ground shadow. Pivot = feet centre (group origin)."
+ },
+ {
+  "name": "kid/pose_kick",
+  "file": "kid/pose_kick.png",
+  "category": "kid",
+  "width": 471,
+  "height": 656,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 190,
+   "y": 37
+  },
+  "source": {
+   "page": "AlhaqStyle.dc.html",
+   "index": "11"
+  },
+  "boardRect": [
+   725.5,
+   249.25,
+   117.75,
+   164
+  ],
+  "notes": "Full-body pose شوتة (drawn at scale 1.12 on the page). Includes his own ground shadow. Pivot = feet centre (group origin)."
+ },
+ {
+  "name": "kid/pose_catch",
+  "file": "kid/pose_catch.png",
+  "category": "kid",
+  "width": 338,
+  "height": 778,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 169,
+   "y": 37
+  },
+  "source": {
+   "page": "AlhaqStyle.dc.html",
+   "index": "14"
+  },
+  "boardRect": [
+   598.75,
+   218.75,
+   84.5,
+   194.5
+  ],
+  "notes": "Full-body pose يلقف بالثوب (drawn at scale 1.12 on the page). Includes his own ground shadow. Pivot = feet centre (group origin)."
+ },
+ {
+  "name": "kid/pose_bonk",
+  "file": "kid/pose_bonk.png",
+  "category": "kid",
+  "width": 379,
+  "height": 786,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 150,
+   "y": 37
+  },
+  "source": {
+   "page": "AlhaqStyle.dc.html",
+   "index": "17"
+  },
+  "boardRect": [
+   471.5,
+   216.75,
+   94.75,
+   196.5
+  ],
+  "notes": "Full-body pose طق! (drawn at scale 1.12 on the page). Includes his own ground shadow. Pivot = feet centre (group origin)."
+ },
+ {
+  "name": "kid/pose_joy",
+  "file": "kid/pose_joy.png",
+  "category": "kid",
+  "width": 487,
+  "height": 755,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 229,
+   "y": 37
+  },
+  "source": {
+   "page": "AlhaqStyle.dc.html",
+   "index": "20"
+  },
+  "boardRect": [
+   319.75,
+   224.5,
+   121.75,
+   188.75
+  ],
+  "notes": "Full-body pose فرحة (drawn at scale 1.12 on the page). Includes his own ground shadow. Pivot = feet centre (group origin)."
+ },
+ {
+  "name": "kid/pose_shock",
+  "file": "kid/pose_shock.png",
+  "category": "kid",
+  "width": 406,
+  "height": 760,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 203,
+   "y": 37
+  },
+  "source": {
+   "page": "AlhaqStyle.dc.html",
+   "index": "23"
+  },
+  "boardRect": [
+   194.25,
+   223.25,
+   101.5,
+   190
+  ],
+  "notes": "Full-body pose صدمة (drawn at scale 1.12 on the page). Includes his own ground shadow. Pivot = feet centre (group origin)."
+ },
+ {
+  "name": "kid/pose_camera",
+  "file": "kid/pose_camera.png",
+  "category": "kid",
+  "width": 338,
+  "height": 667,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 169,
+   "y": 37
+  },
+  "source": {
+   "page": "AlhaqStyle.dc.html",
+   "index": "26"
+  },
+  "boardRect": [
+   70.75,
+   246.5,
+   84.5,
+   166.75
+  ],
+  "notes": "Full-body pose نظرة للكاميرا (drawn at scale 1.12 on the page). Includes his own ground shadow. Pivot = feet centre (group origin)."
+ },
+ {
+  "name": "kid/big",
+  "file": "kid/big.png",
+  "category": "kid",
+  "width": 762,
+  "height": 1498,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 382,
+   "y": 75
+  },
+  "source": {
+   "page": "AlhaqKid.dc.html",
+   "index": "6"
+  },
+  "boardRect": [
+   119.5,
+   200.25,
+   190.5,
+   374.5
+  ],
+  "notes": "Big hero kid (scale 2.55 on the page), confident pose with ball. The page also draws a wider floor shadow ellipse (index 5) under him, not included."
+ },
+ {
+  "name": "kid/face_1",
+  "file": "kid/face_1.png",
+  "category": "kid",
+  "width": 354,
+  "height": 363,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 177,
+   "y": 138
+  },
+  "source": {
+   "page": "AlhaqKid.dc.html",
+   "index": "9"
+  },
+  "boardRect": [
+   850.75,
+   209.75,
+   88.5,
+   90.75
+  ],
+  "notes": "Face expression 1: happy مبسوط. Head only (hair, ears, face). Pivot = head-local origin (same point on every face, so they swap in place)."
+ },
+ {
+  "name": "kid/face_2",
+  "file": "kid/face_2.png",
+  "category": "kid",
+  "width": 354,
+  "height": 363,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 177,
+   "y": 138
+  },
+  "source": {
+   "page": "AlhaqKid.dc.html",
+   "index": "12"
+  },
+  "boardRect": [
+   744.75,
+   209.75,
+   88.5,
+   90.75
+  ],
+  "notes": "Face expression 2: confident واثق. Head only (hair, ears, face). Pivot = head-local origin (same point on every face, so they swap in place)."
+ },
+ {
+  "name": "kid/face_3",
+  "file": "kid/face_3.png",
+  "category": "kid",
+  "width": 354,
+  "height": 363,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 177,
+   "y": 138
+  },
+  "source": {
+   "page": "AlhaqKid.dc.html",
+   "index": "15"
+  },
+  "boardRect": [
+   638.75,
+   209.75,
+   88.5,
+   90.75
+  ],
+  "notes": "Face expression 3: focused مركّز. Head only (hair, ears, face). Pivot = head-local origin (same point on every face, so they swap in place)."
+ },
+ {
+  "name": "kid/face_4",
+  "file": "kid/face_4.png",
+  "category": "kid",
+  "width": 354,
+  "height": 363,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 177,
+   "y": 138
+  },
+  "source": {
+   "page": "AlhaqKid.dc.html",
+   "index": "18"
+  },
+  "boardRect": [
+   532.75,
+   209.75,
+   88.5,
+   90.75
+  ],
+  "notes": "Face expression 4: catching يلقف. Head only (hair, ears, face). Pivot = head-local origin (same point on every face, so they swap in place)."
+ },
+ {
+  "name": "kid/face_5",
+  "file": "kid/face_5.png",
+  "category": "kid",
+  "width": 354,
+  "height": 363,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 177,
+   "y": 138
+  },
+  "source": {
+   "page": "AlhaqKid.dc.html",
+   "index": "21"
+  },
+  "boardRect": [
+   426.75,
+   209.75,
+   88.5,
+   90.75
+  ],
+  "notes": "Face expression 5: amazed منبهر. Head only (hair, ears, face). Pivot = head-local origin (same point on every face, so they swap in place)."
+ },
+ {
+  "name": "kid/face_6",
+  "file": "kid/face_6.png",
+  "category": "kid",
+  "width": 354,
+  "height": 363,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 177,
+   "y": 138
+  },
+  "source": {
+   "page": "AlhaqKid.dc.html",
+   "index": "24"
+  },
+  "boardRect": [
+   850.75,
+   381.75,
+   88.5,
+   90.75
+  ],
+  "notes": "Face expression 6: overjoyed طاير من الفرحة. Head only (hair, ears, face). Pivot = head-local origin (same point on every face, so they swap in place)."
+ },
+ {
+  "name": "kid/face_7",
+  "file": "kid/face_7.png",
+  "category": "kid",
+  "width": 354,
+  "height": 363,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 177,
+   "y": 138
+  },
+  "source": {
+   "page": "AlhaqKid.dc.html",
+   "index": "27"
+  },
+  "boardRect": [
+   744.75,
+   381.75,
+   88.5,
+   90.75
+  ],
+  "notes": "Face expression 7: shocked انصدم!. Head only (hair, ears, face). Pivot = head-local origin (same point on every face, so they swap in place)."
+ },
+ {
+  "name": "kid/face_8",
+  "file": "kid/face_8.png",
+  "category": "kid",
+  "width": 354,
+  "height": 363,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 177,
+   "y": 138
+  },
+  "source": {
+   "page": "AlhaqKid.dc.html",
+   "index": "30"
+  },
+  "boardRect": [
+   638.75,
+   381.75,
+   88.5,
+   90.75
+  ],
+  "notes": "Face expression 8: ouch آخ!. Head only (hair, ears, face). Pivot = head-local origin (same point on every face, so they swap in place)."
+ },
+ {
+  "name": "kid/face_9",
+  "file": "kid/face_9.png",
+  "category": "kid",
+  "width": 354,
+  "height": 363,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 177,
+   "y": 138
+  },
+  "source": {
+   "page": "AlhaqKid.dc.html",
+   "index": "33"
+  },
+  "boardRect": [
+   532.75,
+   381.75,
+   88.5,
+   90.75
+  ],
+  "notes": "Face expression 9: dizzy دايخ. Head only (hair, ears, face). Pivot = head-local origin (same point on every face, so they swap in place)."
+ },
+ {
+  "name": "kid/face_10",
+  "file": "kid/face_10.png",
+  "category": "kid",
+  "width": 354,
+  "height": 363,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 177,
+   "y": 138
+  },
+  "source": {
+   "page": "AlhaqKid.dc.html",
+   "index": "36"
+  },
+  "boardRect": [
+   426.75,
+   381.75,
+   88.5,
+   90.75
+  ],
+  "notes": "Face expression 10: camera look نظرة للكاميرا. Head only (hair, ears, face). Pivot = head-local origin (same point on every face, so they swap in place)."
+ },
+ {
+  "name": "kid/pose_sling_aim",
+  "file": "kid/pose_sling_aim.png",
+  "category": "kid",
+  "width": 662,
+  "height": 1060,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 327,
+   "y": 55
+  },
+  "source": {
+   "page": "AlhaqGear.dc.html",
+   "index": "4/47"
+  },
+  "boardRect": [
+   96.25,
+   270.75,
+   165.5,
+   265
+  ],
+  "notes": "Extra (AlhaqGear hero): aiming the slingshot (levels 1-3), drawn at scale 1.8. Pivot = feet centre."
+ },
+ {
+  "name": "kid/pose_sling_train",
+  "file": "kid/pose_sling_train.png",
+  "category": "kid",
+  "width": 340,
+  "height": 539,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 168,
+   "y": 32
+  },
+  "source": {
+   "page": "AlhaqGear.dc.html",
+   "index": "9/10"
+  },
+  "boardRect": [
+   848,
+   271.25,
+   85,
+   134.75
+  ],
+  "notes": "Extra (AlhaqGear step 1): practising with the slingshot, scale 0.9."
+ },
+ {
+  "name": "kid/pose_ball_arrives",
+  "file": "kid/pose_ball_arrives.png",
+  "category": "kid",
+  "width": 330,
+  "height": 615,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 165,
+   "y": 17
+  },
+  "source": {
+   "page": "AlhaqGear.dc.html",
+   "index": "15/13"
+  },
+  "boardRect": [
+   690.75,
+   252.25,
+   82.5,
+   153.75
+  ],
+  "notes": "Extra (AlhaqGear step 2): surprised as the football lands, slingshot in his belt, scale 0.9."
+ },
+ {
+  "name": "kid/pose_kick_gear",
+  "file": "kid/pose_kick_gear.png",
+  "category": "kid",
+  "width": 382,
+  "height": 531,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 155,
+   "y": 32
+  },
+  "source": {
+   "page": "AlhaqGear.dc.html",
+   "index": "21/10"
+  },
+  "boardRect": [
+   539.25,
+   273.25,
+   95.5,
+   132.75
+  ],
+  "notes": "Extra (AlhaqGear step 3): kicking the football, scale 0.9."
+ },
+ {
+  "name": "goat/calm",
+  "file": "goat/calm.png",
+  "category": "goat",
+  "width": 428,
+  "height": 423,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 214,
+   "y": 228
+  },
+  "source": {
+   "page": "AlhaqStyle.dc.html",
+   "index": "32"
+  },
+  "boardRect": [
+   816.5,
+   601.25,
+   107,
+   105.75
+  ],
+  "notes": "Goat mood رايقة: dates far away. Head and neck peeking in (scale 1.25 on the page). Pivot = group origin."
+ },
+ {
+  "name": "goat/sniff",
+  "file": "goat/sniff.png",
+  "category": "goat",
+  "width": 422,
+  "height": 423,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 211,
+   "y": 228
+  },
+  "source": {
+   "page": "AlhaqStyle.dc.html",
+   "index": "37"
+  },
+  "boardRect": [
+   635.25,
+   601.25,
+   105.5,
+   105.75
+  ],
+  "notes": "Goat mood تشمّ: second-to-last row. Head and neck peeking in (scale 1.25 on the page). Pivot = group origin."
+ },
+ {
+  "name": "goat/excited",
+  "file": "goat/excited.png",
+  "category": "goat",
+  "width": 422,
+  "height": 426,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 211,
+   "y": 228
+  },
+  "source": {
+   "page": "AlhaqStyle.dc.html",
+   "index": "42"
+  },
+  "boardRect": [
+   453.25,
+   600.5,
+   105.5,
+   106.5
+  ],
+  "notes": "Goat mood متحمسة: last row. Head and neck peeking in (scale 1.25 on the page). Pivot = group origin."
+ },
+ {
+  "name": "goat/chomp",
+  "file": "goat/chomp.png",
+  "category": "goat",
+  "width": 428,
+  "height": 423,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 214,
+   "y": 228
+  },
+  "source": {
+   "page": "AlhaqStyle.dc.html",
+   "index": "47"
+  },
+  "boardRect": [
+   270.5,
+   601.25,
+   107,
+   105.75
+  ],
+  "notes": "Goat mood قرمش!: a date reached her. Head and neck peeking in (scale 1.25 on the page). Pivot = group origin."
+ },
+ {
+  "name": "goat/chew",
+  "file": "goat/chew.png",
+  "category": "goat",
+  "width": 428,
+  "height": 423,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 214,
+   "y": 228
+  },
+  "source": {
+   "page": "AlhaqStyle.dc.html",
+   "index": "52"
+  },
+  "boardRect": [
+   88.5,
+   601.25,
+   107,
+   105.75
+  ],
+  "notes": "Goat mood تمضغ: afterwards. Head and neck peeking in (scale 1.25 on the page). Pivot = group origin."
+ },
+ {
+  "name": "goat/peek",
+  "file": "goat/peek.png",
+  "category": "goat",
+  "width": 510,
+  "height": 429,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 312,
+   "y": 240
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "525-526"
+  },
+  "boardRect": [
+   -32,
+   620.75,
+   127.5,
+   107.25
+  ],
+  "notes": "Goat as she appears in the play screen, peeking in at the bottom-left (excited mood, rotated 16°, scale 1.08) with her body shape. Pivot = head group origin. Concept places her so she is cut by the left screen edge."
+ },
+ {
+  "name": "town/grandpa",
+  "file": "town/grandpa.png",
+  "category": "town",
+  "width": 213,
+  "height": 370,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 83,
+   "y": 29
+  },
+  "source": {
+   "page": "AlhaqStyle.dc.html",
+   "index": "91"
+  },
+  "boardRect": [
+   854.25,
+   1374.75,
+   53.25,
+   92.5
+  ],
+  "notes": "الجد: grandpa with cane (scale 1.7 on the page). Pivot = feet centre."
+ },
+ {
+  "name": "town/umsaad",
+  "file": "town/umsaad.png",
+  "category": "town",
+  "width": 251,
+  "height": 394,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 172,
+   "y": 29
+  },
+  "source": {
+   "page": "AlhaqStyle.dc.html",
+   "index": "93"
+  },
+  "boardRect": [
+   682,
+   1368.75,
+   62.75,
+   98.5
+  ],
+  "notes": "أم سعد: Um Saad with a basket of dates (scale 1.7)."
+ },
+ {
+  "name": "town/bike",
+  "file": "town/bike.png",
+  "category": "town",
+  "width": 242,
+  "height": 297,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 118,
+   "y": 26
+  },
+  "source": {
+   "page": "AlhaqStyle.dc.html",
+   "index": "95"
+  },
+  "boardRect": [
+   545.5,
+   1392.25,
+   60.5,
+   74.25
+  ],
+  "notes": "على السيكل: boy on a bike (scale 1.5)."
+ },
+ {
+  "name": "town/coffee",
+  "file": "town/coffee.png",
+  "category": "town",
+  "width": 348,
+  "height": 303,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 149,
+   "y": 21
+  },
+  "source": {
+   "page": "AlhaqStyle.dc.html",
+   "index": "97"
+  },
+  "boardRect": [
+   387.75,
+   1389.5,
+   87,
+   75.75
+  ],
+  "notes": "قهوة العصر: man having afternoon coffee on a rug, dallah beside him (scale 1.6)."
+ },
+ {
+  "name": "town/cat1",
+  "file": "town/cat1.png",
+  "category": "town",
+  "width": 219,
+  "height": 180,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 113,
+   "y": 16
+  },
+  "source": {
+   "page": "AlhaqStyle.dc.html",
+   "index": "99"
+  },
+  "boardRect": [
+   232.75,
+   1419,
+   54.75,
+   45
+  ],
+  "notes": "قطاوة: grey striped cat walking (scale 1.6)."
+ },
+ {
+  "name": "town/cat2",
+  "file": "town/cat2.png",
+  "category": "town",
+  "width": 126,
+  "height": 163,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 46,
+   "y": 9
+  },
+  "source": {
+   "page": "AlhaqStyle.dc.html",
+   "index": "100"
+  },
+  "boardRect": [
+   285.5,
+   1421.5,
+   31.5,
+   40.75
+  ],
+  "notes": "قطاوة: white cat sitting (scale 1.4)."
+ },
+ {
+  "name": "town/goat1",
+  "file": "town/goat1.png",
+  "category": "town",
+  "width": 231,
+  "height": 141,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 99,
+   "y": 25
+  },
+  "source": {
+   "page": "AlhaqStyle.dc.html",
+   "index": "102"
+  },
+  "boardRect": [
+   82.25,
+   1431,
+   57.75,
+   35.25
+  ],
+  "notes": "عنوز: brown goat grazing (scale 1.4)."
+ },
+ {
+  "name": "town/goat2",
+  "file": "town/goat2.png",
+  "category": "town",
+  "width": 144,
+  "height": 149,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 77,
+   "y": 19
+  },
+  "source": {
+   "page": "AlhaqStyle.dc.html",
+   "index": "103"
+  },
+  "boardRect": [
+   131.75,
+   1427.5,
+   36,
+   37.25
+  ],
+  "notes": "عنوز: small white goat (mirrored, scale 0.9)."
+ },
+ {
+  "name": "town/truck",
+  "file": "town/truck.png",
+  "category": "town",
+  "width": 424,
+  "height": 226,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 212,
+   "y": 32
+  },
+  "source": {
+   "page": "AlhaqStyle.dc.html",
+   "index": "105"
+  },
+  "boardRect": [
+   97,
+   1581.5,
+   106,
+   56.5
+  ],
+  "notes": "وانيت التمر: pickup truck with date crates (scale 1.5)."
+ },
+ {
+  "name": "town/falcon",
+  "file": "town/falcon.png",
+  "category": "town",
+  "width": 374,
+  "height": 154,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 187,
+   "y": 91
+  },
+  "source": {
+   "page": "AlhaqStyle.dc.html",
+   "index": "106"
+  },
+  "boardRect": [
+   373.25,
+   1554.25,
+   93.5,
+   38.5
+  ],
+  "notes": "صقر: falcon gliding (scale 1.6)."
+ },
+ {
+  "name": "town/balloon1",
+  "file": "town/balloon1.png",
+  "category": "town",
+  "width": 134,
+  "height": 200,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 67,
+   "y": 88
+  },
+  "source": {
+   "page": "AlhaqStyle.dc.html",
+   "index": "107"
+  },
+  "boardRect": [
+   523.25,
+   1582,
+   33.5,
+   50
+  ],
+  "notes": "منطاد العلا: red/yellow hot-air balloon (scale 1)."
+ },
+ {
+  "name": "town/balloon2",
+  "file": "town/balloon2.png",
+  "category": "town",
+  "width": 111,
+  "height": 164,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 56,
+   "y": 72
+  },
+  "source": {
+   "page": "AlhaqStyle.dc.html",
+   "index": "108"
+  },
+  "boardRect": [
+   571,
+   1567,
+   27.75,
+   41
+  ],
+  "notes": "منطاد العلا: blue/white hot-air balloon (scale 0.8)."
+ },
+ {
+  "name": "town/sparrow1",
+  "file": "town/sparrow1.png",
+  "category": "town",
+  "width": 139,
+  "height": 80,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 73,
+   "y": 8
+  },
+  "source": {
+   "page": "AlhaqStyle.dc.html",
+   "index": "109"
+  },
+  "boardRect": [
+   681.75,
+   1592,
+   34.75,
+   20
+  ],
+  "notes": "عصفور: sparrow (scale 1.6)."
+ },
+ {
+  "name": "town/sparrow2",
+  "file": "town/sparrow2.png",
+  "category": "town",
+  "width": 139,
+  "height": 80,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 66,
+   "y": 8
+  },
+  "source": {
+   "page": "AlhaqStyle.dc.html",
+   "index": "110"
+  },
+  "boardRect": [
+   713.5,
+   1592,
+   34.75,
+   20
+  ],
+  "notes": "عصفور: sparrow, mirrored (scale 1.6)."
+ },
+ {
+  "name": "town/sleepcat",
+  "file": "town/sleepcat.png",
+  "category": "town",
+  "width": 197,
+  "height": 131,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 98,
+   "y": 29
+  },
+  "source": {
+   "page": "AlhaqStyle.dc.html",
+   "index": "111"
+  },
+  "boardRect": [
+   795.5,
+   1594.5,
+   49.25,
+   32.75
+  ],
+  "notes": "قطو نايم: sleeping orange cat with zZ (scale 1.6)."
+ },
+ {
+  "name": "town/house_1",
+  "file": "town/house_1.png",
+  "category": "town",
+  "width": 236,
+  "height": 176,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 118,
+   "y": 8
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "269"
+  },
+  "boardRect": [
+   -8,
+   548,
+   59,
+   44
+  ],
+  "notes": "Mud-brick house with two windows (play scene, left)."
+ },
+ {
+  "name": "town/house_2",
+  "file": "town/house_2.png",
+  "category": "town",
+  "width": 140,
+  "height": 120,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 70,
+   "y": 8
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "264"
+  },
+  "boardRect": [
+   116,
+   544,
+   35,
+   30
+  ],
+  "notes": "Small mud-brick house (play scene, by the tower)."
+ },
+ {
+  "name": "town/house_3",
+  "file": "town/house_3.png",
+  "category": "town",
+  "width": 268,
+  "height": 192,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 134,
+   "y": 8
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "267"
+  },
+  "boardRect": [
+   234,
+   544,
+   67,
+   48
+  ],
+  "notes": "Big mud-brick house with door (play scene)."
+ },
+ {
+  "name": "town/house_4",
+  "file": "town/house_4.png",
+  "category": "town",
+  "width": 212,
+  "height": 160,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 106,
+   "y": 8
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "268"
+  },
+  "boardRect": [
+   294,
+   552,
+   53,
+   40
+  ],
+  "notes": "Mud-brick house with door (play scene, right)."
+ },
+ {
+  "name": "town/tower",
+  "file": "town/tower.png",
+  "category": "town",
+  "width": 88,
+  "height": 268,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 44,
+   "y": 8
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "263"
+  },
+  "boardRect": [
+   143,
+   501,
+   22,
+   67
+  ],
+  "notes": "Mud-brick watch tower (play scene)."
+ },
+ {
+  "name": "town/palm_small",
+  "file": "town/palm_small.png",
+  "category": "town",
+  "width": 200,
+  "height": 319,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 100,
+   "y": 8
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "18-66"
+  },
+  "boardRect": [
+   -9.25,
+   478.75,
+   50,
+   79.75
+  ],
+  "notes": "Distant small palm (play scene)."
+ },
+ {
+  "name": "town/palm_mid_1",
+  "file": "town/palm_mid_1.png",
+  "category": "town",
+  "width": 297,
+  "height": 521,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 148.5,
+   "y": 8
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "270-287"
+  },
+  "boardRect": [
+   184.5,
+   464.5,
+   74.25,
+   130.25
+  ],
+  "notes": "Mid-distance palm (play scene, centre)."
+ },
+ {
+  "name": "town/palm_mid_2",
+  "file": "town/palm_mid_2.png",
+  "category": "town",
+  "width": 320,
+  "height": 576,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 160,
+   "y": 8
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "288-307"
+  },
+  "boardRect": [
+   316.25,
+   452.75,
+   80,
+   144
+  ],
+  "notes": "Mid-distance palm with two date clusters (play scene, right)."
+ },
+ {
+  "name": "town/palm_mid_3",
+  "file": "town/palm_mid_3.png",
+  "category": "town",
+  "width": 284,
+  "height": 484,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 142,
+   "y": 8
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "308-325"
+  },
+  "boardRect": [
+   28.75,
+   473.75,
+   71,
+   121
+  ],
+  "notes": "Mid-distance palm (play scene, left)."
+ },
+ {
+  "name": "town/palm_big_left",
+  "file": "town/palm_big_left.png",
+  "category": "town",
+  "width": 658,
+  "height": 2180,
+  "pxPerUnit": 3,
+  "pivot": {
+   "x": 329,
+   "y": 6
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "373-376,388-403"
+  },
+  "boardRect": [
+   -87.67,
+   19.67,
+   219.33,
+   726.67
+  ],
+  "notes": "Big side palm, left (trunk + crown with date clusters); background element, 3 px/unit."
+ },
+ {
+  "name": "town/palm_big_right",
+  "file": "town/palm_big_right.png",
+  "category": "town",
+  "width": 658,
+  "height": 2180,
+  "pxPerUnit": 3,
+  "pivot": {
+   "x": 329,
+   "y": 6
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "377-380,404-419"
+  },
+  "boardRect": [
+   258.33,
+   19.67,
+   219.33,
+   726.67
+  ],
+  "notes": "Big side palm, right; background element, 3 px/unit."
+ },
+ {
+  "name": "town/date_cluster_orange",
+  "file": "town/date_cluster_orange.png",
+  "category": "town",
+  "width": 139,
+  "height": 208,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 102.2,
+   "y": 193.2
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "397"
+  },
+  "boardRect": [
+   -16.75,
+   94.5,
+   34.75,
+   52
+  ],
+  "notes": "Hanging date cluster, orange (from the left crown). Pivot = stalk top."
+ },
+ {
+  "name": "town/date_cluster_red",
+  "file": "town/date_cluster_red.png",
+  "category": "town",
+  "width": 127,
+  "height": 191,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 38.4,
+   "y": 176.4
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "398"
+  },
+  "boardRect": [
+   24.5,
+   96.75,
+   31.75,
+   47.75
+  ],
+  "notes": "Hanging date cluster, red (from the left crown). Pivot = stalk top."
+ },
+ {
+  "name": "town/cloud_a",
+  "file": "town/cloud_a.png",
+  "category": "town",
+  "width": 256,
+  "height": 156,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 128,
+   "y": 78
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "6/0"
+  },
+  "boardRect": [
+   268,
+   183,
+   64,
+   39
+  ],
+  "notes": "Cloud, shape A (on-page scale 1; the concept reuses it at 0.6-0.9)."
+ },
+ {
+  "name": "town/cloud_b",
+  "file": "town/cloud_b.png",
+  "category": "town",
+  "width": 186,
+  "height": 115,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 93,
+   "y": 57.5
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "6/1"
+  },
+  "boardRect": [
+   226.75,
+   377.5,
+   46.5,
+   28.75
+  ],
+  "notes": "Cloud, shape B (on-page scale 0.7)."
+ },
+ {
+  "name": "town/bird",
+  "file": "town/bird.png",
+  "category": "town",
+  "width": 72,
+  "height": 37,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 36,
+   "y": 18.5
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "8/0"
+  },
+  "boardRect": [
+   181,
+   229.75,
+   18,
+   9.25
+  ],
+  "notes": "Distant bird (single), flaps by scaling Y in the concept."
+ },
+ {
+  "name": "town/flock",
+  "file": "town/flock.png",
+  "category": "town",
+  "width": 205,
+  "height": 80,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 102.5,
+   "y": 40
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "8"
+  },
+  "boardRect": [
+   181,
+   222.75,
+   51.25,
+   20
+  ],
+  "notes": "Flock of 4 distant birds."
+ },
+ {
+  "name": "town/sun",
+  "file": "town/sun.png",
+  "category": "town",
+  "width": 512,
+  "height": 512,
+  "pxPerUnit": 1.3368,
+  "pivot": {
+   "x": 256,
+   "y": 256
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "3-5"
+  },
+  "boardRect": [
+   -95.5,
+   300.5,
+   383,
+   383
+  ],
+  "notes": "Sun disc with its soft radial glow."
+ },
+ {
+  "name": "town/sun_rays",
+  "file": "town/sun_rays.png",
+  "category": "town",
+  "width": 750,
+  "height": 750,
+  "pxPerUnit": 0.9991,
+  "pivot": {
+   "x": 375,
+   "y": 375
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "2"
+  },
+  "boardRect": [
+   -279.33,
+   116.67,
+   750.67,
+   750.67
+  ],
+  "notes": "Sun rays: white wedges with a radial fade mask (very low alpha). The concept rotates them around (96,492) = the pivot. Background element, 3 px/unit."
+ },
+ {
+  "name": "town/mud_wall",
+  "file": "town/mud_wall.png",
+  "category": "town",
+  "width": 1618,
+  "height": 104,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 809,
+   "y": 8
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "326-345"
+  },
+  "boardRect": [
+   -7.25,
+   582,
+   404.5,
+   26
+  ],
+  "notes": "Long mud wall with posts behind the road (play scene, 400 units wide)."
+ },
+ {
+  "name": "town/date_mat",
+  "file": "town/date_mat.png",
+  "category": "town",
+  "width": 136,
+  "height": 48,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 68,
+   "y": 8
+  },
+  "source": {
+   "page": "AlhaqPlay.dc.html",
+   "index": "354"
+  },
+  "boardRect": [
+   158,
+   620,
+   34,
+   12
+  ],
+  "notes": "Mat with dates drying, on the road."
+ },
+ {
+  "name": "title/background",
+  "file": "title/background.png",
+  "category": "title",
+  "width": 1170,
+  "height": 2532,
+  "pxPerUnit": 3,
+  "pivot": {
+   "x": 585,
+   "y": 1266
+  },
+  "source": {
+   "page": "AlhaqTitle.dc.html",
+   "index": "1-337,342-343,345,350-363,368-407"
+  },
+  "boardRect": [
+   0,
+   0,
+   390,
+   844
+  ],
+  "notes": "Title scene behind the logo/kid/buttons: sky, rays, glow, clouds, birds+falcon, balloons, dunes, palms, village, wall, road, date mat, water, sand, tufts, big side palms. Excludes ambient townsfolk (bg_actors), hanging fronds with blocks, logo, goat, kid and buttons. full-canvas layer (390x844 board units) rendered at 3 px/unit; stack layers at the same position."
+ },
+ {
+  "name": "title/bg_sky",
+  "file": "title/bg_sky.png",
+  "category": "title",
+  "width": 1170,
+  "height": 2532,
+  "pxPerUnit": 3,
+  "pivot": {
+   "x": 585,
+   "y": 1266
+  },
+  "source": {
+   "page": "AlhaqTitle.dc.html",
+   "index": "1-8"
+  },
+  "boardRect": [
+   0,
+   0,
+   390,
+   844
+  ],
+  "notes": "Layer 1: sky, rays, glow, clouds, birds + falcon, balloons. full-canvas layer (390x844 board units) rendered at 3 px/unit; stack layers at the same position."
+ },
+ {
+  "name": "title/bg_far",
+  "file": "title/bg_far.png",
+  "category": "title",
+  "width": 1170,
+  "height": 2532,
+  "pxPerUnit": 3,
+  "pivot": {
+   "x": 585,
+   "y": 1266
+  },
+  "source": {
+   "page": "AlhaqTitle.dc.html",
+   "index": "9-337"
+  },
+  "boardRect": [
+   0,
+   0,
+   390,
+   844
+  ],
+  "notes": "Layer 2: dunes, distant palms, village, mid palms, mud wall. full-canvas layer (390x844 board units) rendered at 3 px/unit; stack layers at the same position."
+ },
+ {
+  "name": "title/bg_ground",
+  "file": "title/bg_ground.png",
+  "category": "title",
+  "width": 1170,
+  "height": 2532,
+  "pxPerUnit": 3,
+  "pivot": {
+   "x": 585,
+   "y": 1266
+  },
+  "source": {
+   "page": "AlhaqTitle.dc.html",
+   "index": "342-343,345,350-363"
+  },
+  "boardRect": [
+   0,
+   0,
+   390,
+   844
+  ],
+  "notes": "Layer 3: road, date mat, water channel, sand (gradient), pebbles, tufts. full-canvas layer (390x844 board units) rendered at 3 px/unit; stack layers at the same position."
+ },
+ {
+  "name": "title/bg_actors",
+  "file": "title/bg_actors.png",
+  "category": "title",
+  "width": 1170,
+  "height": 2532,
+  "pxPerUnit": 3,
+  "pivot": {
+   "x": 585,
+   "y": 1266
+  },
+  "source": {
+   "page": "AlhaqTitle.dc.html",
+   "index": "338-341,344,346-349"
+  },
+  "boardRect": [
+   0,
+   0,
+   390,
+   844
+  ],
+  "notes": "Layer 4 (optional): ambient townsfolk at rest pose (cats and sparrows on the wall, grandpa entering at x=-26); pickup/bike/kid goat/Um Saad start invisible in the concept. full-canvas layer (390x844 board units) rendered at 3 px/unit; stack layers at the same position."
+ },
+ {
+  "name": "title/bg_palms_left",
+  "file": "title/bg_palms_left.png",
+  "category": "title",
+  "width": 1170,
+  "height": 2532,
+  "pxPerUnit": 3,
+  "pivot": {
+   "x": 585,
+   "y": 1266
+  },
+  "source": {
+   "page": "AlhaqTitle.dc.html",
+   "index": "368-371,376-391"
+  },
+  "boardRect": [
+   0,
+   0,
+   390,
+   844
+  ],
+  "notes": "Layer 5: left big palm (trunk + crown). full-canvas layer (390x844 board units) rendered at 3 px/unit; stack layers at the same position."
+ },
+ {
+  "name": "title/bg_palms_right",
+  "file": "title/bg_palms_right.png",
+  "category": "title",
+  "width": 1170,
+  "height": 2532,
+  "pxPerUnit": 3,
+  "pivot": {
+   "x": 585,
+   "y": 1266
+  },
+  "source": {
+   "page": "AlhaqTitle.dc.html",
+   "index": "372-375,392-407"
+  },
+  "boardRect": [
+   0,
+   0,
+   390,
+   844
+  ],
+  "notes": "Layer 5: right big palm (trunk + crown). full-canvas layer (390x844 board units) rendered at 3 px/unit; stack layers at the same position."
+ },
+ {
+  "name": "title/logo",
+  "file": "title/logo.png",
+  "category": "title",
+  "width": 1324,
+  "height": 904,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 662,
+   "y": 452
+  },
+  "source": {
+   "page": "AlhaqTitle.dc.html",
+   "index": "410"
+  },
+  "boardRect": [
+   32.75,
+   142,
+   331,
+   226
+  ],
+  "notes": "Full logo «الحق التمر!» with the tagline ribbon «قبل لا تاكله العنز!». The wordmark and tagline are live <text> in the web font Baloo Bhaijaan 2 (weight 800) on the page; rendered here with that font (OFL, Google Fonts) embedded, so it matches the concept. logo_notext has only the vector parts."
+ },
+ {
+  "name": "title/logo_notext",
+  "file": "title/logo_notext.png",
+  "category": "title",
+  "width": 1324,
+  "height": 904,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 662,
+   "y": 452
+  },
+  "source": {
+   "page": "AlhaqTitle.dc.html",
+   "index": "410"
+  },
+  "boardRect": [
+   32.75,
+   142,
+   331,
+   226
+  ],
+  "notes": "Logo without any text: sparkles, the green \"!\" bar with the date as its dot, and the blank tagline ribbon. Use if the wordmark is typeset in-engine."
+ },
+ {
+  "name": "title/logo_ribbon",
+  "file": "title/logo_ribbon.png",
+  "category": "title",
+  "width": 968,
+  "height": 168,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 484,
+   "y": 84
+  },
+  "source": {
+   "page": "AlhaqTitle.dc.html",
+   "index": "410/8,410/9,410/10"
+  },
+  "boardRect": [
+   74,
+   326,
+   242,
+   42
+  ],
+  "notes": "Tagline ribbon without text."
+ },
+ {
+  "name": "title/logo_exclaim",
+  "file": "title/logo_exclaim.png",
+  "category": "title",
+  "width": 180,
+  "height": 498,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 90,
+   "y": 249
+  },
+  "source": {
+   "page": "AlhaqTitle.dc.html",
+   "index": "410/7"
+  },
+  "boardRect": [
+   65.25,
+   200.75,
+   45,
+   124.5
+  ],
+  "notes": "The \"!\" of the logo: green bar + date dot."
+ },
+ {
+  "name": "title/play_button",
+  "file": "title/play_button.png",
+  "category": "title",
+  "width": 816,
+  "height": 296,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 408,
+   "y": 160
+  },
+  "source": {
+   "page": "AlhaqTitle.dc.html",
+   "index": "426/0,426/1,426/2,426/4"
+  },
+  "boardRect": [
+   93,
+   752,
+   204,
+   74
+  ],
+  "notes": "Green play button with its white ▶ icon, no \"العب\" label (the concept pulses it around (195,786))."
+ },
+ {
+  "name": "title/play_button_blank",
+  "file": "title/play_button_blank.png",
+  "category": "title",
+  "width": 816,
+  "height": 296,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 408,
+   "y": 160
+  },
+  "source": {
+   "page": "AlhaqTitle.dc.html",
+   "index": "426/0,426/1,426/2"
+  },
+  "boardRect": [
+   93,
+   752,
+   204,
+   74
+  ],
+  "notes": "Play button base without icon or label."
+ },
+ {
+  "name": "title/settings_button",
+  "file": "title/settings_button.png",
+  "category": "title",
+  "width": 232,
+  "height": 252,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 116,
+   "y": 136
+  },
+  "source": {
+   "page": "AlhaqTitle.dc.html",
+   "index": "427-429"
+  },
+  "boardRect": [
+   17,
+   757,
+   58,
+   63
+  ],
+  "notes": "Round settings button (gear icon)."
+ },
+ {
+  "name": "title/sound_button",
+  "file": "title/sound_button.png",
+  "category": "title",
+  "width": 232,
+  "height": 252,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 116,
+   "y": 136
+  },
+  "source": {
+   "page": "AlhaqTitle.dc.html",
+   "index": "430-432"
+  },
+  "boardRect": [
+   315,
+   757,
+   58,
+   63
+  ],
+  "notes": "Round sound button (speaker icon)."
+ },
+ {
+  "name": "title/hang_left",
+  "file": "title/hang_left.png",
+  "category": "title",
+  "width": 694,
+  "height": 367,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 347,
+   "y": 183.5
+  },
+  "source": {
+   "page": "AlhaqTitle.dc.html",
+   "index": "408"
+  },
+  "boardRect": [
+   7.5,
+   368.25,
+   173.5,
+   91.75
+  ],
+  "notes": "Decorative frond with two hanging blocks (ajwa square, ruby hex); number plates left blank (numbers are text)."
+ },
+ {
+  "name": "title/hang_right",
+  "file": "title/hang_right.png",
+  "category": "title",
+  "width": 647,
+  "height": 460,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 323.5,
+   "y": 230
+  },
+  "source": {
+   "page": "AlhaqTitle.dc.html",
+   "index": "409"
+  },
+  "boardRect": [
+   220.75,
+   392,
+   161.75,
+   115
+  ],
+  "notes": "Decorative frond with the gold circle block; plate blank."
+ },
+ {
+  "name": "title/goat",
+  "file": "title/goat.png",
+  "category": "title",
+  "width": 503,
+  "height": 497,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 335,
+   "y": 72
+  },
+  "source": {
+   "page": "AlhaqTitle.dc.html",
+   "index": "423-424"
+  },
+  "boardRect": [
+   286.25,
+   569.75,
+   125.75,
+   124.25
+  ],
+  "notes": "Goat peeking in from the right (dizzy-star eyes); the concept rocks her around (370,676) = pivot."
+ },
+ {
+  "name": "title/kid",
+  "file": "title/kid.png",
+  "category": "title",
+  "width": 645,
+  "height": 903,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 260,
+   "y": 49
+  },
+  "source": {
+   "page": "AlhaqTitle.dc.html",
+   "index": "425"
+  },
+  "boardRect": [
+   63,
+   528.5,
+   161.25,
+   225.75
+  ],
+  "notes": "Kid in the kick pose at title size (scale 1.55). Pivot = feet centre."
+ },
+ {
+  "name": "map/background",
+  "file": "map/background.png",
+  "category": "map",
+  "width": 1170,
+  "height": 2532,
+  "pxPerUnit": 3,
+  "pivot": {
+   "x": 585,
+   "y": 1266
+  },
+  "source": {
+   "page": "AlhaqMap.dc.html",
+   "index": "1-296"
+  },
+  "boardRect": [
+   0,
+   0,
+   390,
+   844
+  ],
+  "notes": "Map world without trays, kid, banner or UI: grass/river/sand base, 14 palms, houses, tower, townsfolk props, the winding path and the gate. The path continues beyond the canvas (see map/path). full-canvas layer (390x844 board units) rendered at 3 px/unit; stack layers at the same position."
+ },
+ {
+  "name": "map/bg_base",
+  "file": "map/bg_base.png",
+  "category": "map",
+  "width": 1170,
+  "height": 2532,
+  "pxPerUnit": 3,
+  "pivot": {
+   "x": 585,
+   "y": 1266
+  },
+  "source": {
+   "page": "AlhaqMap.dc.html",
+   "index": "1-11"
+  },
+  "boardRect": [
+   0,
+   0,
+   390,
+   844
+  ],
+  "notes": "Base only: grass, rivers (with flow dashes), sand and pebbles. full-canvas layer (390x844 board units) rendered at 3 px/unit; stack layers at the same position."
+ },
+ {
+  "name": "map/overlay_light",
+  "file": "map/overlay_light.png",
+  "category": "map",
+  "width": 1170,
+  "height": 2532,
+  "pxPerUnit": 3,
+  "pivot": {
+   "x": 585,
+   "y": 1266
+  },
+  "source": {
+   "page": "AlhaqMap.dc.html",
+   "index": "468-469"
+  },
+  "boardRect": [
+   0,
+   0,
+   390,
+   844
+  ],
+  "notes": "Soft light + vignette overlay drawn above everything except the UI in the concept. full-canvas layer (390x844 board units) rendered at 3 px/unit; stack layers at the same position."
+ },
+ {
+  "name": "map/path",
+  "file": "map/path.png",
+  "category": "map",
+  "width": 927,
+  "height": 2934,
+  "pxPerUnit": 3,
+  "pivot": {
+   "x": 463.5,
+   "y": 1467
+  },
+  "source": {
+   "page": "AlhaqMap.dc.html",
+   "index": "293-295"
+  },
+  "boardRect": [
+   50,
+   -49,
+   309,
+   978
+  ],
+  "notes": "Full winding level path (outline, fill and centre dashes), y -49..929; background element at 3 px/unit. Use boardRect for placement."
+ },
+ {
+  "name": "map/gate",
+  "file": "map/gate.png",
+  "category": "map",
+  "width": 400,
+  "height": 237,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 200,
+   "y": 8
+  },
+  "source": {
+   "page": "AlhaqMap.dc.html",
+   "index": "296"
+  },
+  "boardRect": [
+   153.5,
+   194.75,
+   100,
+   59.25
+  ],
+  "notes": "Wooden/mud gate arch over the path at the world border."
+ },
+ {
+  "name": "map/tray_done",
+  "file": "map/tray_done.png",
+  "category": "map",
+  "width": 209,
+  "height": 219,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 104.4,
+   "y": 114.6
+  },
+  "source": {
+   "page": "AlhaqMap.dc.html",
+   "index": "321-325"
+  },
+  "boardRect": [
+   68,
+   720,
+   52.25,
+   54.75
+  ],
+  "notes": "Level tray, completed (gold coin) with its ground shadow; number drawn by the game. Pivot = coin centre."
+ },
+ {
+  "name": "map/tray_current",
+  "file": "map/tray_current.png",
+  "category": "map",
+  "width": 281,
+  "height": 281,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 140.2,
+   "y": 134.2
+  },
+  "source": {
+   "page": "AlhaqMap.dc.html",
+   "index": "369-374"
+  },
+  "boardRect": [
+   241.25,
+   542.5,
+   70.25,
+   70.25
+  ],
+  "notes": "Level tray, current level: gold tray with the white pulse ring (the concept pulses the ring). Pivot = coin centre."
+ },
+ {
+  "name": "map/tray_current_ring",
+  "file": "map/tray_current_ring.png",
+  "category": "map",
+  "width": 281,
+  "height": 281,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 140.5,
+   "y": 140.5
+  },
+  "source": {
+   "page": "AlhaqMap.dc.html",
+   "index": "370"
+  },
+  "boardRect": [
+   241.25,
+   542.5,
+   70.25,
+   70.25
+  ],
+  "notes": "Pulse ring alone for the current level (scale 1→1.12, fading)."
+ },
+ {
+  "name": "map/tray_locked",
+  "file": "map/tray_locked.png",
+  "category": "map",
+  "width": 209,
+  "height": 219,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 104.8,
+   "y": 114.4
+  },
+  "source": {
+   "page": "AlhaqMap.dc.html",
+   "index": "376-379"
+  },
+  "boardRect": [
+   171,
+   531.25,
+   52.25,
+   54.75
+  ],
+  "notes": "Level tray, locked (grey). Pivot = disc centre."
+ },
+ {
+  "name": "map/tray_boss",
+  "file": "map/tray_boss.png",
+  "category": "map",
+  "width": 297,
+  "height": 309,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 148.8,
+   "y": 160.6
+  },
+  "source": {
+   "page": "AlhaqMap.dc.html",
+   "index": "406-410"
+  },
+  "boardRect": [
+   252,
+   245,
+   74.25,
+   77.25
+  ],
+  "notes": "Boss level tray (red ring with the goat face). Pivot = disc centre."
+ },
+ {
+  "name": "map/tray_boss_label",
+  "file": "map/tray_boss_label.png",
+  "category": "map",
+  "width": 153,
+  "height": 97,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 76.5,
+   "y": 48.5
+  },
+  "source": {
+   "page": "AlhaqMap.dc.html",
+   "index": "411"
+  },
+  "boardRect": [
+   270,
+   304,
+   38.25,
+   24.25
+  ],
+  "notes": "Dark label plate under the boss tray (level number drawn by the game)."
+ },
+ {
+  "name": "map/star_on",
+  "file": "map/star_on.png",
+  "category": "map",
+  "width": 77,
+  "height": 75,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 38.5,
+   "y": 37.5
+  },
+  "source": {
+   "page": "AlhaqMap.dc.html",
+   "index": "327-328"
+  },
+  "boardRect": [
+   69.5,
+   761.5,
+   19.25,
+   18.75
+  ],
+  "notes": "Level star, earned."
+ },
+ {
+  "name": "map/star_off",
+  "file": "map/star_off.png",
+  "category": "map",
+  "width": 78,
+  "height": 75,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 39,
+   "y": 37.5
+  },
+  "source": {
+   "page": "AlhaqMap.dc.html",
+   "index": "319-320"
+  },
+  "boardRect": [
+   107.75,
+   839,
+   19.5,
+   18.75
+  ],
+  "notes": "Level star, not earned."
+ },
+ {
+  "name": "map/kid",
+  "file": "map/kid.png",
+  "category": "map",
+  "width": 192,
+  "height": 365,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 96.2,
+   "y": 24.2
+  },
+  "source": {
+   "page": "AlhaqMap.dc.html",
+   "index": "466/0"
+  },
+  "boardRect": [
+   296.25,
+   510.5,
+   48,
+   91.25
+  ],
+  "notes": "Kid standing on the current level (scale 0.6 on the page; the concept bobs him 3 units). Pivot = feet centre."
+ },
+ {
+  "name": "map/date_basket",
+  "file": "map/date_basket.png",
+  "category": "map",
+  "width": 144,
+  "height": 130,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 72,
+   "y": 65
+  },
+  "source": {
+   "page": "AlhaqMap.dc.html",
+   "index": "474"
+  },
+  "boardRect": [
+   272,
+   41.5,
+   36,
+   32.5
+  ],
+  "notes": "Star-reward chest: wicker basket of dates (top bar)."
+ },
+ {
+  "name": "map/daily_challenge",
+  "file": "map/daily_challenge.png",
+  "category": "map",
+  "width": 288,
+  "height": 256,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 144,
+   "y": 136
+  },
+  "source": {
+   "page": "AlhaqMap.dc.html",
+   "index": "467/0,467/1,467/2,467/3,467/4,467/5,467/6"
+  },
+  "boardRect": [
+   18,
+   574,
+   72,
+   64
+  ],
+  "notes": "تحدي اليوم button: blue ring + calendar icon with its shadow; day number drawn by the game. Pivot = button centre."
+ },
+ {
+  "name": "map/daily_label_plate",
+  "file": "map/daily_label_plate.png",
+  "category": "map",
+  "width": 320,
+  "height": 104,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 160,
+   "y": 52
+  },
+  "source": {
+   "page": "AlhaqMap.dc.html",
+   "index": "467/8"
+  },
+  "boardRect": [
+   14,
+   634,
+   80,
+   26
+  ],
+  "notes": "Dark label plate under the daily challenge button (text removed)."
+ },
+ {
+  "name": "map/world_banner",
+  "file": "map/world_banner.png",
+  "category": "map",
+  "width": 816,
+  "height": 140,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 408,
+   "y": 70
+  },
+  "source": {
+   "page": "AlhaqMap.dc.html",
+   "index": "463-464"
+  },
+  "boardRect": [
+   190,
+   151,
+   204,
+   35
+  ],
+  "notes": "World name ribbon (teal), text removed."
+ },
+ {
+  "name": "map/coins_pill",
+  "file": "map/coins_pill.png",
+  "category": "map",
+  "width": 432,
+  "height": 168,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 216,
+   "y": 84
+  },
+  "source": {
+   "page": "AlhaqMap.dc.html",
+   "index": "470/0,470/1"
+  },
+  "boardRect": [
+   14,
+   40,
+   108,
+   42
+  ],
+  "notes": "Coins pill background (map variant has no + button)."
+ },
+ {
+  "name": "map/star_progress",
+  "file": "map/star_progress.png",
+  "category": "map",
+  "width": 576,
+  "height": 168,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 288,
+   "y": 84
+  },
+  "source": {
+   "page": "AlhaqMap.dc.html",
+   "index": "471/0,471/1,471/2,471/3"
+  },
+  "boardRect": [
+   130,
+   40,
+   144,
+   42
+  ],
+  "notes": "Star progress pill with track and fill (60/86 filled in the concept), no text."
+ },
+ {
+  "name": "map/star_icon",
+  "file": "map/star_icon.png",
+  "category": "map",
+  "width": 100,
+  "height": 96,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 50,
+   "y": 48
+  },
+  "source": {
+   "page": "AlhaqMap.dc.html",
+   "index": "472-473"
+  },
+  "boardRect": [
+   133.5,
+   46,
+   25,
+   24
+  ],
+  "notes": "Star icon at the left of the star progress pill."
+ },
+ {
+  "name": "map/settings_button",
+  "file": "map/settings_button.png",
+  "category": "map",
+  "width": 192,
+  "height": 208,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 96,
+   "y": 112
+  },
+  "source": {
+   "page": "AlhaqMap.dc.html",
+   "index": "475"
+  },
+  "boardRect": [
+   326,
+   36,
+   48,
+   52
+  ],
+  "notes": "Round settings button."
+ },
+ {
+  "name": "map/nav_bar_bg",
+  "file": "map/nav_bar_bg.png",
+  "category": "map",
+  "width": 1576,
+  "height": 312,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 788,
+   "y": 156
+  },
+  "source": {
+   "page": "AlhaqMap.dc.html",
+   "index": "476-477"
+  },
+  "boardRect": [
+   -2,
+   768,
+   394,
+   78
+  ],
+  "notes": "Bottom navigation bar background with top line (390x74)."
+ },
+ {
+  "name": "map/nav_highlight",
+  "file": "map/nav_highlight.png",
+  "category": "map",
+  "width": 432,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 216,
+   "y": 124
+  },
+  "source": {
+   "page": "AlhaqMap.dc.html",
+   "index": "479"
+  },
+  "boardRect": [
+   141,
+   776,
+   108,
+   62
+  ],
+  "notes": "Highlight pill behind the selected nav tab."
+ },
+ {
+  "name": "map/nav_icon_shop",
+  "file": "map/nav_icon_shop.png",
+  "category": "map",
+  "width": 122,
+  "height": 141,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 61,
+   "y": 70.5
+  },
+  "source": {
+   "page": "AlhaqMap.dc.html",
+   "index": "482"
+  },
+  "boardRect": [
+   49.75,
+   778,
+   30.5,
+   35.25
+  ],
+  "notes": "Nav icon: shop (hanger with thobe)."
+ },
+ {
+  "name": "map/nav_icon_map",
+  "file": "map/nav_icon_map.png",
+  "category": "map",
+  "width": 104,
+  "height": 136,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 52,
+   "y": 68
+  },
+  "source": {
+   "page": "AlhaqMap.dc.html",
+   "index": "483"
+  },
+  "boardRect": [
+   182,
+   777,
+   26,
+   34
+  ],
+  "notes": "Nav icon: map pin."
+ },
+ {
+  "name": "map/nav_icon_gift",
+  "file": "map/nav_icon_gift.png",
+  "category": "map",
+  "width": 136,
+  "height": 140,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 68,
+   "y": 70
+  },
+  "source": {
+   "page": "AlhaqMap.dc.html",
+   "index": "484"
+  },
+  "boardRect": [
+   309,
+   777,
+   34,
+   35
+  ],
+  "notes": "Nav icon: gift with notification dot."
+ },
+ {
+  "name": "map/palm_01",
+  "file": "map/palm_01.png",
+  "category": "map",
+  "width": 242,
+  "height": 271,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 121,
+   "y": 8
+  },
+  "source": {
+   "page": "AlhaqMap.dc.html",
+   "index": "12-31"
+  },
+  "boardRect": [
+   1.5,
+   38.75,
+   60.5,
+   67.75
+  ],
+  "notes": "Map palm 1 (same design at different scales; some carry date clusters). Placement via boardRect."
+ },
+ {
+  "name": "map/palm_02",
+  "file": "map/palm_02.png",
+  "category": "map",
+  "width": 220,
+  "height": 243,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 110,
+   "y": 8
+  },
+  "source": {
+   "page": "AlhaqMap.dc.html",
+   "index": "32-49"
+  },
+  "boardRect": [
+   54.25,
+   37.75,
+   55,
+   60.75
+  ],
+  "notes": "Map palm 2 (same design at different scales; some carry date clusters). Placement via boardRect."
+ },
+ {
+  "name": "map/palm_03",
+  "file": "map/palm_03.png",
+  "category": "map",
+  "width": 231,
+  "height": 257,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 115.5,
+   "y": 8
+  },
+  "source": {
+   "page": "AlhaqMap.dc.html",
+   "index": "50-69"
+  },
+  "boardRect": [
+   153,
+   30.25,
+   57.75,
+   64.25
+  ],
+  "notes": "Map palm 3 (same design at different scales; some carry date clusters). Placement via boardRect."
+ },
+ {
+  "name": "map/palm_04",
+  "file": "map/palm_04.png",
+  "category": "map",
+  "width": 242,
+  "height": 271,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 121,
+   "y": 8
+  },
+  "source": {
+   "page": "AlhaqMap.dc.html",
+   "index": "70-89"
+  },
+  "boardRect": [
+   271.5,
+   46.75,
+   60.5,
+   67.75
+  ],
+  "notes": "Map palm 4 (same design at different scales; some carry date clusters). Placement via boardRect."
+ },
+ {
+  "name": "map/palm_05",
+  "file": "map/palm_05.png",
+  "category": "map",
+  "width": 220,
+  "height": 243,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 110,
+   "y": 8
+  },
+  "source": {
+   "page": "AlhaqMap.dc.html",
+   "index": "90-109"
+  },
+  "boardRect": [
+   334.25,
+   39.75,
+   55,
+   60.75
+  ],
+  "notes": "Map palm 5 (same design at different scales; some carry date clusters). Placement via boardRect."
+ },
+ {
+  "name": "map/palm_06",
+  "file": "map/palm_06.png",
+  "category": "map",
+  "width": 253,
+  "height": 285,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 126.5,
+   "y": 8
+  },
+  "source": {
+   "page": "AlhaqMap.dc.html",
+   "index": "110-127"
+  },
+  "boardRect": [
+   -9.75,
+   145.25,
+   63.25,
+   71.25
+  ],
+  "notes": "Map palm 6 (same design at different scales; some carry date clusters). Placement via boardRect."
+ },
+ {
+  "name": "map/palm_07",
+  "file": "map/palm_07.png",
+  "category": "map",
+  "width": 242,
+  "height": 271,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 121,
+   "y": 8
+  },
+  "source": {
+   "page": "AlhaqMap.dc.html",
+   "index": "128-145"
+  },
+  "boardRect": [
+   161.5,
+   130.75,
+   60.5,
+   67.75
+  ],
+  "notes": "Map palm 7 (same design at different scales; some carry date clusters). Placement via boardRect."
+ },
+ {
+  "name": "map/palm_08",
+  "file": "map/palm_08.png",
+  "category": "map",
+  "width": 253,
+  "height": 285,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 126.5,
+   "y": 8
+  },
+  "source": {
+   "page": "AlhaqMap.dc.html",
+   "index": "146-165"
+  },
+  "boardRect": [
+   330.25,
+   137.25,
+   63.25,
+   71.25
+  ],
+  "notes": "Map palm 8 (same design at different scales; some carry date clusters). Placement via boardRect."
+ },
+ {
+  "name": "map/palm_09",
+  "file": "map/palm_09.png",
+  "category": "map",
+  "width": 209,
+  "height": 229,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 104.5,
+   "y": 8
+  },
+  "source": {
+   "page": "AlhaqMap.dc.html",
+   "index": "166-185"
+  },
+  "boardRect": [
+   275.75,
+   131.25,
+   52.25,
+   57.25
+  ],
+  "notes": "Map palm 9 (same design at different scales; some carry date clusters). Placement via boardRect."
+ },
+ {
+  "name": "map/palm_10",
+  "file": "map/palm_10.png",
+  "category": "map",
+  "width": 276,
+  "height": 312,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 138,
+   "y": 8
+  },
+  "source": {
+   "page": "AlhaqMap.dc.html",
+   "index": "190-209"
+  },
+  "boardRect": [
+   -2.75,
+   484.5,
+   69,
+   78
+  ],
+  "notes": "Map palm 10 (same design at different scales; some carry date clusters). Placement via boardRect."
+ },
+ {
+  "name": "map/palm_11",
+  "file": "map/palm_11.png",
+  "category": "map",
+  "width": 242,
+  "height": 271,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 121,
+   "y": 8
+  },
+  "source": {
+   "page": "AlhaqMap.dc.html",
+   "index": "210-227"
+  },
+  "boardRect": [
+   191.5,
+   404.75,
+   60.5,
+   67.75
+  ],
+  "notes": "Map palm 11 (same design at different scales; some carry date clusters). Placement via boardRect."
+ },
+ {
+  "name": "map/palm_12",
+  "file": "map/palm_12.png",
+  "category": "map",
+  "width": 276,
+  "height": 312,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 138,
+   "y": 8
+  },
+  "source": {
+   "page": "AlhaqMap.dc.html",
+   "index": "228-247"
+  },
+  "boardRect": [
+   327.25,
+   464.5,
+   69,
+   78
+  ],
+  "notes": "Map palm 12 (same design at different scales; some carry date clusters). Placement via boardRect."
+ },
+ {
+  "name": "map/palm_13",
+  "file": "map/palm_13.png",
+  "category": "map",
+  "width": 253,
+  "height": 285,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 126.5,
+   "y": 8
+  },
+  "source": {
+   "page": "AlhaqMap.dc.html",
+   "index": "248-265"
+  },
+  "boardRect": [
+   146.25,
+   691.25,
+   63.25,
+   71.25
+  ],
+  "notes": "Map palm 13 (same design at different scales; some carry date clusters). Placement via boardRect."
+ },
+ {
+  "name": "map/palm_14",
+  "file": "map/palm_14.png",
+  "category": "map",
+  "width": 298,
+  "height": 340,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 149,
+   "y": 8
+  },
+  "source": {
+   "page": "AlhaqMap.dc.html",
+   "index": "266-283"
+  },
+  "boardRect": [
+   -11.5,
+   677.5,
+   74.5,
+   85
+  ],
+  "notes": "Map palm 14 (same design at different scales; some carry date clusters). Placement via boardRect."
+ },
+ {
+  "name": "map/house_1",
+  "file": "map/house_1.png",
+  "category": "map",
+  "width": 252,
+  "height": 184,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 126,
+   "y": 8
+  },
+  "source": {
+   "page": "AlhaqMap.dc.html",
+   "index": "186"
+  },
+  "boardRect": [
+   4,
+   426,
+   63,
+   46
+  ],
+  "notes": "Map mud-brick house with door (left)."
+ },
+ {
+  "name": "map/house_2",
+  "file": "map/house_2.png",
+  "category": "map",
+  "width": 276,
+  "height": 200,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 138,
+   "y": 8
+  },
+  "source": {
+   "page": "AlhaqMap.dc.html",
+   "index": "187"
+  },
+  "boardRect": [
+   304,
+   592,
+   69,
+   50
+  ],
+  "notes": "Map mud-brick house (right, next to the tower)."
+ },
+ {
+  "name": "map/house_3",
+  "file": "map/house_3.png",
+  "category": "map",
+  "width": 212,
+  "height": 160,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 106,
+   "y": 8
+  },
+  "source": {
+   "page": "AlhaqMap.dc.html",
+   "index": "188"
+  },
+  "boardRect": [
+   316,
+   374,
+   53,
+   40
+  ],
+  "notes": "Map small house (right, upper)."
+ },
+ {
+  "name": "map/tower",
+  "file": "map/tower.png",
+  "category": "map",
+  "width": 88,
+  "height": 252,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 44,
+   "y": 8
+  },
+  "source": {
+   "page": "AlhaqMap.dc.html",
+   "index": "189"
+  },
+  "boardRect": [
+   355,
+   579,
+   22,
+   63
+  ],
+  "notes": "Map watch tower."
+ },
+ {
+  "name": "gear/slingshot",
+  "file": "gear/slingshot.png",
+  "category": "gear",
+  "width": 193,
+  "height": 289,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 96.5,
+   "y": 144.5
+  },
+  "source": {
+   "page": "AlhaqGear.dc.html",
+   "index": "35-46"
+  },
+  "boardRect": [
+   831.75,
+   745.25,
+   48.25,
+   72.25
+  ],
+  "notes": "النبّاطة: wooden slingshot with red bands, teal grip wraps and leather pouch (ladder card art)."
+ },
+ {
+  "name": "gear/pebble_1",
+  "file": "gear/pebble_1.png",
+  "category": "gear",
+  "width": 90,
+  "height": 74,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 45,
+   "y": 37
+  },
+  "source": {
+   "page": "AlhaqGear.dc.html",
+   "index": "47"
+  },
+  "boardRect": [
+   895.25,
+   782.75,
+   22.5,
+   18.5
+  ],
+  "notes": "حصاة: pebble 1."
+ },
+ {
+  "name": "gear/pebble_2",
+  "file": "gear/pebble_2.png",
+  "category": "gear",
+  "width": 67,
+  "height": 80,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 33.5,
+   "y": 40
+  },
+  "source": {
+   "page": "AlhaqGear.dc.html",
+   "index": "48"
+  },
+  "boardRect": [
+   913.5,
+   766,
+   16.75,
+   20
+  ],
+  "notes": "Pebble 2."
+ },
+ {
+  "name": "gear/pebble_3",
+  "file": "gear/pebble_3.png",
+  "category": "gear",
+  "width": 69,
+  "height": 61,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 34.5,
+   "y": 30.5
+  },
+  "source": {
+   "page": "AlhaqGear.dc.html",
+   "index": "49"
+  },
+  "boardRect": [
+   893.25,
+   758.75,
+   17.25,
+   15.25
+  ],
+  "notes": "Pebble 3."
+ },
+ {
+  "name": "gear/pebbles",
+  "file": "gear/pebbles.png",
+  "category": "gear",
+  "width": 148,
+  "height": 170,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 74,
+   "y": 85
+  },
+  "source": {
+   "page": "AlhaqGear.dc.html",
+   "index": "47-49"
+  },
+  "boardRect": [
+   893.25,
+   758.75,
+   37,
+   42.5
+  ],
+  "notes": "The three pebbles together as on the card."
+ },
+ {
+  "name": "gear/pebble_pile",
+  "file": "gear/pebble_pile.png",
+  "category": "gear",
+  "width": 228,
+  "height": 144,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 114,
+   "y": 8
+  },
+  "source": {
+   "page": "AlhaqGear.dc.html",
+   "index": "4/40,4/41,4/42,4/43,4/44,4/45,4/46"
+  },
+  "boardRect": [
+   57.5,
+   508.5,
+   57,
+   36
+  ],
+  "notes": "Pile of pebbles with shadow (hero panel)."
+ },
+ {
+  "name": "gear/pebble_flight",
+  "file": "gear/pebble_flight.png",
+  "category": "gear",
+  "width": 252,
+  "height": 409,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 126,
+   "y": 204.5
+  },
+  "source": {
+   "page": "AlhaqGear.dc.html",
+   "index": "4/34,4/35,4/36,4/37,4/38,4/39"
+  },
+  "boardRect": [
+   230.75,
+   237,
+   63,
+   102.25
+  ],
+  "notes": "Pebbles in flight with white speed streaks (hero panel)."
+ },
+ {
+  "name": "gear/football",
+  "file": "gear/football.png",
+  "category": "gear",
+  "width": 256,
+  "height": 256,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 128,
+   "y": 128
+  },
+  "source": {
+   "page": "AlhaqGear.dc.html",
+   "index": "60"
+  },
+  "boardRect": [
+   656,
+   738,
+   64,
+   64
+  ],
+  "notes": "الكورة: football (drawn at scale 2.5 inside a 60-unit card icon)."
+ },
+ {
+  "name": "gear/football_trail",
+  "file": "gear/football_trail.png",
+  "category": "gear",
+  "width": 149,
+  "height": 128,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 74.5,
+   "y": 64
+  },
+  "source": {
+   "page": "AlhaqGear.dc.html",
+   "index": "59"
+  },
+  "boardRect": [
+   648.25,
+   772.5,
+   37.25,
+   32
+  ],
+  "notes": "Motion trail behind the football."
+ },
+ {
+  "name": "gear/twin_ball",
+  "file": "gear/twin_ball.png",
+  "category": "gear",
+  "width": 256,
+  "height": 262,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 128,
+   "y": 131
+  },
+  "source": {
+   "page": "AlhaqGear.dc.html",
+   "index": "70"
+  },
+  "boardRect": [
+   468,
+   737.25,
+   64,
+   65.5
+  ],
+  "notes": "كورة التوأم: twin ball (splits in two on first hit)."
+ },
+ {
+  "name": "gear/ember_ball",
+  "file": "gear/ember_ball.png",
+  "category": "gear",
+  "width": 394,
+  "height": 394,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 197,
+   "y": 197
+  },
+  "source": {
+   "page": "AlhaqGear.dc.html",
+   "index": "80-84"
+  },
+  "boardRect": [
+   262.75,
+   720.75,
+   98.5,
+   98.5
+  ],
+  "notes": "كورة الجمر: ember ball with its glow and sparks."
+ },
+ {
+  "name": "gear/ember_ball_core",
+  "file": "gear/ember_ball_core.png",
+  "category": "gear",
+  "width": 394,
+  "height": 394,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 197,
+   "y": 197
+  },
+  "source": {
+   "page": "AlhaqGear.dc.html",
+   "index": "80"
+  },
+  "boardRect": [
+   262.75,
+   720.75,
+   98.5,
+   98.5
+  ],
+  "notes": "Ember ball with glow, without the loose sparks."
+ },
+ {
+  "name": "gear/rocket_ball",
+  "file": "gear/rocket_ball.png",
+  "category": "gear",
+  "width": 350,
+  "height": 320,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 175,
+   "y": 160
+  },
+  "source": {
+   "page": "AlhaqGear.dc.html",
+   "index": "94-95"
+  },
+  "boardRect": [
+   68.5,
+   738,
+   87.5,
+   80
+  ],
+  "notes": "الكورة الصاروخية: rocket ball with flame trail."
+ },
+ {
+  "name": "gear/rocket_ball_core",
+  "file": "gear/rocket_ball_core.png",
+  "category": "gear",
+  "width": 256,
+  "height": 256,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 128,
+   "y": 128
+  },
+  "source": {
+   "page": "AlhaqGear.dc.html",
+   "index": "95"
+  },
+  "boardRect": [
+   92,
+   738,
+   64,
+   64
+  ],
+  "notes": "Rocket ball alone (no flame)."
+ },
+ {
+  "name": "gear/rocket_flame",
+  "file": "gear/rocket_flame.png",
+  "category": "gear",
+  "width": 240,
+  "height": 216,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 120,
+   "y": 108
+  },
+  "source": {
+   "page": "AlhaqGear.dc.html",
+   "index": "94"
+  },
+  "boardRect": [
+   68.5,
+   764,
+   60,
+   54
+  ],
+  "notes": "Rocket flame trail alone."
+ },
+ {
+  "name": "gear/skin_ball_blue",
+  "file": "gear/skin_ball_blue.png",
+  "category": "gear",
+  "width": 142,
+  "height": 142,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 71,
+   "y": 71
+  },
+  "source": {
+   "page": "AlhaqGear.dc.html",
+   "index": "138"
+  },
+  "boardRect": [
+   408.25,
+   1220.25,
+   35.5,
+   35.5
+  ],
+  "notes": "Shop skin: blue/white football (300 coins)."
+ },
+ {
+  "name": "gear/skin_ball_yellow",
+  "file": "gear/skin_ball_yellow.png",
+  "category": "gear",
+  "width": 142,
+  "height": 142,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 71,
+   "y": 71
+  },
+  "source": {
+   "page": "AlhaqGear.dc.html",
+   "index": "142"
+  },
+  "boardRect": [
+   344.25,
+   1220.25,
+   35.5,
+   35.5
+  ],
+  "notes": "Shop skin: yellow/blue football (300)."
+ },
+ {
+  "name": "gear/skin_ball_green",
+  "file": "gear/skin_ball_green.png",
+  "category": "gear",
+  "width": 142,
+  "height": 142,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 71,
+   "y": 71
+  },
+  "source": {
+   "page": "AlhaqGear.dc.html",
+   "index": "146"
+  },
+  "boardRect": [
+   280.25,
+   1220.25,
+   35.5,
+   35.5
+  ],
+  "notes": "Shop skin: green/white football (300)."
+ },
+ {
+  "name": "gear/skin_ball_black",
+  "file": "gear/skin_ball_black.png",
+  "category": "gear",
+  "width": 142,
+  "height": 142,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 71,
+   "y": 71
+  },
+  "source": {
+   "page": "AlhaqGear.dc.html",
+   "index": "150"
+  },
+  "boardRect": [
+   216.25,
+   1220.25,
+   35.5,
+   35.5
+  ],
+  "notes": "Shop skin: black/gold football (600)."
+ },
+ {
+  "name": "gear/skin_sling_brown",
+  "file": "gear/skin_sling_brown.png",
+  "category": "gear",
+  "width": 96,
+  "height": 138,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 48,
+   "y": 69
+  },
+  "source": {
+   "page": "AlhaqGear.dc.html",
+   "index": "154-165"
+  },
+  "boardRect": [
+   146,
+   1219.5,
+   24,
+   34.5
+  ],
+  "notes": "Slingshot skin: brown (default, owned)."
+ },
+ {
+  "name": "gear/skin_sling_blue",
+  "file": "gear/skin_sling_blue.png",
+  "category": "gear",
+  "width": 96,
+  "height": 138,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 48,
+   "y": 69
+  },
+  "source": {
+   "page": "AlhaqGear.dc.html",
+   "index": "169-180"
+  },
+  "boardRect": [
+   72,
+   1219.5,
+   24,
+   34.5
+  ],
+  "notes": "Slingshot skin: blue (400)."
+ },
+ {
+  "name": "gear/boost_boot",
+  "file": "gear/boost_boot.png",
+  "category": "gear",
+  "width": 96,
+  "height": 88,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 48,
+   "y": 44
+  },
+  "source": {
+   "page": "AlhaqGear.dc.html",
+   "index": "119-120"
+  },
+  "boardRect": [
+   648,
+   1240,
+   24,
+   22
+  ],
+  "notes": "Boost icon: yellow boot."
+ },
+ {
+  "name": "gear/boost_glasses",
+  "file": "gear/boost_glasses.png",
+  "category": "gear",
+  "width": 120,
+  "height": 48,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 60,
+   "y": 24
+  },
+  "source": {
+   "page": "AlhaqGear.dc.html",
+   "index": "122-125"
+  },
+  "boardRect": [
+   593,
+   1244,
+   30,
+   12
+  ],
+  "notes": "Boost icon: aiming sunglasses."
+ },
+ {
+  "name": "gear/boost_ball_bag",
+  "file": "gear/boost_ball_bag.png",
+  "category": "gear",
+  "width": 74,
+  "height": 108,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 37,
+   "y": 54
+  },
+  "source": {
+   "page": "AlhaqGear.dc.html",
+   "index": "127-128"
+  },
+  "boardRect": [
+   547.25,
+   1234,
+   18.5,
+   27
+  ],
+  "notes": "Boost icon: bag with a ball (+3 balls; \"+٣\" text removed)."
+ },
+ {
+  "name": "boss/net_square",
+  "file": "boss/net_square.png",
+  "category": "boss",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "source": {
+   "page": "AlhaqBoss.dc.html",
+   "index": "542/0-3"
+  },
+  "boardRect": [
+   -8,
+   -8,
+   62,
+   62
+  ],
+  "notes": "Rope net overlay for the square block: shadow + rope lattice + rim (scaled 1.17 about the cell centre), drawn on the boss page (index 542). Same 62-unit canvas as blocks/full (248 px), cell centred: place on the block with the same centre."
+ },
+ {
+  "name": "boss/net_circle",
+  "file": "boss/net_circle.png",
+  "category": "boss",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "source": {
+   "page": "AlhaqBoss.dc.html",
+   "index": "recipe of 542/0-3 + defs nt-clip-circle"
+  },
+  "boardRect": [
+   -8,
+   -8,
+   62,
+   62
+  ],
+  "notes": "Rope net overlay for the circle block: shadow + rope lattice + rim (scaled 1.17 about the cell centre), not drawn on the boss page; built from the same recipe with the nt-clip-circle shape. Same 62-unit canvas as blocks/full (248 px), cell centred: place on the block with the same centre."
+ },
+ {
+  "name": "boss/net_hex",
+  "file": "boss/net_hex.png",
+  "category": "boss",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "source": {
+   "page": "AlhaqBoss.dc.html",
+   "index": "541/0-3"
+  },
+  "boardRect": [
+   -8,
+   -8,
+   62,
+   62
+  ],
+  "notes": "Rope net overlay for the hex block: shadow + rope lattice + rim (scaled 1.17 about the cell centre), drawn on the boss page (indices 541, 543). Same 62-unit canvas as blocks/full (248 px), cell centred: place on the block with the same centre."
+ },
+ {
+  "name": "boss/net_tri-tl",
+  "file": "boss/net_tri-tl.png",
+  "category": "boss",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "source": {
+   "page": "AlhaqBoss.dc.html",
+   "index": "recipe of 542/0-3 + defs nt-clip-tri-tl"
+  },
+  "boardRect": [
+   -8,
+   -8,
+   62,
+   62
+  ],
+  "notes": "Rope net overlay for the tri-tl block: shadow + rope lattice + rim (scaled 1.17 about the cell centre), not drawn on the boss page; built from the same recipe with the nt-clip-tri-tl shape. Same 62-unit canvas as blocks/full (248 px), cell centred: place on the block with the same centre."
+ },
+ {
+  "name": "boss/net_tri-tr",
+  "file": "boss/net_tri-tr.png",
+  "category": "boss",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "source": {
+   "page": "AlhaqBoss.dc.html",
+   "index": "recipe of 542/0-3 + defs nt-clip-tri-tr"
+  },
+  "boardRect": [
+   -8,
+   -8,
+   62,
+   62
+  ],
+  "notes": "Rope net overlay for the tri-tr block: shadow + rope lattice + rim (scaled 1.17 about the cell centre), not drawn on the boss page; built from the same recipe with the nt-clip-tri-tr shape. Same 62-unit canvas as blocks/full (248 px), cell centred: place on the block with the same centre."
+ },
+ {
+  "name": "boss/net_tri-bl",
+  "file": "boss/net_tri-bl.png",
+  "category": "boss",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "source": {
+   "page": "AlhaqBoss.dc.html",
+   "index": "recipe of 542/0-3 + defs nt-clip-tri-bl"
+  },
+  "boardRect": [
+   -8,
+   -8,
+   62,
+   62
+  ],
+  "notes": "Rope net overlay for the tri-bl block: shadow + rope lattice + rim (scaled 1.17 about the cell centre), not drawn on the boss page; built from the same recipe with the nt-clip-tri-bl shape. Same 62-unit canvas as blocks/full (248 px), cell centred: place on the block with the same centre."
+ },
+ {
+  "name": "boss/net_tri-br",
+  "file": "boss/net_tri-br.png",
+  "category": "boss",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "source": {
+   "page": "AlhaqBoss.dc.html",
+   "index": "recipe of 542/0-3 + defs nt-clip-tri-br"
+  },
+  "boardRect": [
+   -8,
+   -8,
+   62,
+   62
+  ],
+  "notes": "Rope net overlay for the tri-br block: shadow + rope lattice + rim (scaled 1.17 about the cell centre), not drawn on the boss page; built from the same recipe with the nt-clip-tri-br shape. Same 62-unit canvas as blocks/full (248 px), cell centred: place on the block with the same centre."
+ },
+ {
+  "name": "boss/net_badge",
+  "file": "boss/net_badge.png",
+  "category": "boss",
+  "width": 128,
+  "height": 113,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 64,
+   "y": 67
+  },
+  "source": {
+   "page": "AlhaqBoss.dc.html",
+   "index": "541/4,541/5,541/6"
+  },
+  "boardRect": [
+   90,
+   109.5,
+   32,
+   28.25
+  ],
+  "notes": "Net hit-counter badge (cream plate with brown rim and a small tail), number drawn by the game. In cell coordinates the plate spans x 25..51, y -11.5..5.5 (top-right of the block). Pivot = plate centre."
+ },
+ {
+  "name": "boss/farmer_left",
+  "file": "boss/farmer_left.png",
+  "category": "boss",
+  "width": 288,
+  "height": 398,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 85,
+   "y": 120
+  },
+  "source": {
+   "page": "AlhaqBoss.dc.html",
+   "index": "546"
+  },
+  "boardRect": [
+   8.75,
+   408.5,
+   72,
+   99.5
+  ],
+  "notes": "Farmer climbing the left palm with a rope loop and a wicker basket (mirrored, scale 1.1). Pivot = group origin."
+ },
+ {
+  "name": "boss/farmer_right",
+  "file": "boss/farmer_right.png",
+  "category": "boss",
+  "width": 246,
+  "height": 379,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 161,
+   "y": 120
+  },
+  "source": {
+   "page": "AlhaqBoss.dc.html",
+   "index": "547"
+  },
+  "boardRect": [
+   319.75,
+   339.25,
+   61.5,
+   94.75
+  ],
+  "notes": "Farmer climbing the right palm with a rope loop (scale 1.1). Pivot = group origin."
+ },
+ {
+  "name": "boss/banner",
+  "file": "boss/banner.png",
+  "category": "boss",
+  "width": 992,
+  "height": 172,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 496,
+   "y": 86
+  },
+  "source": {
+   "page": "AlhaqBoss.dc.html",
+   "index": "548/0,548/1,548/2"
+  },
+  "boardRect": [
+   71,
+   430,
+   248,
+   43
+  ],
+  "notes": "Wooden boss banner (يوم الصرام!...), text removed."
+ },
+ {
+  "name": "boss/net_thrown",
+  "file": "boss/net_thrown.png",
+  "category": "boss",
+  "width": 285,
+  "height": 108,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 142.5,
+   "y": 54
+  },
+  "source": {
+   "page": "AlhaqBoss.dc.html",
+   "index": "544"
+  },
+  "boardRect": [
+   264,
+   182.5,
+   71.25,
+   27
+  ],
+  "notes": "Net in flight (half-open arc), thrown by a farmer."
+ },
+ {
+  "name": "boss/throw_trail",
+  "file": "boss/throw_trail.png",
+  "category": "boss",
+  "width": 262,
+  "height": 337,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 131,
+   "y": 168.5
+  },
+  "source": {
+   "page": "AlhaqBoss.dc.html",
+   "index": "545"
+  },
+  "boardRect": [
+   253.75,
+   204.75,
+   65.5,
+   84.25
+  ],
+  "notes": "Dashed white throw trajectory."
+ },
+ {
+  "name": "shop/icon_thobe_white",
+  "file": "shop/icon_thobe_white.png",
+  "category": "shop",
+  "width": 236,
+  "height": 276,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 118,
+   "y": 138
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "8"
+  },
+  "boardRect": [
+   894.5,
+   232,
+   60.25,
+   66.75
+  ],
+  "notes": "Shop item icon: thobe أبيض (torso in its rounded tile clip, tile background removed)."
+ },
+ {
+  "name": "shop/icon_thobe_sugar",
+  "file": "shop/icon_thobe_sugar.png",
+  "category": "shop",
+  "width": 236,
+  "height": 276,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 118,
+   "y": 138
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "12"
+  },
+  "boardRect": [
+   814.5,
+   232,
+   60.25,
+   66.75
+  ],
+  "notes": "Shop item icon: thobe سكري (torso in its rounded tile clip, tile background removed)."
+ },
+ {
+  "name": "shop/icon_thobe_grey",
+  "file": "shop/icon_thobe_grey.png",
+  "category": "shop",
+  "width": 236,
+  "height": 276,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 118,
+   "y": 138
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "16"
+  },
+  "boardRect": [
+   734.5,
+   232,
+   60.25,
+   66.75
+  ],
+  "notes": "Shop item icon: thobe رمادي (torso in its rounded tile clip, tile background removed)."
+ },
+ {
+  "name": "shop/icon_thobe_navy",
+  "file": "shop/icon_thobe_navy.png",
+  "category": "shop",
+  "width": 236,
+  "height": 276,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 118,
+   "y": 138
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "20"
+  },
+  "boardRect": [
+   654.5,
+   232,
+   60.25,
+   66.75
+  ],
+  "notes": "Shop item icon: thobe كحلي (torso in its rounded tile clip, tile background removed)."
+ },
+ {
+  "name": "shop/icon_thobe_brown",
+  "file": "shop/icon_thobe_brown.png",
+  "category": "shop",
+  "width": 236,
+  "height": 276,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 118,
+   "y": 138
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "24"
+  },
+  "boardRect": [
+   574.5,
+   232,
+   60.25,
+   66.75
+  ],
+  "notes": "Shop item icon: thobe بني (torso in its rounded tile clip, tile background removed)."
+ },
+ {
+  "name": "shop/icon_thobe_green",
+  "file": "shop/icon_thobe_green.png",
+  "category": "shop",
+  "width": 236,
+  "height": 276,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 118,
+   "y": 138
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "28"
+  },
+  "boardRect": [
+   494.5,
+   232,
+   60.25,
+   66.75
+  ],
+  "notes": "Shop item icon: thobe أخضر (torso in its rounded tile clip, tile background removed)."
+ },
+ {
+  "name": "shop/icon_head_none",
+  "file": "shop/icon_head_none.png",
+  "category": "shop",
+  "width": 192,
+  "height": 254,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 96,
+   "y": 127
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "4/40"
+  },
+  "boardRect": [
+   333.5,
+   747.5,
+   47,
+   48
+  ],
+  "notes": "Shop item icon: headwear بدون (head in its tile clip, tile background removed)."
+ },
+ {
+  "name": "shop/icon_head_taqiyah",
+  "file": "shop/icon_head_taqiyah.png",
+  "category": "shop",
+  "width": 192,
+  "height": 254,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 96,
+   "y": 127
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "4/45"
+  },
+  "boardRect": [
+   215.5,
+   745.25,
+   47,
+   50.25
+  ],
+  "notes": "Shop item icon: headwear طاقية (head in its tile clip, tile background removed)."
+ },
+ {
+  "name": "shop/icon_head_shemagh",
+  "file": "shop/icon_head_shemagh.png",
+  "category": "shop",
+  "width": 224,
+  "height": 254,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 112,
+   "y": 127
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "4/50"
+  },
+  "boardRect": [
+   93.75,
+   743.75,
+   54.5,
+   62.25
+  ],
+  "notes": "Shop item icon: headwear شماغ (head in its tile clip, tile background removed)."
+ },
+ {
+  "name": "shop/icon_head_shemagh_agal",
+  "file": "shop/icon_head_shemagh_agal.png",
+  "category": "shop",
+  "width": 224,
+  "height": 254,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 112,
+   "y": 127
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "4/55"
+  },
+  "boardRect": [
+   329.75,
+   853.75,
+   54.5,
+   62.25
+  ],
+  "notes": "Shop item icon: headwear شماغ وعقال (head in its tile clip, tile background removed)."
+ },
+ {
+  "name": "shop/icon_head_ghutra",
+  "file": "shop/icon_head_ghutra.png",
+  "category": "shop",
+  "width": 224,
+  "height": 254,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 112,
+   "y": 127
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "4/61"
+  },
+  "boardRect": [
+   211.75,
+   853.75,
+   54.5,
+   62.25
+  ],
+  "notes": "Shop item icon: headwear غترة (head in its tile clip, tile background removed)."
+ },
+ {
+  "name": "shop/icon_head_ghutra_agal",
+  "file": "shop/icon_head_ghutra_agal.png",
+  "category": "shop",
+  "width": 224,
+  "height": 254,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 112,
+   "y": 127
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "4/66"
+  },
+  "boardRect": [
+   93.75,
+   853.75,
+   54.5,
+   62.25
+  ],
+  "notes": "Shop item icon: headwear غترة وعقال (head in its tile clip, tile background removed)."
+ },
+ {
+  "name": "shop/icon_glasses_none",
+  "file": "shop/icon_glasses_none.png",
+  "category": "shop",
+  "width": 192,
+  "height": 254,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 96,
+   "y": 127
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "36"
+  },
+  "boardRect": [
+   894.75,
+   466,
+   54.5,
+   55.25
+  ],
+  "notes": "Shop item icon: glasses بدون (head in its circle clip, white circle background removed)."
+ },
+ {
+  "name": "shop/icon_glasses_round",
+  "file": "shop/icon_glasses_round.png",
+  "category": "shop",
+  "width": 192,
+  "height": 254,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 96,
+   "y": 127
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "41"
+  },
+  "boardRect": [
+   814.75,
+   466,
+   54.5,
+   55.25
+  ],
+  "notes": "Shop item icon: glasses مدوّرة (head in its circle clip, white circle background removed)."
+ },
+ {
+  "name": "shop/icon_glasses_sun",
+  "file": "shop/icon_glasses_sun.png",
+  "category": "shop",
+  "width": 192,
+  "height": 254,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 96,
+   "y": 127
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "46"
+  },
+  "boardRect": [
+   734.75,
+   466,
+   54.5,
+   55.25
+  ],
+  "notes": "Shop item icon: glasses شمسية (head in its circle clip, white circle background removed)."
+ },
+ {
+  "name": "shop/icon_glasses_colour",
+  "file": "shop/icon_glasses_colour.png",
+  "category": "shop",
+  "width": 192,
+  "height": 254,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 96,
+   "y": 127
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "51"
+  },
+  "boardRect": [
+   654.75,
+   466,
+   54.5,
+   55.25
+  ],
+  "notes": "Shop item icon: glasses ملوّنة (head in its circle clip, white circle background removed)."
+ },
+ {
+  "name": "shop/icon_glasses_stars",
+  "file": "shop/icon_glasses_stars.png",
+  "category": "shop",
+  "width": 192,
+  "height": 254,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 96,
+   "y": 127
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "56"
+  },
+  "boardRect": [
+   574.75,
+   466,
+   54.5,
+   55.25
+  ],
+  "notes": "Shop item icon: glasses نجوم (head in its circle clip, white circle background removed)."
+ },
+ {
+  "name": "shop/icon_hair_kadash",
+  "file": "shop/icon_hair_kadash.png",
+  "category": "shop",
+  "width": 192,
+  "height": 254,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 96,
+   "y": 127
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "64"
+  },
+  "boardRect": [
+   898.5,
+   719.5,
+   47,
+   48
+  ],
+  "notes": "Shop item icon: haircut كدش (head in its circle clip, background removed)."
+ },
+ {
+  "name": "shop/icon_hair_naem",
+  "file": "shop/icon_hair_naem.png",
+  "category": "shop",
+  "width": 192,
+  "height": 254,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 96,
+   "y": 127
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "69"
+  },
+  "boardRect": [
+   818.5,
+   715.75,
+   47,
+   51.75
+  ],
+  "notes": "Shop item icon: haircut ناعم (head in its circle clip, background removed)."
+ },
+ {
+  "name": "shop/icon_hair_spiky",
+  "file": "shop/icon_hair_spiky.png",
+  "category": "shop",
+  "width": 192,
+  "height": 254,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 96,
+   "y": 127
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "74"
+  },
+  "boardRect": [
+   738.5,
+   717.5,
+   47,
+   50
+  ],
+  "notes": "Shop item icon: haircut سبايكي (head in its circle clip, background removed)."
+ },
+ {
+  "name": "shop/icon_hair_marines",
+  "file": "shop/icon_hair_marines.png",
+  "category": "shop",
+  "width": 192,
+  "height": 254,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 96,
+   "y": 127
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "79"
+  },
+  "boardRect": [
+   658.5,
+   725,
+   47,
+   42.5
+  ],
+  "notes": "Shop item icon: haircut مارينز (head in its circle clip, background removed)."
+ },
+ {
+  "name": "shop/icon_hair_combed",
+  "file": "shop/icon_hair_combed.png",
+  "category": "shop",
+  "width": 192,
+  "height": 254,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 96,
+   "y": 127
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "84"
+  },
+  "boardRect": [
+   578.5,
+   720.75,
+   47,
+   46.75
+  ],
+  "notes": "Shop item icon: haircut مسرّح (head in its circle clip, background removed)."
+ },
+ {
+  "name": "shop/icon_hair_captain",
+  "file": "shop/icon_hair_captain.png",
+  "category": "shop",
+  "width": 192,
+  "height": 254,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 96,
+   "y": 127
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "89"
+  },
+  "boardRect": [
+   498.5,
+   716,
+   47,
+   51.5
+  ],
+  "notes": "Shop item icon: haircut كابتن (head in its circle clip, background removed)."
+ },
+ {
+  "name": "shop/item_bg_circle",
+  "file": "shop/item_bg_circle.png",
+  "category": "shop",
+  "width": 288,
+  "height": 288,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 144,
+   "y": 144
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "35"
+  },
+  "boardRect": [
+   886,
+   466,
+   72,
+   72
+  ],
+  "notes": "White circle behind glasses/haircut icons (r=34)."
+ },
+ {
+  "name": "shop/item_bg_tile",
+  "file": "shop/item_bg_tile.png",
+  "category": "shop",
+  "width": 304,
+  "height": 360,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 152,
+   "y": 180
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "8/0"
+  },
+  "boardRect": [
+   884,
+   214,
+   76,
+   90
+  ],
+  "notes": "Rounded tile behind thobe icons (72x86)."
+ },
+ {
+  "name": "shop/look_school",
+  "file": "shop/look_school.png",
+  "category": "shop",
+  "width": 352,
+  "height": 608,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 176,
+   "y": 26
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "110"
+  },
+  "boardRect": [
+   838.75,
+   1219.75,
+   83.5,
+   161.5
+  ],
+  "notes": "Ready-made look يوم المدرسة (full kid, scale 1.1; podium ellipse removed). Pivot = feet centre."
+ },
+ {
+  "name": "shop/look_eid",
+  "file": "shop/look_eid.png",
+  "category": "shop",
+  "width": 352,
+  "height": 608,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 176,
+   "y": 26
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "113"
+  },
+  "boardRect": [
+   671.75,
+   1190.5,
+   119.5,
+   190.75
+  ],
+  "notes": "Ready-made look العيد (full kid, scale 1.1; podium ellipse removed). Pivot = feet centre."
+ },
+ {
+  "name": "shop/look_winter",
+  "file": "shop/look_winter.png",
+  "category": "shop",
+  "width": 352,
+  "height": 608,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 176,
+   "y": 26
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "116"
+  },
+  "boardRect": [
+   527.25,
+   1210.5,
+   97,
+   170.75
+  ],
+  "notes": "Ready-made look الشتاء (full kid, scale 1.1; podium ellipse removed). Pivot = feet centre."
+ },
+ {
+  "name": "shop/look_kashta",
+  "file": "shop/look_kashta.png",
+  "category": "shop",
+  "width": 352,
+  "height": 608,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 176,
+   "y": 26
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "119"
+  },
+  "boardRect": [
+   382.5,
+   1210.75,
+   83,
+   170.5
+  ],
+  "notes": "Ready-made look الكشتة (full kid, scale 1.1; podium ellipse removed). Pivot = feet centre."
+ },
+ {
+  "name": "shop/look_captain",
+  "file": "shop/look_captain.png",
+  "category": "shop",
+  "width": 352,
+  "height": 608,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 176,
+   "y": 26
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "122"
+  },
+  "boardRect": [
+   230.25,
+   1213.5,
+   84,
+   167.75
+  ],
+  "notes": "Ready-made look كابتن الحارة (full kid, scale 1.1; podium ellipse removed). Pivot = feet centre."
+ },
+ {
+  "name": "shop/look_national_day",
+  "file": "shop/look_national_day.png",
+  "category": "shop",
+  "width": 352,
+  "height": 608,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 176,
+   "y": 26
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "125"
+  },
+  "boardRect": [
+   63.75,
+   1190.5,
+   119.5,
+   190.75
+  ],
+  "notes": "Ready-made look اليوم الوطني (full kid, scale 1.1; podium ellipse removed). Pivot = feet centre."
+ },
+ {
+  "name": "shop/kid_mirror",
+  "file": "shop/kid_mirror.png",
+  "category": "shop",
+  "width": 692,
+  "height": 1228,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 347,
+   "y": 60
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "4/5"
+  },
+  "boardRect": [
+   148.25,
+   254,
+   173,
+   307
+  ],
+  "notes": "Try-on kid from the shop phone screen (shemagh + agal, scale 2). Pivot = feet centre."
+ },
+ {
+  "name": "shop/parts/shadow",
+  "file": "shop/parts/shadow.png",
+  "category": "shop",
+  "width": 768,
+  "height": 1280,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 384,
+   "y": 76
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "4/5/0"
+  },
+  "boardRect": [
+   139,
+   245,
+   192,
+   320
+  ],
+  "notes": "Dress-up layer (order 0). Ground shadow under the kid. Shared 192x320-unit canvas in the shop try-on kid's frame (scale 2): every part has the same size and pivot (feet centre), so stack them at the same position.",
+  "layerOrder": 0
+ },
+ {
+  "name": "shop/parts/body_white",
+  "file": "shop/parts/body_white.png",
+  "category": "shop",
+  "width": 768,
+  "height": 1280,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 384,
+   "y": 76
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "4/5/2-23"
+  },
+  "boardRect": [
+   139,
+   245,
+   192,
+   320
+  ],
+  "notes": "Dress-up layer (order 1). Body without head or front arm: legs, shoes, thobe (white: main #F9FAFE, shade #DCE2F0, placket #B4BCD4), shemagh belt, back arm and hand. Original colours. Shared 192x320-unit canvas in the shop try-on kid's frame (scale 2): every part has the same size and pivot (feet centre), so stack them at the same position.",
+  "layerOrder": 1
+ },
+ {
+  "name": "shop/parts/arm_front_white",
+  "file": "shop/parts/arm_front_white.png",
+  "category": "shop",
+  "width": 768,
+  "height": 1280,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 384,
+   "y": 76
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "4/5/25-28"
+  },
+  "boardRect": [
+   139,
+   245,
+   192,
+   320
+  ],
+  "notes": "Dress-up layer (order 9). Front arm (sleeve in white) with the thumbs-up hand; drawn above the head. Shared 192x320-unit canvas in the shop try-on kid's frame (scale 2): every part has the same size and pivot (feet centre), so stack them at the same position.",
+  "layerOrder": 9
+ },
+ {
+  "name": "shop/parts/body_sugar",
+  "file": "shop/parts/body_sugar.png",
+  "category": "shop",
+  "width": 768,
+  "height": 1280,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 384,
+   "y": 76
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "4/5/2-23"
+  },
+  "boardRect": [
+   139,
+   245,
+   192,
+   320
+  ],
+  "notes": "Dress-up layer (order 1). Body without head or front arm: legs, shoes, thobe (sugar: main #F6ECDA, shade #E4D3B5, placket #BFA984), shemagh belt, back arm and hand. Recoloured with the palette the concept uses for this thobe (shop icon and ready looks). Shared 192x320-unit canvas in the shop try-on kid's frame (scale 2): every part has the same size and pivot (feet centre), so stack them at the same position.",
+  "layerOrder": 1
+ },
+ {
+  "name": "shop/parts/arm_front_sugar",
+  "file": "shop/parts/arm_front_sugar.png",
+  "category": "shop",
+  "width": 768,
+  "height": 1280,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 384,
+   "y": 76
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "4/5/25-28"
+  },
+  "boardRect": [
+   139,
+   245,
+   192,
+   320
+  ],
+  "notes": "Dress-up layer (order 9). Front arm (sleeve in sugar) with the thumbs-up hand; drawn above the head. Shared 192x320-unit canvas in the shop try-on kid's frame (scale 2): every part has the same size and pivot (feet centre), so stack them at the same position.",
+  "layerOrder": 9
+ },
+ {
+  "name": "shop/parts/body_grey",
+  "file": "shop/parts/body_grey.png",
+  "category": "shop",
+  "width": 768,
+  "height": 1280,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 384,
+   "y": 76
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "4/5/2-23"
+  },
+  "boardRect": [
+   139,
+   245,
+   192,
+   320
+  ],
+  "notes": "Dress-up layer (order 1). Body without head or front arm: legs, shoes, thobe (grey: main #CFD4DE, shade #B0B7C6, placket #8A92A6), shemagh belt, back arm and hand. Recoloured with the palette the concept uses for this thobe (shop icon and ready looks). Shared 192x320-unit canvas in the shop try-on kid's frame (scale 2): every part has the same size and pivot (feet centre), so stack them at the same position.",
+  "layerOrder": 1
+ },
+ {
+  "name": "shop/parts/arm_front_grey",
+  "file": "shop/parts/arm_front_grey.png",
+  "category": "shop",
+  "width": 768,
+  "height": 1280,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 384,
+   "y": 76
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "4/5/25-28"
+  },
+  "boardRect": [
+   139,
+   245,
+   192,
+   320
+  ],
+  "notes": "Dress-up layer (order 9). Front arm (sleeve in grey) with the thumbs-up hand; drawn above the head. Shared 192x320-unit canvas in the shop try-on kid's frame (scale 2): every part has the same size and pivot (feet centre), so stack them at the same position.",
+  "layerOrder": 9
+ },
+ {
+  "name": "shop/parts/body_navy",
+  "file": "shop/parts/body_navy.png",
+  "category": "shop",
+  "width": 768,
+  "height": 1280,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 384,
+   "y": 76
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "4/5/2-23"
+  },
+  "boardRect": [
+   139,
+   245,
+   192,
+   320
+  ],
+  "notes": "Dress-up layer (order 1). Body without head or front arm: legs, shoes, thobe (navy: main #46557F, shade #364368, placket #A5B1D2), shemagh belt, back arm and hand. Recoloured with the palette the concept uses for this thobe (shop icon and ready looks). Shared 192x320-unit canvas in the shop try-on kid's frame (scale 2): every part has the same size and pivot (feet centre), so stack them at the same position.",
+  "layerOrder": 1
+ },
+ {
+  "name": "shop/parts/arm_front_navy",
+  "file": "shop/parts/arm_front_navy.png",
+  "category": "shop",
+  "width": 768,
+  "height": 1280,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 384,
+   "y": 76
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "4/5/25-28"
+  },
+  "boardRect": [
+   139,
+   245,
+   192,
+   320
+  ],
+  "notes": "Dress-up layer (order 9). Front arm (sleeve in navy) with the thumbs-up hand; drawn above the head. Shared 192x320-unit canvas in the shop try-on kid's frame (scale 2): every part has the same size and pivot (feet centre), so stack them at the same position.",
+  "layerOrder": 9
+ },
+ {
+  "name": "shop/parts/body_brown",
+  "file": "shop/parts/body_brown.png",
+  "category": "shop",
+  "width": 768,
+  "height": 1280,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 384,
+   "y": 76
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "4/5/2-23"
+  },
+  "boardRect": [
+   139,
+   245,
+   192,
+   320
+  ],
+  "notes": "Dress-up layer (order 1). Body without head or front arm: legs, shoes, thobe (brown: main #A07A5C, shade #846148, placket #D2B191), shemagh belt, back arm and hand. Recoloured with the palette the concept uses for this thobe (shop icon and ready looks). Shared 192x320-unit canvas in the shop try-on kid's frame (scale 2): every part has the same size and pivot (feet centre), so stack them at the same position.",
+  "layerOrder": 1
+ },
+ {
+  "name": "shop/parts/arm_front_brown",
+  "file": "shop/parts/arm_front_brown.png",
+  "category": "shop",
+  "width": 768,
+  "height": 1280,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 384,
+   "y": 76
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "4/5/25-28"
+  },
+  "boardRect": [
+   139,
+   245,
+   192,
+   320
+  ],
+  "notes": "Dress-up layer (order 9). Front arm (sleeve in brown) with the thumbs-up hand; drawn above the head. Shared 192x320-unit canvas in the shop try-on kid's frame (scale 2): every part has the same size and pivot (feet centre), so stack them at the same position.",
+  "layerOrder": 9
+ },
+ {
+  "name": "shop/parts/body_green",
+  "file": "shop/parts/body_green.png",
+  "category": "shop",
+  "width": 768,
+  "height": 1280,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 384,
+   "y": 76
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "4/5/2-23"
+  },
+  "boardRect": [
+   139,
+   245,
+   192,
+   320
+  ],
+  "notes": "Dress-up layer (order 1). Body without head or front arm: legs, shoes, thobe (green: main #2FA36B, shade #258757, placket #A6E3C3), shemagh belt, back arm and hand. Recoloured with the palette the concept uses for this thobe (shop icon and ready looks). Shared 192x320-unit canvas in the shop try-on kid's frame (scale 2): every part has the same size and pivot (feet centre), so stack them at the same position.",
+  "layerOrder": 1
+ },
+ {
+  "name": "shop/parts/arm_front_green",
+  "file": "shop/parts/arm_front_green.png",
+  "category": "shop",
+  "width": 768,
+  "height": 1280,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 384,
+   "y": 76
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "4/5/25-28"
+  },
+  "boardRect": [
+   139,
+   245,
+   192,
+   320
+  ],
+  "notes": "Dress-up layer (order 9). Front arm (sleeve in green) with the thumbs-up hand; drawn above the head. Shared 192x320-unit canvas in the shop try-on kid's frame (scale 2): every part has the same size and pivot (feet centre), so stack them at the same position.",
+  "layerOrder": 9
+ },
+ {
+  "name": "shop/parts/head_base",
+  "file": "shop/parts/head_base.png",
+  "category": "shop",
+  "width": 768,
+  "height": 1280,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 384,
+   "y": 76
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "4/5/24/1-5"
+  },
+  "boardRect": [
+   139,
+   245,
+   192,
+   320
+  ],
+  "notes": "Dress-up layer (order 3). Ears and face (skin). Shared 192x320-unit canvas in the shop try-on kid's frame (scale 2): every part has the same size and pivot (feet centre), so stack them at the same position.",
+  "layerOrder": 3
+ },
+ {
+  "name": "shop/parts/face_default",
+  "file": "shop/parts/face_default.png",
+  "category": "shop",
+  "width": 768,
+  "height": 1280,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 384,
+   "y": 76
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "4/5/24/6-21"
+  },
+  "boardRect": [
+   139,
+   245,
+   192,
+   320
+  ],
+  "notes": "Dress-up layer (order 5). Default face features: cheeks, eyes, nose, open smile, brows. Shared 192x320-unit canvas in the shop try-on kid's frame (scale 2): every part has the same size and pivot (feet centre), so stack them at the same position.",
+  "layerOrder": 5
+ },
+ {
+  "name": "shop/parts/hair_kadash",
+  "file": "shop/parts/hair_kadash.png",
+  "category": "shop",
+  "width": 768,
+  "height": 1280,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 384,
+   "y": 76
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "64/0/5-23"
+  },
+  "boardRect": [
+   139,
+   245,
+   192,
+   320
+  ],
+  "notes": "Dress-up layer (order 4). Haircut kadash (from the haircut icon, re-placed on the canonical head). Shared 192x320-unit canvas in the shop try-on kid's frame (scale 2): every part has the same size and pivot (feet centre), so stack them at the same position.",
+  "layerOrder": 4
+ },
+ {
+  "name": "shop/parts/hair_naem",
+  "file": "shop/parts/hair_naem.png",
+  "category": "shop",
+  "width": 768,
+  "height": 1280,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 384,
+   "y": 76
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "69/0/5-8"
+  },
+  "boardRect": [
+   139,
+   245,
+   192,
+   320
+  ],
+  "notes": "Dress-up layer (order 4). Haircut naem (from the haircut icon, re-placed on the canonical head). Shared 192x320-unit canvas in the shop try-on kid's frame (scale 2): every part has the same size and pivot (feet centre), so stack them at the same position.",
+  "layerOrder": 4
+ },
+ {
+  "name": "shop/parts/hair_spiky",
+  "file": "shop/parts/hair_spiky.png",
+  "category": "shop",
+  "width": 768,
+  "height": 1280,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 384,
+   "y": 76
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "74/0/5-6"
+  },
+  "boardRect": [
+   139,
+   245,
+   192,
+   320
+  ],
+  "notes": "Dress-up layer (order 4). Haircut spiky (from the haircut icon, re-placed on the canonical head). Shared 192x320-unit canvas in the shop try-on kid's frame (scale 2): every part has the same size and pivot (feet centre), so stack them at the same position.",
+  "layerOrder": 4
+ },
+ {
+  "name": "shop/parts/hair_marines",
+  "file": "shop/parts/hair_marines.png",
+  "category": "shop",
+  "width": 768,
+  "height": 1280,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 384,
+   "y": 76
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "79/0/5-17"
+  },
+  "boardRect": [
+   139,
+   245,
+   192,
+   320
+  ],
+  "notes": "Dress-up layer (order 4). Haircut marines (from the haircut icon, re-placed on the canonical head). Shared 192x320-unit canvas in the shop try-on kid's frame (scale 2): every part has the same size and pivot (feet centre), so stack them at the same position.",
+  "layerOrder": 4
+ },
+ {
+  "name": "shop/parts/hair_combed",
+  "file": "shop/parts/hair_combed.png",
+  "category": "shop",
+  "width": 768,
+  "height": 1280,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 384,
+   "y": 76
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "84/0/5-8"
+  },
+  "boardRect": [
+   139,
+   245,
+   192,
+   320
+  ],
+  "notes": "Dress-up layer (order 4). Haircut combed (from the haircut icon, re-placed on the canonical head). Shared 192x320-unit canvas in the shop try-on kid's frame (scale 2): every part has the same size and pivot (feet centre), so stack them at the same position.",
+  "layerOrder": 4
+ },
+ {
+  "name": "shop/parts/hair_captain",
+  "file": "shop/parts/hair_captain.png",
+  "category": "shop",
+  "width": 768,
+  "height": 1280,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 384,
+   "y": 76
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "89/0/5-18"
+  },
+  "boardRect": [
+   139,
+   245,
+   192,
+   320
+  ],
+  "notes": "Dress-up layer (order 4). Haircut captain (from the haircut icon, re-placed on the canonical head). Shared 192x320-unit canvas in the shop try-on kid's frame (scale 2): every part has the same size and pivot (feet centre), so stack them at the same position.",
+  "layerOrder": 4
+ },
+ {
+  "name": "shop/parts/hair_fringe",
+  "file": "shop/parts/hair_fringe.png",
+  "category": "shop",
+  "width": 768,
+  "height": 1280,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 384,
+   "y": 76
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "4/5/24/22-23"
+  },
+  "boardRect": [
+   139,
+   245,
+   192,
+   320
+  ],
+  "notes": "Dress-up layer (order 4). Two fringe curls that show under a shemagh/ghutra (replaces the haircut when one is worn). Shared 192x320-unit canvas in the shop try-on kid's frame (scale 2): every part has the same size and pivot (feet centre), so stack them at the same position.",
+  "layerOrder": 4
+ },
+ {
+  "name": "shop/parts/accessory_bandaid",
+  "file": "shop/parts/accessory_bandaid.png",
+  "category": "shop",
+  "width": 768,
+  "height": 1280,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 384,
+   "y": 76
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "74/0/23"
+  },
+  "boardRect": [
+   139,
+   245,
+   192,
+   320
+  ],
+  "notes": "Dress-up layer (order 6). Band-aid on the cheek that comes with the spiky haircut (drawn after the face features). Shared 192x320-unit canvas in the shop try-on kid's frame (scale 2): every part has the same size and pivot (feet centre), so stack them at the same position.",
+  "layerOrder": 6
+ },
+ {
+  "name": "shop/parts/headwear_shemagh_back",
+  "file": "shop/parts/headwear_shemagh_back.png",
+  "category": "shop",
+  "width": 768,
+  "height": 1280,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 384,
+   "y": 76
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "4/50/1/0"
+  },
+  "boardRect": [
+   139,
+   245,
+   192,
+   320
+  ],
+  "notes": "Dress-up layer (order 2). Red-check shemagh, back drape (behind the head and over the shoulders). Shared 192x320-unit canvas in the shop try-on kid's frame (scale 2): every part has the same size and pivot (feet centre), so stack them at the same position.",
+  "layerOrder": 2
+ },
+ {
+  "name": "shop/parts/headwear_shemagh_front",
+  "file": "shop/parts/headwear_shemagh_front.png",
+  "category": "shop",
+  "width": 768,
+  "height": 1280,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 384,
+   "y": 76
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "4/50/1/24-25"
+  },
+  "boardRect": [
+   139,
+   245,
+   192,
+   320
+  ],
+  "notes": "Dress-up layer (order 7). Shemagh, front fold framing the face. Shared 192x320-unit canvas in the shop try-on kid's frame (scale 2): every part has the same size and pivot (feet centre), so stack them at the same position.",
+  "layerOrder": 7
+ },
+ {
+  "name": "shop/parts/headwear_ghutra_back",
+  "file": "shop/parts/headwear_ghutra_back.png",
+  "category": "shop",
+  "width": 768,
+  "height": 1280,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 384,
+   "y": 76
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "4/61/1/0"
+  },
+  "boardRect": [
+   139,
+   245,
+   192,
+   320
+  ],
+  "notes": "Dress-up layer (order 2). White ghutra, back drape. Shared 192x320-unit canvas in the shop try-on kid's frame (scale 2): every part has the same size and pivot (feet centre), so stack them at the same position.",
+  "layerOrder": 2
+ },
+ {
+  "name": "shop/parts/headwear_ghutra_front",
+  "file": "shop/parts/headwear_ghutra_front.png",
+  "category": "shop",
+  "width": 768,
+  "height": 1280,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 384,
+   "y": 76
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "4/61/1/24-26"
+  },
+  "boardRect": [
+   139,
+   245,
+   192,
+   320
+  ],
+  "notes": "Dress-up layer (order 7). White ghutra, front fold. Shared 192x320-unit canvas in the shop try-on kid's frame (scale 2): every part has the same size and pivot (feet centre), so stack them at the same position.",
+  "layerOrder": 7
+ },
+ {
+  "name": "shop/parts/headwear_agal",
+  "file": "shop/parts/headwear_agal.png",
+  "category": "shop",
+  "width": 768,
+  "height": 1280,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 384,
+   "y": 76
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "4/55/1/26-28"
+  },
+  "boardRect": [
+   139,
+   245,
+   192,
+   320
+  ],
+  "notes": "Dress-up layer (order 8). Black agal (identical on shemagh and ghutra in the concept). Shared 192x320-unit canvas in the shop try-on kid's frame (scale 2): every part has the same size and pivot (feet centre), so stack them at the same position.",
+  "layerOrder": 8
+ },
+ {
+  "name": "shop/parts/headwear_taqiyah",
+  "file": "shop/parts/headwear_taqiyah.png",
+  "category": "shop",
+  "width": 768,
+  "height": 1280,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 384,
+   "y": 76
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "4/45/1/40-69"
+  },
+  "boardRect": [
+   139,
+   245,
+   192,
+   320
+  ],
+  "notes": "Dress-up layer (order 7). White taqiyah cap; worn over the haircut (the concept shows it over the kadash hair). Shared 192x320-unit canvas in the shop try-on kid's frame (scale 2): every part has the same size and pivot (feet centre), so stack them at the same position.",
+  "layerOrder": 7
+ },
+ {
+  "name": "shop/parts/glasses_round",
+  "file": "shop/parts/glasses_round.png",
+  "category": "shop",
+  "width": 768,
+  "height": 1280,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 384,
+   "y": 76
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "41/0/40-45"
+  },
+  "boardRect": [
+   139,
+   245,
+   192,
+   320
+  ],
+  "notes": "Dress-up layer (order 8). Glasses: round. Shared 192x320-unit canvas in the shop try-on kid's frame (scale 2): every part has the same size and pivot (feet centre), so stack them at the same position.",
+  "layerOrder": 8
+ },
+ {
+  "name": "shop/parts/glasses_sun",
+  "file": "shop/parts/glasses_sun.png",
+  "category": "shop",
+  "width": 768,
+  "height": 1280,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 384,
+   "y": 76
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "46/0/40-45"
+  },
+  "boardRect": [
+   139,
+   245,
+   192,
+   320
+  ],
+  "notes": "Dress-up layer (order 8). Glasses: sun. Shared 192x320-unit canvas in the shop try-on kid's frame (scale 2): every part has the same size and pivot (feet centre), so stack them at the same position.",
+  "layerOrder": 8
+ },
+ {
+  "name": "shop/parts/glasses_colour",
+  "file": "shop/parts/glasses_colour.png",
+  "category": "shop",
+  "width": 768,
+  "height": 1280,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 384,
+   "y": 76
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "51/0/40-45"
+  },
+  "boardRect": [
+   139,
+   245,
+   192,
+   320
+  ],
+  "notes": "Dress-up layer (order 8). Glasses: colour. Shared 192x320-unit canvas in the shop try-on kid's frame (scale 2): every part has the same size and pivot (feet centre), so stack them at the same position.",
+  "layerOrder": 8
+ },
+ {
+  "name": "shop/parts/glasses_stars",
+  "file": "shop/parts/glasses_stars.png",
+  "category": "shop",
+  "width": 768,
+  "height": 1280,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 384,
+   "y": 76
+  },
+  "source": {
+   "page": "AlhaqShop.dc.html",
+   "index": "56/0/40-43"
+  },
+  "boardRect": [
+   139,
+   245,
+   192,
+   320
+  ],
+  "notes": "Dress-up layer (order 8). Glasses: stars. Shared 192x320-unit canvas in the shop try-on kid's frame (scale 2): every part has the same size and pivot (feet centre), so stack them at the same position.",
+  "layerOrder": 8
+ },
+ {
+  "file": "goat/head_chomp.png",
+  "pxPerUnit": 4,
+  "width": 428,
+  "height": 423,
+  "pivot": {
+   "x": 214,
+   "y": 228
+  }
+ },
+ {
+  "file": "goat/head_chew.png",
+  "pxPerUnit": 4,
+  "width": 428,
+  "height": 423,
+  "pivot": {
+   "x": 214,
+   "y": 228
+  }
+ },
+ {
+  "file": "goat/head_excited.png",
+  "pxPerUnit": 4,
+  "width": 422,
+  "height": 426,
+  "pivot": {
+   "x": 211,
+   "y": 228
+  }
+ },
+ {
+  "file": "goat/head_calm.png",
+  "pxPerUnit": 4,
+  "width": 428,
+  "height": 423,
+  "pivot": {
+   "x": 214,
+   "y": 228
+  }
+ },
+ {
+  "file": "goat/body_base.png",
+  "pxPerUnit": 4,
+  "width": 428,
+  "height": 423,
+  "pivot": {
+   "x": 214,
+   "y": 228
+  }
+ },
+ {
+  "file": "goat/neck.png",
+  "pxPerUnit": 4,
+  "width": 128,
+  "height": 104,
+  "pivot": {
+   "x": 64,
+   "y": 52
+  }
+ },
+ {
+  "file": "shop/parts/thobe_pouch.png",
+  "pxPerUnit": 4,
+  "width": 288,
+  "height": 176,
+  "pivot": {
+   "x": 144,
+   "y": 144
+  }
+ },
+ {
+  "file": "play/sky_night.png",
+  "pxPerUnit": 1.5,
+  "width": 585,
+  "height": 1266,
+  "pivot": {
+   "x": 292.5,
+   "y": 633
+  }
+ },
+ {
+  "file": "play/sky_asr.png",
+  "pxPerUnit": 1.5,
+  "width": 585,
+  "height": 1266,
+  "pivot": {
+   "x": 292.5,
+   "y": 633
+  }
+ },
+ {
+  "file": "play/sky_winter.png",
+  "pxPerUnit": 1.5,
+  "width": 585,
+  "height": 1266,
+  "pivot": {
+   "x": 292.5,
+   "y": 633
+  }
+ },
+ {
+  "file": "play/sky_summer.png",
+  "pxPerUnit": 1.5,
+  "width": 585,
+  "height": 1266,
+  "pivot": {
+   "x": 292.5,
+   "y": 633
+  }
+ },
+ {
+  "file": "town/moon.png",
+  "pxPerUnit": 4,
+  "width": 220,
+  "height": 220,
+  "pivot": {
+   "x": 110,
+   "y": 110
+  }
+ },
+ {
+  "file": "town/star.png",
+  "pxPerUnit": 4,
+  "width": 64,
+  "height": 64,
+  "pivot": {
+   "x": 32,
+   "y": 32
+  }
+ },
+ {
+  "file": "town/lantern.png",
+  "pxPerUnit": 4,
+  "width": 100,
+  "height": 180,
+  "pivot": {
+   "x": 50,
+   "y": 172
+  }
+ },
+ {
+  "file": "town/campfire.png",
+  "pxPerUnit": 4,
+  "width": 240,
+  "height": 110,
+  "pivot": {
+   "x": 120,
+   "y": 14
+  }
+ },
+ {
+  "file": "town/flame.png",
+  "pxPerUnit": 4,
+  "width": 120,
+  "height": 180,
+  "pivot": {
+   "x": 60,
+   "y": 6
+  }
+ },
+ {
+  "file": "town/kite.png",
+  "pxPerUnit": 4,
+  "width": 150,
+  "height": 190,
+  "pivot": {
+   "x": 75,
+   "y": 95
+  }
+ },
+ {
+  "file": "town/kite_bow.png",
+  "pxPerUnit": 4,
+  "width": 40,
+  "height": 24,
+  "pivot": {
+   "x": 20,
+   "y": 12
+  }
+ },
+ {
+  "file": "town/bat.png",
+  "pxPerUnit": 4,
+  "width": 140,
+  "height": 70,
+  "pivot": {
+   "x": 70,
+   "y": 35
+  }
+ },
+ {
+  "file": "town/butterfly.png",
+  "pxPerUnit": 4,
+  "width": 72,
+  "height": 58,
+  "pivot": {
+   "x": 36,
+   "y": 29
+  }
+ },
+ {
+  "file": "town/window_lit.png",
+  "pxPerUnit": 4,
+  "width": 30,
+  "height": 24,
+  "pivot": {
+   "x": 15,
+   "y": 12
+  }
+ },
+ {
+  "file": "town/door_lit.png",
+  "pxPerUnit": 4,
+  "width": 36,
+  "height": 46,
+  "pivot": {
+   "x": 18,
+   "y": 23
+  }
+ },
+ {
+  "file": "town/heart.png",
+  "pxPerUnit": 4,
+  "width": 48,
+  "height": 44,
+  "pivot": {
+   "x": 24,
+   "y": 10
+  }
+ },
+ {
+  "name": "map/weekly_challenge",
+  "file": "map/weekly_challenge.png",
+  "category": "map",
+  "width": 288,
+  "height": 256,
+  "pxPerUnit": 4,
+  "pivot": { "x": 144, "y": 136 },
+  "notes": "Update 1.2: the تحدي الأسبوع button, drawn like map/daily_challenge (teal ring, gold trophy)."
+ },
+ {
+  "name": "map/nav_icon_trophy",
+  "file": "map/nav_icon_trophy.png",
+  "category": "map",
+  "width": 136,
+  "height": 140,
+  "pxPerUnit": 4,
+  "pivot": { "x": 68, "y": 70 },
+  "notes": "Update 1.2: the achievements trophy (nav bar, toasts, the achievements list)."
+ },
+ {
+  "name": "play/date_green",
+  "file": "play/date_green.png",
+  "category": "play",
+  "width": 65,
+  "height": 92,
+  "pxPerUnit": 4,
+  "pivot": { "x": 32.5, "y": 46 },
+  "notes": "Update 1.2: play/coin turned Saudi green, for the falling dates on National Day and Founding Day."
+ },
+ {
+  "name": "town/pennant",
+  "file": "town/pennant.png",
+  "category": "town",
+  "width": 44,
+  "height": 56,
+  "pxPerUnit": 4,
+  "pivot": { "x": 22, "y": 54 },
+  "notes": "Update 1.2: a white bunting pennant hanging from its top edge (tinted green or white in the game)."
+ },
+ {
+  "name": "shop/parts/arm_hem_white",
+  "file": "shop/parts/arm_hem_white.png",
+  "category": "shop",
+  "width": 768,
+  "height": 1280,
+  "pxPerUnit": 4,
+  "pivot": { "x": 384, "y": 76 },
+  "notes": "Update 1.2: the teen kid, a dress-up layer on the shared canvas."
+ },
+ {
+  "name": "shop/parts/arm_hem_sugar",
+  "file": "shop/parts/arm_hem_sugar.png",
+  "category": "shop",
+  "width": 768,
+  "height": 1280,
+  "pxPerUnit": 4,
+  "pivot": { "x": 384, "y": 76 },
+  "notes": "Update 1.2: the teen kid, a dress-up layer on the shared canvas."
+ },
+ {
+  "name": "shop/parts/arm_hem_grey",
+  "file": "shop/parts/arm_hem_grey.png",
+  "category": "shop",
+  "width": 768,
+  "height": 1280,
+  "pxPerUnit": 4,
+  "pivot": { "x": 384, "y": 76 },
+  "notes": "Update 1.2: the teen kid, a dress-up layer on the shared canvas."
+ },
+ {
+  "name": "shop/parts/arm_hem_navy",
+  "file": "shop/parts/arm_hem_navy.png",
+  "category": "shop",
+  "width": 768,
+  "height": 1280,
+  "pxPerUnit": 4,
+  "pivot": { "x": 384, "y": 76 },
+  "notes": "Update 1.2: the teen kid, a dress-up layer on the shared canvas."
+ },
+ {
+  "name": "shop/parts/arm_hem_brown",
+  "file": "shop/parts/arm_hem_brown.png",
+  "category": "shop",
+  "width": 768,
+  "height": 1280,
+  "pxPerUnit": 4,
+  "pivot": { "x": 384, "y": 76 },
+  "notes": "Update 1.2: the teen kid, a dress-up layer on the shared canvas."
+ },
+ {
+  "name": "shop/parts/arm_hem_green",
+  "file": "shop/parts/arm_hem_green.png",
+  "category": "shop",
+  "width": 768,
+  "height": 1280,
+  "pxPerUnit": 4,
+  "pivot": { "x": 384, "y": 76 },
+  "notes": "Update 1.2: the teen kid, a dress-up layer on the shared canvas."
+ },
+ {
+  "name": "shop/parts/scarf",
+  "file": "shop/parts/scarf.png",
+  "category": "shop",
+  "width": 768,
+  "height": 1280,
+  "pxPerUnit": 4,
+  "pivot": { "x": 384, "y": 76 },
+  "notes": "Update 1.2: the teen kid, a dress-up layer on the shared canvas."
+ },
+ {
+  "name": "loader/face_smirk",
+  "file": "loader/face_smirk.png",
+  "category": "loader",
+  "width": 384,
+  "height": 300,
+  "pxPerUnit": 4,
+  "pivot": { "x": 192, "y": 200 },
+  "notes": "Update 1.2: the eating loader's close-up (Tools/teen/bust.py), placed and posed by KidBust."
+ },
+ {
+  "name": "loader/face_look",
+  "file": "loader/face_look.png",
+  "category": "loader",
+  "width": 384,
+  "height": 300,
+  "pxPerUnit": 4,
+  "pivot": { "x": 192, "y": 200 },
+  "notes": "Update 1.2: the eating loader's close-up (Tools/teen/bust.py), placed and posed by KidBust."
+ },
+ {
+  "name": "loader/face_eager",
+  "file": "loader/face_eager.png",
+  "category": "loader",
+  "width": 384,
+  "height": 300,
+  "pxPerUnit": 4,
+  "pivot": { "x": 192, "y": 200 },
+  "notes": "Update 1.2: the eating loader's close-up (Tools/teen/bust.py), placed and posed by KidBust."
+ },
+ {
+  "name": "loader/face_aah",
+  "file": "loader/face_aah.png",
+  "category": "loader",
+  "width": 384,
+  "height": 300,
+  "pxPerUnit": 4,
+  "pivot": { "x": 192, "y": 200 },
+  "notes": "Update 1.2: the eating loader's close-up (Tools/teen/bust.py), placed and posed by KidBust."
+ },
+ {
+  "name": "loader/face_chew1",
+  "file": "loader/face_chew1.png",
+  "category": "loader",
+  "width": 384,
+  "height": 300,
+  "pxPerUnit": 4,
+  "pivot": { "x": 192, "y": 200 },
+  "notes": "Update 1.2: the eating loader's close-up (Tools/teen/bust.py), placed and posed by KidBust."
+ },
+ {
+  "name": "loader/face_chew2",
+  "file": "loader/face_chew2.png",
+  "category": "loader",
+  "width": 384,
+  "height": 300,
+  "pxPerUnit": 4,
+  "pivot": { "x": 192, "y": 200 },
+  "notes": "Update 1.2: the eating loader's close-up (Tools/teen/bust.py), placed and posed by KidBust."
+ },
+ {
+  "name": "loader/face_yum",
+  "file": "loader/face_yum.png",
+  "category": "loader",
+  "width": 384,
+  "height": 300,
+  "pxPerUnit": 4,
+  "pivot": { "x": 192, "y": 200 },
+  "notes": "Update 1.2: the eating loader's close-up (Tools/teen/bust.py), placed and posed by KidBust."
+ },
+ {
+  "name": "loader/arm_upper_white",
+  "file": "loader/arm_upper_white.png",
+  "category": "loader",
+  "width": 101,
+  "height": 331,
+  "pxPerUnit": 4,
+  "pivot": { "x": 50, "y": 281 },
+  "notes": "Update 1.2: the eating loader's close-up (Tools/teen/bust.py), placed and posed by KidBust."
+ },
+ {
+  "name": "loader/arm_fore_white",
+  "file": "loader/arm_fore_white.png",
+  "category": "loader",
+  "width": 106,
+  "height": 293,
+  "pxPerUnit": 4,
+  "pivot": { "x": 53, "y": 242 },
+  "notes": "Update 1.2: the eating loader's close-up (Tools/teen/bust.py), placed and posed by KidBust."
+ },
+ {
+  "name": "loader/arm_upper_sugar",
+  "file": "loader/arm_upper_sugar.png",
+  "category": "loader",
+  "width": 101,
+  "height": 331,
+  "pxPerUnit": 4,
+  "pivot": { "x": 50, "y": 281 },
+  "notes": "Update 1.2: the eating loader's close-up (Tools/teen/bust.py), placed and posed by KidBust."
+ },
+ {
+  "name": "loader/arm_fore_sugar",
+  "file": "loader/arm_fore_sugar.png",
+  "category": "loader",
+  "width": 106,
+  "height": 293,
+  "pxPerUnit": 4,
+  "pivot": { "x": 53, "y": 242 },
+  "notes": "Update 1.2: the eating loader's close-up (Tools/teen/bust.py), placed and posed by KidBust."
+ },
+ {
+  "name": "loader/arm_upper_grey",
+  "file": "loader/arm_upper_grey.png",
+  "category": "loader",
+  "width": 101,
+  "height": 331,
+  "pxPerUnit": 4,
+  "pivot": { "x": 50, "y": 281 },
+  "notes": "Update 1.2: the eating loader's close-up (Tools/teen/bust.py), placed and posed by KidBust."
+ },
+ {
+  "name": "loader/arm_fore_grey",
+  "file": "loader/arm_fore_grey.png",
+  "category": "loader",
+  "width": 106,
+  "height": 293,
+  "pxPerUnit": 4,
+  "pivot": { "x": 53, "y": 242 },
+  "notes": "Update 1.2: the eating loader's close-up (Tools/teen/bust.py), placed and posed by KidBust."
+ },
+ {
+  "name": "loader/arm_upper_navy",
+  "file": "loader/arm_upper_navy.png",
+  "category": "loader",
+  "width": 101,
+  "height": 331,
+  "pxPerUnit": 4,
+  "pivot": { "x": 50, "y": 281 },
+  "notes": "Update 1.2: the eating loader's close-up (Tools/teen/bust.py), placed and posed by KidBust."
+ },
+ {
+  "name": "loader/arm_fore_navy",
+  "file": "loader/arm_fore_navy.png",
+  "category": "loader",
+  "width": 106,
+  "height": 293,
+  "pxPerUnit": 4,
+  "pivot": { "x": 53, "y": 242 },
+  "notes": "Update 1.2: the eating loader's close-up (Tools/teen/bust.py), placed and posed by KidBust."
+ },
+ {
+  "name": "loader/arm_upper_brown",
+  "file": "loader/arm_upper_brown.png",
+  "category": "loader",
+  "width": 101,
+  "height": 331,
+  "pxPerUnit": 4,
+  "pivot": { "x": 50, "y": 281 },
+  "notes": "Update 1.2: the eating loader's close-up (Tools/teen/bust.py), placed and posed by KidBust."
+ },
+ {
+  "name": "loader/arm_fore_brown",
+  "file": "loader/arm_fore_brown.png",
+  "category": "loader",
+  "width": 106,
+  "height": 293,
+  "pxPerUnit": 4,
+  "pivot": { "x": 53, "y": 242 },
+  "notes": "Update 1.2: the eating loader's close-up (Tools/teen/bust.py), placed and posed by KidBust."
+ },
+ {
+  "name": "loader/arm_upper_green",
+  "file": "loader/arm_upper_green.png",
+  "category": "loader",
+  "width": 101,
+  "height": 331,
+  "pxPerUnit": 4,
+  "pivot": { "x": 50, "y": 281 },
+  "notes": "Update 1.2: the eating loader's close-up (Tools/teen/bust.py), placed and posed by KidBust."
+ },
+ {
+  "name": "loader/arm_fore_green",
+  "file": "loader/arm_fore_green.png",
+  "category": "loader",
+  "width": 106,
+  "height": 293,
+  "pxPerUnit": 4,
+  "pivot": { "x": 53, "y": 242 },
+  "notes": "Update 1.2: the eating loader's close-up (Tools/teen/bust.py), placed and posed by KidBust."
+ },
+ {
+  "name": "loader/hand_open",
+  "file": "loader/hand_open.png",
+  "category": "loader",
+  "width": 106,
+  "height": 120,
+  "pxPerUnit": 4,
+  "pivot": { "x": 53, "y": 96 },
+  "notes": "Update 1.2: the eating loader's close-up (Tools/teen/bust.py), placed and posed by KidBust."
+ },
+ {
+  "name": "loader/hand_pinch",
+  "file": "loader/hand_pinch.png",
+  "category": "loader",
+  "width": 106,
+  "height": 120,
+  "pxPerUnit": 4,
+  "pivot": { "x": 53, "y": 96 },
+  "notes": "Update 1.2: the eating loader's close-up (Tools/teen/bust.py), placed and posed by KidBust."
+ },
+ {
+  "name": "loader/date",
+  "file": "loader/date.png",
+  "category": "loader",
+  "width": 110,
+  "height": 150,
+  "pxPerUnit": 4,
+  "pivot": { "x": 55, "y": 75 },
+  "notes": "Update 1.2: the eating loader's close-up (Tools/teen/bust.py), placed and posed by KidBust."
+ },
+ {
+  "name": "loader/basket_back",
+  "file": "loader/basket_back.png",
+  "category": "loader",
+  "width": 448,
+  "height": 380,
+  "pxPerUnit": 4,
+  "pivot": { "x": 224, "y": 268 },
+  "notes": "Update 1.2: the eating loader's close-up (Tools/teen/bust.py), placed and posed by KidBust."
+ },
+ {
+  "name": "loader/basket_front",
+  "file": "loader/basket_front.png",
+  "category": "loader",
+  "width": 448,
+  "height": 380,
+  "pxPerUnit": 4,
+  "pivot": { "x": 224, "y": 268 },
+  "notes": "Update 1.2: the eating loader's close-up (Tools/teen/bust.py), placed and posed by KidBust."
+ },
+ {
+  "name": "map/nav_icon_gift_plain",
+  "file": "map/nav_icon_gift_plain.png",
+  "category": "map",
+  "width": 136,
+  "height": 140,
+  "pxPerUnit": 4,
+  "pivot": { "x": 68, "y": 70 },
+  "notes": "Update 1.2: the gift nav icon without its notification dot (right half mirrored from the left), once today's gift is taken."
+ },
+ {
+  "name": "map/star_progress_plain",
+  "file": "map/star_progress_plain.png",
+  "category": "map",
+  "width": 576,
+  "height": 168,
+  "pxPerUnit": 4,
+  "pivot": { "x": 288, "y": 84 },
+  "notes": "Update 1.2: the star meter pill without the meter baked into map/star_progress, so the game draws one meter of its own."
+ }
+]

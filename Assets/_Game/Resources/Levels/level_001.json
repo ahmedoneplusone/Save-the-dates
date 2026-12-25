@@ -1,0 +1,43 @@
+{
+  "id": 1,
+  "world": 1,
+  "columns": 7,
+  "startBalls": 4,
+  "seed": 38,
+  "launchX": 195,
+  "goal": {
+    "type": "clear",
+    "count": 0
+  },
+  "stars": {
+    "two": 4360,
+    "three": 4560
+  },
+  "firstRow": -1,
+  "rows": [
+    {
+      "cells": [null, null, null,
+        {
+          "shape": "square",
+          "hp": 20
+        }, null, null, null]
+    },
+    {
+      "cells": [null, null,
+        {
+          "shape": "square",
+          "hp": 13
+        }, null,
+        {
+          "shape": "square",
+          "hp": 13
+        }, null, null]
+    },
+    {
+      "cells": [null, null, null,
+        {
+          "shape": "circle",
+          "hp": 20
+        }, null, null, null]
+    }]
+}

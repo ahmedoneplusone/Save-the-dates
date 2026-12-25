@@ -1,0 +1,227 @@
+{
+  "id": 2006,
+  "world": 3,
+  "columns": 7,
+  "startBalls": 15,
+  "seed": 2146,
+  "launchX": 195,
+  "goal": {
+    "type": "break",
+    "count": 28
+  },
+  "stars": {
+    "two": 23985,
+    "three": 24745
+  },
+  "name": "تحدي الأسبوع",
+  "firstRow": -6,
+  "rows": [
+    {
+      "cells": [null, null,
+        {
+          "shape": "circle",
+          "hp": 49
+        },
+        {
+          "shape": "circle",
+          "hp": 42
+        },
+        {
+          "shape": "circle",
+          "hp": 49
+        }, null, null]
+    },
+    {
+      "cells": [null,
+        {
+          "shape": "square",
+          "hp": 47
+        }, null, null, null,
+        {
+          "shape": "square",
+          "hp": 47
+        }, null]
+    },
+    {
+      "cells": [
+        {
+          "shape": "hex",
+          "hp": 24
+        }, null,
+        {
+          "shape": "circle",
+          "hp": 24
+        }, null,
+        {
+          "shape": "circle",
+          "hp": 24
+        }, null,
+        {
+          "shape": "hex",
+          "hp": 24
+        }]
+    },
+    {
+      "cells": [null,
+        {
+          "shape": "circle",
+          "hp": 21
+        }, null,
+        {
+          "shape": "circle",
+          "hp": 27
+        }, null,
+        {
+          "shape": "circle",
+          "hp": 21
+        }, null]
+    },
+    {
+      "cells": [
+        {
+          "shape": "hex",
+          "hp": 70
+        },
+        {
+          "shape": "hex",
+          "hp": 21
+        }, null, null, null,
+        {
+          "shape": "hex",
+          "hp": 21
+        },
+        {
+          "shape": "hex",
+          "hp": 70
+        }]
+    },
+    {
+      "cells": [
+        {
+          "shape": "square",
+          "hp": 47
+        }, null,
+        {
+          "shape": "circle",
+          "hp": 46
+        },
+        {
+          "pickup": "pinwheel"
+        },
+        {
+          "shape": "circle",
+          "hp": 46
+        }, null,
+        {
+          "shape": "square",
+          "hp": 47
+        }]
+    },
+    {
+      "cells": [
+        {
+          "shape": "square",
+          "hp": 33
+        },
+        {
+          "special": "basket",
+          "shape": "circle",
+          "hp": 27,
+          "dir": -1
+        },
+        {
+          "shape": "hex",
+          "hp": 41
+        }, null,
+        {
+          "shape": "hex",
+          "hp": 41
+        },
+        {
+          "special": "basket",
+          "shape": "circle",
+          "hp": 27
+        },
+        {
+          "shape": "square",
+          "hp": 33
+        }]
+    },
+    {
+      "cells": [null,
+        {
+          "shape": "circle",
+          "hp": 30
+        }, null,
+        {
+          "shape": "square",
+          "hp": 50
+        }, null,
+        {
+          "shape": "circle",
+          "hp": 30
+        }, null]
+    },
+    {
+      "cells": [
+        {
+          "shape": "square",
+          "hp": 25,
+          "gold": true
+        },
+        {
+          "shape": "square",
+          "hp": 30
+        },
+        {
+          "shape": "hex",
+          "hp": 18
+        }, null,
+        {
+          "shape": "hex",
+          "hp": 18
+        },
+        {
+          "shape": "square",
+          "hp": 30
+        },
+        {
+          "shape": "square",
+          "hp": 31
+        }]
+    },
+    {
+      "cells": [null, null, null,
+        {
+          "shape": "circle",
+          "hp": 36
+        }, null, null, null]
+    },
+    {
+      "cells": [null,
+        {
+          "special": "firecracker",
+          "shape": "square",
+          "hp": 12
+        },
+        {
+          "shape": "tri-tl",
+          "hp": 20
+        }, null,
+        {
+          "shape": "tri-tr",
+          "hp": 20
+        },
+        {
+          "special": "firecracker",
+          "shape": "square",
+          "hp": 12
+        }, null]
+    },
+    {
+      "cells": [null, null, null,
+        {
+          "pickup": "pinwheel"
+        }, null, null, null]
+    }]
+}
