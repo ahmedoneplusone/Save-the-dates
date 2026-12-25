@@ -1,7 +1,7 @@
 name: Unity check (compile and tests)
 
 # Every push to a claude/ branch: Unity imports and compiles the whole project on GitHub and runs the EditMode tests.
-# No PC needed. Secrets, set once by the owner (Settings > Secrets and variables > Actions): UNITY_EMAIL, UNITY_PASSWORD.
+# No PC needed; the repo is public, so the minutes are free. Secrets, set once by the owner (Settings > Secrets and variables > Actions): UNITY_EMAIL, UNITY_PASSWORD.
 # The plain .NET run of the rules tests needs no Unity and no secrets, so it always gives an answer.
 
 on:
