@@ -115,7 +115,7 @@ namespace Alhaq.EditorTools
         {
             app.Ui.PopAll();
             app.Profile.weapon = w;
-            app.Play(LevelLibrary.Get(level), new PlayOptions(Progress.GearFor(app.Profile, level)) { sky = 1 + (int)sky });
+            app.Play(LevelLibrary.Get(level), new PlayOptions(Alhaq.Core.Progress.GearFor(app.Profile, level)) { sky = 1 + (int)sky });
         }
 
         static IEnumerator<int> Script(App app)
