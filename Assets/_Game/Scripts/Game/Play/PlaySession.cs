@@ -528,42 +528,31 @@ namespace Alhaq.Game.Play
 
         // ------------------------------------------------------------------ the win: the other kid runs in and they jump together
 
-        KidView _friend;                 // made the first time a level is won
+        // (drawn by the HUD as a KidPortrait, FriendX and FriendJump: a second KidView lost its head and hair in the pictures
+        // taken on GitHub)
         Profile _dressed;
-        bool _friendIn, _friendThere;
-        float _friendX;
+        float _friendFrom, _friendTo, _friendT = -1f;
+        const float FriendRun = 0.75f;
+
+        /// <summary>The middle of the kid who ran in to cheer (board units), or NaN while there is none.</summary>
+        public float FriendX => _friendT < 0f ? float.NaN : Mathf.Lerp(_friendFrom, _friendTo, Ease.OutQuad(Mathf.Clamp01(_friendT / FriendRun)));
+        /// <summary>How high that kid is off the ground: little hops on the run, then jumping.</summary>
+        public float FriendJump => _friendT < 0f ? 0f : _friendT < FriendRun ? Mathf.Abs(Mathf.Sin(_friendT * 14f)) * 5f : Mathf.Abs(Mathf.Sin((_friendT - FriendRun) * 7f)) * 14f;
 
         void CallFriend()
         {
             if (_dressed == null || WantsCatchRound) return;
-            if (_friend == null)
-            {
-                _friend = new KidView(_root, _rules) { Guest = true };
-                _friend.Behind(25);
-            }
             float me = _kid.BodyX;
             float side = _goat.X > 195f ? -1f : 1f;          // away from the goat, if there is room
             if (me + side * 84f < 34f || me + side * 84f > 356f) side = -side;
-            _friendX = me + side * 84f;
-            _friend.Dress(_dressed, _dressed.hero == Hero.Roya ? Hero.Hamoudi : Hero.Roya);
-            _friend.Begin(side < 0f ? -50f : 440f, Weapon.Ball);
-            _friend.Chase(_friendX + (_friend.X - _friend.BodyX), 420f);
-            _friendIn = true;
-            _friendThere = false;
+            _friendTo = me + side * 84f;
+            _friendFrom = side < 0f ? -60f : 450f;
+            _friendT = 0f;
         }
 
-        void HideFriend()
-        {
-            _friendIn = false;
-            _friend?.Hide();
-        }
+        void HideFriend() => _friendT = -1f;
 
-        void TickFriend(float dt)
-        {
-            if (!_friendIn) return;
-            if (!_friendThere && !_friend.Running) { _friendThere = true; _friend.Cheer(); }
-            _friend.Tick(dt, false);
-        }
+        void TickFriend(float dt) { if (_friendT >= 0f) _friendT += dt; }
 
         void EndFinale()
         {

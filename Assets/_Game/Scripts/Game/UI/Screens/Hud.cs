@@ -50,6 +50,27 @@ namespace Alhaq.Game.UI.Screens
         int _shownCoins = -1;
         readonly EdgeGlow _danger;
         readonly Label _dangerChip;
+        readonly KidPortrait _friend;
+        bool _friendShown;
+
+        void TickFriend(Alhaq.Game.Play.PlaySession s)
+        {
+            float x = s.FriendX;
+            bool on = !float.IsNaN(x);
+            if (on != _friendShown)
+            {
+                _friendShown = on;
+                _friend.style.display = on ? DisplayStyle.Flex : DisplayStyle.None;
+                if (on)
+                {
+                    var w = _app.Profile.Wearing(_app.Profile.IsRoya ? Hero.Hamoudi : Hero.Roya);
+                    _friend.Dress(w.thobe, w.head, w.glasses, w.hair);
+                }
+            }
+            if (!on) return;
+            _friend.style.left = x - _friend.Width * 0.5000f;
+            _friend.style.top = 722f - s.FriendJump - _friend.Height * 0.9406f;          // the feet on the ground line
+        }
         float _dangerK;
         readonly VisualElement _track;
         readonly Label _practice;
@@ -84,6 +105,11 @@ namespace Alhaq.Game.UI.Screens
             _root.style.position = Position.Absolute;
             _root.style.left = 0; _root.style.top = 0; _root.style.width = UiRoot.W; _root.style.height = UiRoot.H;
             app.Ui.Stage.Add(_root);
+            // the other kid, who runs in to cheer at a win: the size of the one who is playing, under everything else here
+            _friend = new KidPortrait(192f * Alhaq.Game.Play.KidView.KidScale);
+            _friend.style.position = Position.Absolute;
+            _friend.style.display = DisplayStyle.None;
+            _root.Add(_friend);
 
             // ---- top bar
             TopY = TopBarY();
@@ -628,6 +654,7 @@ namespace Alhaq.Game.UI.Screens
             if (wantHint != (_hintFinger != null && _hintFinger.style.display == DisplayStyle.Flex)) ShowAimHint(wantHint);
             if (!p.tutorialDone && loop.Phase == Phase.Flying) { p.tutorialDone = true; _app.Save(); }
             TickTips(p, s, loop);
+            TickFriend(s);
             var L = loop.Level;
             _level.text = LevelLibraryName(L);
             var (done, needed) = loop.GoalProgress;

@@ -364,14 +364,6 @@ namespace Alhaq.Game.Play
             SnapTo(launchX);
             HideGuide();
             Light();
-            _bubble.gameObject.SetActive(!Guest);
-        }
-
-        /// <summary>Behind the kid who is playing (the other one, running in to cheer).</summary>
-        public void Behind(int by)
-        {
-            // each part moves back by itself: inside a SortingGroup the head and the hair were not drawn (seen in the cloud pictures)
-            foreach (var r in _root.GetComponentsInChildren<Renderer>(true)) r.sortingOrder -= by;
         }
 
         public void Hide()
@@ -479,7 +471,7 @@ namespace Alhaq.Game.Play
         public void Idle() { _cheerT = _shockT = _exciteT = -1f; }
         public float X => _x;
         /// <summary>The middle of his body (board units), where he stands.</summary>
-        public float BodyX => Middle;
+        public float BodyX => Mathf.Clamp(_x - _footDX, 36, 354);
         /// <summary>The mouth of the مخباة or جعبة he wears (world), or zero with the football.</summary>
         public Vector3 BagWorld => _rig.BagWorld;
         /// <summary>A حصاة or arrow went back into his bag.</summary>
@@ -493,7 +485,7 @@ namespace Alhaq.Game.Play
         // ------------------------------------------------------------------ catching dates
 
         /// <summary>The middle of the thobe pouch (board units), wherever he is.</summary>
-        public float PouchX => Middle + PouchDX;
+        public float PouchX => Mathf.Clamp(_x - _footDX, 36, 354) + PouchDX;
         public bool Catching => _catching;
         public bool Running => !float.IsNaN(_chaseX);
 
@@ -745,7 +737,7 @@ namespace Alhaq.Game.Play
             Vector2 want = Vector2.zero;
             if (_lookAt.HasValue)
             {
-                var eyes = new Vector2(Middle, 610f);   // board units
+                var eyes = new Vector2(Mathf.Clamp(_x - _footDX, 36, 354), 610f);   // board units
                 Vector2 d = _lookAt.Value - eyes;
                 d.y = -d.y;                                                      // board y grows downwards
                 if (d.sqrMagnitude > 1f) want = d.normalized;
@@ -767,10 +759,6 @@ namespace Alhaq.Game.Play
 
         Color _pouchTint = Color.white;
 
-        /// <summary>The other kid, who only runs in to cheer: no ball count, and he may come from outside the frame.</summary>
-        public bool Guest;
-        float Middle => Guest ? _x - _footDX : Mathf.Clamp(_x - _footDX, 36, 354);
-
         /// <summary>The light of the hour on the kid (Lit): every part takes its colour, the outer ones its lit edge too.</summary>
         void Light()
         {
@@ -785,7 +773,7 @@ namespace Alhaq.Game.Play
         void Place(float lift)
         {
             // the ball waits at his right foot; near the walls he stays fully on screen
-            float body = Middle;
+            float body = Mathf.Clamp(_x - _footDX, 36, 354);
             _kid.localPosition = BoardSpace.ToWorld(body, 722 - lift, -0.2f);
             // the ball count by the ball at his foot; with a نبّاطة or bow on his left, by the مخباة at his hip (clear of the
             // جعبة on his back; on his other side near the wall)
