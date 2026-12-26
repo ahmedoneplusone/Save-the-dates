@@ -24,6 +24,9 @@ namespace Alhaq.Game.Play
             return m;
         }
 
+        /// <summary>The hour's colour, for what is drawn without these materials: the sleeves (lines) and the HUD's cheering kid.</summary>
+        public static Color Now { get; private set; } = Color.white;
+
         /// <summary>The colour over them, the edge's colour (its alpha: how strong) and where the light comes from (up is +y).</summary>
         public static void Set(Theme t)
         {
@@ -38,6 +41,7 @@ namespace Alhaq.Game.Play
                 default: light = Color.white; rim = new Color(1f, 0.97f, 0.85f, 0.35f); from = new Vector2(-0.6f, 1f); break;
             }
             from = from.normalized;
+            Now = light;
             foreach (var m in new[] { Edge, Plain })
             {
                 m.SetColor(Tint, light);

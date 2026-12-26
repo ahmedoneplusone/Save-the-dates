@@ -65,6 +65,7 @@ namespace Alhaq.Game.UI.Screens
                 {
                     var w = _app.Profile.Wearing(_app.Profile.IsRoya ? Hero.Hamoudi : Hero.Roya);
                     _friend.Dress(w.thobe, w.head, w.glasses, w.hair);
+                    _friend.Tint(Alhaq.Game.Play.Lit.Now);
                 }
             }
             if (!on) return;

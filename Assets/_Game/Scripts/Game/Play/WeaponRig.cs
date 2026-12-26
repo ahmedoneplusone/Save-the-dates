@@ -116,8 +116,21 @@ namespace Alhaq.Game.Play
         /// <summary>The thobe's cloth for the sleeves and its shade for their edge.</summary>
         public void SetCloth(Color cloth, Color shade)
         {
-            _sleeveR.startColor = _sleeveR.endColor = _sleeveL.startColor = _sleeveL.endColor = cloth;
-            _edgeR.startColor = _edgeR.endColor = _edgeL.startColor = _edgeL.endColor = shade;
+            _cloth = cloth;
+            _shade = shade;
+            Light();
+        }
+
+        Color _cloth = Color.white, _shade = Color.white;
+
+        /// <summary>The hour's light (Lit) on his arms, his hands and what he holds: they are drawn apart from his body.</summary>
+        public void Light()
+        {
+            Color l = Lit.Now;
+            _sleeveR.startColor = _sleeveR.endColor = _sleeveL.startColor = _sleeveL.endColor = _cloth * l;
+            _edgeR.startColor = _edgeR.endColor = _edgeL.startColor = _edgeL.endColor = _shade * l;
+            if (_on) _line.startColor = _line.endColor = _kit.line * l;
+            foreach (var sr in new[] { _handL, _handR, _piece, _patch, _nocked }) sr.sharedMaterial = Lit.Plain;
         }
 
         /// <summary>A new level: the نبّاطة or the bow (its look from السلاح) and the حصى style (the special shots keep their own looks).</summary>

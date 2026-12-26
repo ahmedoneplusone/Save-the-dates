@@ -252,7 +252,7 @@ namespace Alhaq.EditorTools
             foreach (var hero in new[] { Hero.Hamoudi, Hero.Roya })
             {
                 p.hero = hero;
-                Begin(app, 12, Theme.Day); yield return 75; app.Ui.PopAll(); app.Session.Paused = false; yield return 10;
+                Begin(app, 12, hero == Hero.Roya ? Theme.Night : Theme.Day); yield return 75; app.Ui.PopAll(); app.Session.Paused = false; yield return 10;
                 Block keep = null;
                 foreach (var b in app.Session.Loop.Board.Blocks)
                 {

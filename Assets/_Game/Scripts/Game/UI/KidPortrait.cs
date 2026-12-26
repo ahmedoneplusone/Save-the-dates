@@ -35,6 +35,9 @@ namespace Alhaq.Game.UI
             _layers[0].SendToBack();
         }
 
+        /// <summary>The hour's light over the whole picture (white: as drawn).</summary>
+        public void Tint(Color c) { foreach (var l in _layers) l.style.unityBackgroundImageTintColor = c; }
+
         public float Width => _w;
         public float Height => _w * CanvasH / CanvasW;
 

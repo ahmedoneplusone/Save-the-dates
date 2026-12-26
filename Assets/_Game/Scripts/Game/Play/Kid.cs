@@ -762,6 +762,7 @@ namespace Alhaq.Game.Play
         /// <summary>The light of the hour on the kid (Lit): every part takes its colour, the outer ones its lit edge too.</summary>
         void Light()
         {
+            _rig.Light();
             foreach (var sr in _kid.GetComponentsInChildren<SpriteRenderer>(true))
             {
                 string n = sr.name;
