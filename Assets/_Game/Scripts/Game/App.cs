@@ -735,7 +735,15 @@ namespace Alhaq.Game
             _map.Tick();
             _cloud?.Tick(_page != Page.Play);
             MaybeAskReminders();
+#if UNITY_EDITOR
+            EditorTick?.Invoke();
+#endif
         }
+
+#if UNITY_EDITOR
+        /// <summary>The picture script (Editor/Shots) runs off the game's own frames: in batch mode the editor's update may not tick.</summary>
+        public static System.Action EditorTick;
+#endif
 
         /// <summary>Android back (Escape in the editor): close the top card, pause the level, or step back a page.</summary>
         void HandleBack()

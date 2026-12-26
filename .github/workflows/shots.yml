@@ -37,7 +37,7 @@ jobs:
           key: Library-iOS-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
           restore-keys: Library-iOS-
       - name: Play the game and take the pictures
-        timeout-minutes: 45          # whatever it has by then is uploaded
+        timeout-minutes: 50          # whatever it has by then is uploaded
         continue-on-error: true      # no build comes out of this on purpose; the next step decides
         uses: game-ci/unity-builder@v6
         env:

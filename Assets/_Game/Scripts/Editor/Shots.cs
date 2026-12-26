@@ -27,7 +27,7 @@ namespace Alhaq.EditorTools
         static double _started;
         static RenderTexture _world, _ui;
         static Camera _cam;
-        static int _n;
+        static int _n, _ticks;
 
         public static void Run()
         {
@@ -35,8 +35,32 @@ namespace Alhaq.EditorTools
             EditorSceneManager.OpenScene(PrototypeSetup.ScenePath, OpenSceneMode.Single);
             _started = EditorApplication.timeSinceStartup;
             _script = null;
-            EditorApplication.update += Step;
+            SessionState.SetBool(Key, true);
+            EditorPrefs.SetInt("ApplicationIdleTime", 0);          // no waiting between frames
+            EditorPrefs.SetInt("InteractionMode", 1);
+            Hook();
             EditorApplication.EnterPlaymode();
+        }
+
+        const string Key = "Alhaq.Shots";
+
+        static void Hook()
+        {
+            EditorApplication.update -= Step; EditorApplication.update += Step;
+            App.EditorTick = Step;
+            EditorApplication.playModeStateChanged -= Changed; EditorApplication.playModeStateChanged += Changed;
+        }
+
+        static void Changed(PlayModeStateChange c) => Debug.Log("[Shots] " + c);
+
+        // in case the scripts are loaded again on the way into play mode
+        [InitializeOnLoadMethod]
+        static void Again()
+        {
+            if (!SessionState.GetBool(Key, false)) return;
+            Debug.Log("[Shots] scripts loaded again");
+            _started = EditorApplication.timeSinceStartup;
+            Hook();
         }
 
         static void Finish(int code)
@@ -50,6 +74,7 @@ namespace Alhaq.EditorTools
         {
             try
             {
+                if (_ticks++ % 600 == 0) Debug.Log("[Shots] tick " + _ticks + ", frame " + Time.frameCount + ", app " + (App.I != null));
                 if (EditorApplication.timeSinceStartup - _started > 2400) { Debug.LogError("[Shots] out of time"); Finish(_n > 0 ? 0 : 1); return; }
                 if (!EditorApplication.isPlaying || App.I == null || App.I.Session == null) return;
                 if (_script == null) { Setup(); _script = Script(App.I); }
