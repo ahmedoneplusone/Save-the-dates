@@ -97,14 +97,14 @@ namespace Alhaq.EditorTools
             PlayerSettings.colorSpace = ColorSpace.Linear;
             PlayerSettings.SetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.Android, "com.alhaq.savethedates");
             PlayerSettings.SetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.iOS, "com.alhaq.savethedates");
-            PlayerSettings.bundleVersion = "1.7.3";                 // 1.7.3: Arabic only, the new title card, level waves, light, animations
-            PlayerSettings.Android.bundleVersionCode = 19;          // raise with every upload (18: 1.7.2; 17: 1.7.1, the same number as the iOS build; 14: 1.7.0; 13: tips, the +1, the loader legs; 12: the top bar under the Dynamic Island, the head-wear tiles; 11: the weapon button, bows as their own weapon, the palm climbers; 10: one per hit, the special shots stock, the phone-test fixes; 9: the weapons update; 8: a 15-level first chapter and the unlock page, voice-only music, the three-dates icon, the phone-test fixes)
+            PlayerSettings.bundleVersion = "1.7.4";                 // 1.7.4: top bar for Dynamic Island phones, speed-up for one shot, new ready looks
+            PlayerSettings.Android.bundleVersionCode = 20;          // raise with every upload (18: 1.7.2; 17: 1.7.1, the same number as the iOS build; 14: 1.7.0; 13: tips, the +1, the loader legs; 12: the top bar under the Dynamic Island, the head-wear tiles; 11: the weapon button, bows as their own weapon, the palm climbers; 10: one per hit, the special shots stock, the phone-test fixes; 9: the weapons update; 8: a 15-level first chapter and the unlock page, voice-only music, the three-dates icon, the phone-test fixes)
             PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel26;
             // 64-bit only: Google Play requires it, 32-bit-only phones are rare, and it halves the IL2CPP build
             PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
             PlayerSettings.SetScriptingBackend(UnityEditor.Build.NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
             PlayerSettings.iOS.targetOSVersionString = "15.0";
-            PlayerSettings.iOS.buildNumber = "19";       // CFBundleVersion; raise it with every TestFlight upload (18: 1.7.2; 17: 1.7.1; 16: رؤيا's خذروف, in-order levels, shop fixes)
+            PlayerSettings.iOS.buildNumber = "20";       // CFBundleVersion; raise it with every TestFlight upload (18: 1.7.2; 17: 1.7.1; 16: رؤيا's خذروف, in-order levels, shop fixes)
             // Google Play: new apps and updates must target Android 16 (API 36) from 31 Aug 2026.
             PlayerSettings.Android.targetSdkVersion = (AndroidSdkVersions)36;
             // Unity 6 lets every plan turn the Unity splash off; the title screen is our splash.
