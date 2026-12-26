@@ -95,7 +95,7 @@ namespace Alhaq.Game.UI.Screens
 
             // the goal is what the player plays for: what is left of it, big, counting down, with its picture; the level small under it
             _goalBox = El.Box(null, _root);
-            El.Rect(_goalBox, BoxX, TopY - 2, BoxW, 47);
+            El.Rect(_goalBox, BoxX, TopY - 3, BoxW, 50);
             _goalBox.style.backgroundColor = Color.white;
             _goalBox.style.borderBottomWidth = 4;
             _goalBox.style.borderBottomColor = new Color(0.86f, 0.81f, 0.74f);
@@ -103,13 +103,13 @@ namespace Alhaq.Game.UI.Screens
             _goalBox.pickingMode = PickingMode.Ignore;
             _goalIcon = El.Img("blocks/full/ruby_square", _goalBox, 36, 36);
             El.Rect(_goalIcon, BoxW - 41, 3, 36, 36);
-            _goal = El.Text("", "h1", _goalBox, 21);
-            El.Rect(_goal, 4, 0, BoxW - 46, 26);
+            _goal = El.Text("", "h1", _goalBox, 20);
+            El.Rect(_goal, 4, 3, BoxW - 46, 26);
             _goal.style.color = new Color(0.76f, 0.18f, 0.27f);
             _goal.style.unityTextAlign = TextAnchor.MiddleCenter;
             _goal.style.whiteSpace = WhiteSpace.NoWrap;
             _level = El.Text("", "muted", _goalBox, 14);
-            El.Rect(_level, 4, 23, BoxW - 46, 18);
+            El.Rect(_level, 4, 25, BoxW - 46, 18);
             _level.style.unityTextAlign = TextAnchor.MiddleCenter;
 
             // a dark track with a white edge: the gold fill and the stars read on any sky (the old one was white on pale blue)
@@ -146,7 +146,7 @@ namespace Alhaq.Game.UI.Screens
             El.Tap(pause, () => app.Pause());
 
             // ---- danger: a red glow over the bottom rows when the dates are one row above the goat
-            _danger = new EdgeGlow(new Color(0.95f, 0.13f, 0.13f, 0.62f));
+            _danger = new EdgeGlow(new Color(0.95f, 0.13f, 0.13f, 0.4f));
             El.Rect(_danger, 0, 500, UiRoot.W, 230);
             _root.Add(_danger);
             _danger.style.display = DisplayStyle.None;

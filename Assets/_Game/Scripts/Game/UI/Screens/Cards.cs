@@ -1684,6 +1684,8 @@ namespace Alhaq.Game.UI.Screens
             grid.style.flexWrap = Wrap.Wrap;
             grid.style.justifyContent = Justify.Center;
             grid.style.width = 300;
+            grid.style.height = 288;                // three rows of boxes: never squeezed while the card finds its height
+            grid.style.flexShrink = 0;
             grid.style.marginTop = 10;
             // seven days in a row: a dot per day, the seventh a date coin (it pays a bonus)
             El.Text("افتح الهدية سبعة أيام ورا بعض", "muted", card, 14).style.marginTop = 8;

@@ -24,6 +24,7 @@ namespace Alhaq.EditorTools
         const int W = 585, H = 1266;
         static IEnumerator<int> _script;     // each step gives the frames to wait before the next one
         static int _wait, _seen = -1;
+        const int Idle = -1;                 // one frame of play that nobody looks at
         static double _started;
         static RenderTexture _world, _ui;
         static Camera _cam;
@@ -88,7 +89,7 @@ namespace Alhaq.EditorTools
                 _seen = Time.frameCount;
                 // the panel is drawn only for the frames around a picture: drawing is all the time there is here (no graphics card)
                 var root = App.I.Ui.Doc.rootVisualElement;
-                root.style.visibility = _wait <= 3 ? StyleKeyword.Null : new StyleEnum<Visibility>(Visibility.Hidden);
+                root.style.visibility = _wait >= 0 && _wait <= 3 ? StyleKeyword.Null : new StyleEnum<Visibility>(Visibility.Hidden);
                 if (_wait-- > 0) return;
                 if (!_script.MoveNext()) { Finish(0); return; }
                 _wait = _script.Current;
@@ -191,7 +192,7 @@ namespace Alhaq.EditorTools
             app.OpenAchievements(); yield return 40; Shot("achievements"); app.Ui.PopAll(); yield return 15;
             app.OpenMissions(); yield return 40; Shot("missions"); app.Ui.PopAll(); yield return 15;
             app.OpenLeague(); yield return 40; Shot("league"); app.Ui.PopAll(); yield return 15;
-            for (int page = 0; page < 4; page++) { app.OpenShop(page); yield return 45; Shot("shop_" + page); }
+            for (int page = 0; page < 3; page++) { app.OpenShop(page); yield return 45; Shot("shop_" + page); }
         }
 
         static IEnumerable<int> Maps(App app)
@@ -230,7 +231,7 @@ namespace Alhaq.EditorTools
             foreach (var b in app.Session.Loop.Board.Blocks) if (b.Solid) b.Hp = 1;
             yield return 5;
             app.Session.Fire(new Vec2(0.32, -1));
-            for (int i = 0; i < 40 && app.Session.Loop.Sim.Breaks == 0; i++) yield return 0;
+            for (int i = 0; i < 40 && app.Session.Loop.Sim.Breaks == 0; i++) yield return Idle;
             for (int i = 0; i < 9; i++) { yield return 1; Shot("break_" + i); }
             // the goat coming closer: the lowest dates one row lower each time
             for (int near = 4; near >= 1; near--)
@@ -263,9 +264,9 @@ namespace Alhaq.EditorTools
                 for (int tries = 0; tries < 6 && s.Loop.Phase != Phase.Won; tries++)
                 {
                     if (keep != null) s.Fire(new Vec2(keep.Centre.X - s.Loop.LaunchX, keep.Centre.Y - app.Rules.LaunchY));
-                    for (int i = 0; i < 240 && s.Loop.Phase == Phase.Flying && s.Loop.Sim.Breaks == 0; i++) yield return 0;
+                    for (int i = 0; i < 240 && s.Loop.Phase == Phase.Flying && s.Loop.Sim.Breaks == 0; i++) yield return Idle;
                     if (s.Loop.Sim.Breaks > 0) { yield return 2; Shot("last_1"); yield return 5; Shot("last_2"); }
-                    for (int i = 0; i < 400 && s.Loop.Phase == Phase.Flying; i++) yield return 0;
+                    for (int i = 0; i < 400 && s.Loop.Phase == Phase.Flying; i++) yield return Idle;
                 }
                 yield return 12; Shot("win_1");
                 yield return 18; Shot("win_2");

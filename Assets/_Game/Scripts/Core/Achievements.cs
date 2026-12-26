@@ -42,7 +42,7 @@ namespace Alhaq.Core
                               count = p => p.chests },
             new Achievement { id = "weekly_3", title = "بطل الأسبوع", help = "فز في تحدي الأسبوع ٣ أسابيع", target = 3, coins = 300,
                               count = p => p.weeklyWins },
-            new Achievement { id = "world_3stars", title = "نجوم منطقة كاملة", help = "ثلاث نجوم في كل مستويات منطقة وحدة", target = 25, coins = 500,
+            new Achievement { id = "world_3stars", title = "نجوم منطقة كاملة", help = "ثلاث نجوم في منطقة كاملة", target = 25, coins = 500,
                               count = BestWorldThreeStars },
             new Achievement { id = "bosses", title = "يوم الصرام", help = "اهزم أيام الصرام الخمسة", target = 5, coins = 500,
                               count = BossesBeaten },
