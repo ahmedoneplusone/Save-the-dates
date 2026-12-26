@@ -55,7 +55,6 @@ namespace Alhaq.Game
             Session.Praised += p => _hud.ShowPraise(p);
             Session.ComboReached += (tier, line) => _hud.OnCombo(tier, line);
             Session.KidSaid += line => _hud.ShowBubble(line, 1);
-            Session.GoatSaid += (line, x) => _hud.ShowGoatBubble(line, x);
             Session.CatchRound += (left, caught) => _hud.ShowCatchRound(left, caught);
             Session.ItemUsed += i => { if (i == Item.Slipper) _lent = false; _hud.OnItemUsed(i); };
             Session.DangerChanged += on => _hud.OnDanger(on);

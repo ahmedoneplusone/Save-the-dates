@@ -316,20 +316,6 @@ namespace Alhaq.Game.UI.Screens
             _bubbleText.style.color = new Color(0.24f, 0.24f, 0.33f);
             _bubble.style.opacity = 0;
             _bubble.pickingMode = PickingMode.Ignore;
-            // the goat's bubble (update 1.7): cream with a brown edge, over her head, so it never reads as the kid's
-            _goatBubble = El.Box(null, _root);
-            _goatBubble.style.position = Position.Absolute;
-            _goatBubble.style.backgroundColor = new Color(1f, 0.97f, 0.88f);
-            _goatBubble.style.paddingLeft = 12; _goatBubble.style.paddingRight = 12;
-            _goatBubble.style.height = 34;
-            _goatBubble.style.justifyContent = Justify.Center;
-            _goatBubble.style.borderTopLeftRadius = _goatBubble.style.borderTopRightRadius = _goatBubble.style.borderBottomLeftRadius = _goatBubble.style.borderBottomRightRadius = 17;
-            _goatBubble.style.borderBottomWidth = _goatBubble.style.borderTopWidth = _goatBubble.style.borderLeftWidth = _goatBubble.style.borderRightWidth = 2;
-            _goatBubble.style.borderBottomColor = _goatBubble.style.borderTopColor = _goatBubble.style.borderLeftColor = _goatBubble.style.borderRightColor = new Color(0.66f, 0.45f, 0.25f);
-            _goatBubbleText = El.Text("", "h3", _goatBubble, 16);
-            _goatBubbleText.style.color = new Color(0.45f, 0.28f, 0.12f);
-            _goatBubble.style.opacity = 0;
-            _goatBubble.pickingMode = PickingMode.Ignore;
             // «جولة اللقط» (update 1.7): the time left and the dates caught, over the board
             _roundBox = El.Box(null, _root);
             El.Rect(_roundBox, 75, 150, 240, 74);
@@ -513,8 +499,6 @@ namespace Alhaq.Game.UI.Screens
 
         VisualElement _windChip;
         Glyph _windArrow;
-        VisualElement _goatBubble;
-        Label _goatBubbleText;
 
         VisualElement _roundBox;
         Label _roundText, _roundCount;
@@ -531,21 +515,6 @@ namespace Alhaq.Game.UI.Screens
             _roundText.style.color = sec <= 3 ? new Color(0.94f, 0.24f, 0.33f) : new Color(0.45f, 0.28f, 0.12f);
             if (sec != _roundShownSec && sec <= 3) Anim.Stamp(_roundText, 0f);
             _roundShownSec = sec;
-        }
-
-        /// <summary>The goat teases (PlaySession.GoatSaid): her bubble over her head for a moment.</summary>
-        public void ShowGoatBubble(string text, float goatX)
-        {
-            _goatBubbleText.text = text;
-            float width = 24 + text.Length * 8f;
-            _goatBubble.style.left = Mathf.Clamp(goatX - width / 2f, 8, Mathf.Max(8, UiRoot.W - 8 - width));
-            _goatBubble.style.top = 588;
-            Anim.Run(1.7f, k =>
-            {
-                _goatBubble.style.opacity = k < 0.1f ? k / 0.1f : k > 0.8f ? (1f - k) / 0.2f : 1f;
-                Anim.Scale(_goatBubble, k < 0.15f ? Mathf.LerpUnclamped(0.5f, 1f, Anim.OutBack(k / 0.15f, 3f)) : 1f);
-                _goatBubble.style.translate = new Translate(0, -k * 8f);
-            }, () => _goatBubble.style.opacity = 0, 0f, _goatBubble);
         }
 
         /// <summary>A combo tier was crossed: bubble, a pump of the counter, and the big word for tier 3.</summary>

@@ -46,20 +46,16 @@ namespace Alhaq.Game.Play
         public event Action<string> KidSaid;             // win and lose lines
         /// <summary>This level's wind (Weather): +1 to the right, -1 to the left, 0 calm.</summary>
         public float Wind => _scenery.Wind;
-        public event Action<string, float> GoatSaid;     // the goat's teasing (update 1.7): her line and where she is (board x)
 
         // the goat's rivalry (update 1.7): she laughs at a turn that dropped nothing, jumps when the row nearest her is
         // cleared, and smacks her lips when the dates come close. Not every time, so she stays funny.
-        static readonly string[] GoatLaughs = { "ماااع! فاتتك", "ههههه ماع", "ولا وحدة؟ ماع!" };
-        static readonly string[] GoatStartled = { "ماع؟! وين راح؟", "يا ويلي! ماع", "ماااع!!" };
-        static readonly string[] GoatHungry = { "يمّي… قرّب التمر", "ماع ماع! جوعانة", "شوي بس وأوصله" };
         readonly System.Collections.Generic.HashSet<int> _nearRow = new System.Collections.Generic.HashSet<int>();
         int _goatQuiet;                                   // turns before she may tease again
         static readonly System.Random GoatRng = new System.Random();
 
-        void GoatLine(string[] set, string sound, float pitch)
+        // she has no words, only faces, moves and bleats (Ahmed, 26 December 2026)
+        void Bleat(string sound, float pitch)
         {
-            GoatSaid?.Invoke(set[GoatRng.Next(set.Length)], _goat.X);
             Sound.I?.Play(sound, 0.8f, pitch, 0.2f);
             _goatQuiet = 2;
         }
@@ -470,10 +466,10 @@ namespace Alhaq.Game.Play
             bool cleared = _nearRow.Count > 0;
             foreach (int id in _nearRow) { var b = Loop.Board.Find(id); if (b != null && b.Alive) { cleared = false; break; } }
             _nearRow.Clear();
-            if (cleared) { _goat.Startle(); GoatLine(GoatStartled, "goat_bleat_excited", 1.25f); return; }   // always: it is the player's win
+            if (cleared) { _goat.Startle(); Bleat("goat_bleat_excited", 1.25f); return; }   // always: it is the player's win
             if (_goatQuiet > 0) { _goatQuiet--; return; }
-            if (Loop.Sim.Breaks == 0 && GoatRng.NextDouble() < 0.7) { _goat.Gloat(); GoatLine(GoatLaughs, "goat_bleat_calm", 1.1f); return; }
-            if (!Danger && Loop.Board.LowestRow >= _rules.GoatRow - 1) GoatLine(GoatHungry, "goat_bleat_excited", 0.95f);
+            if (Loop.Sim.Breaks == 0 && GoatRng.NextDouble() < 0.7) { _goat.Gloat(); Bleat("goat_bleat_calm", 1.1f); return; }
+            if (!Danger && Loop.Board.LowestRow >= _rules.GoatRow - 1) Bleat("goat_bleat_excited", 0.95f);
         }
 
         // ------------------------------------------------------------------ the golden goat
@@ -910,7 +906,8 @@ namespace Alhaq.Game.Play
                         _kid.Kick();
                         if (UnityEngine.Random.value < 0.12f) Sound.I?.Play(KidLines.Pick(KidLines.Kick).clip, 0.95f);
                     }
-                    if (e.Ball % 2 == 0) Sound.I?.Play(Sling ? WeaponLooks.Get(WeaponLook).sound : "kick", 0.55f, UnityEngine.Random.Range(0.95f, 1.05f), 0.05f);
+                    if (Sling) { if (e.Ball % 2 == 0) Sound.I?.Play(WeaponLooks.Get(WeaponLook).sound, 0.55f, UnityEngine.Random.Range(0.95f, 1.05f), 0.05f); }
+                    else Sound.I?.Play("kick", 0.45f, UnityEngine.Random.Range(0.94f, 1.08f), 0.04f);          // every ball is heard leaving
                     break;
                 case SimEventType.Bounce:
                     _balls.OnBounce(e);
