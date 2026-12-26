@@ -96,10 +96,10 @@ namespace Alhaq.Core
         {
             switch (i)
             {
-                case Item.Shake: return Loc.T("يهزّ النخلة: الأرقام الصغيرة تنزل لك والتمر يرتفع صف");
-                case Item.Faz3a: return Loc.T("الجيران يمسكون السعف: ما ينزل التمر هالدور");
-                case Item.Slipper: return Loc.T("اختر تمرة والنعال يكسرها");
-                default: return Loc.T("اختر مكان والحبحبة تفقع ٣×٣");
+                case Item.Shake: return "يهزّ النخلة: الأرقام الصغيرة تنزل لك والتمر يرتفع صف";
+                case Item.Faz3a: return "الجيران يمسكون السعف: ما ينزل التمر هالدور";
+                case Item.Slipper: return "اختر تمرة والنعال يكسرها";
+                default: return "اختر مكان والحبحبة تفقع ٣×٣";
             }
         }
 
@@ -112,9 +112,9 @@ namespace Alhaq.Core
             bool ball = w == Weapon.Ball, bow = w == Weapon.Bow;
             switch (b)
             {
-                case Boost.Boots: return Loc.T(ball ? "كل كورة تضرب ضربتين" : bow ? "كل سهم يضرب ضربتين" : "كل حصاة تضرب ضربتين");
-                case Boost.Sunglasses: return Loc.T("الخط يوريك الارتداد الثاني");
-                default: return Loc.T(ball ? "+٣ كور من البداية" : bow ? "+٣ سهام من البداية" : "+٣ حصى من البداية");
+                case Boost.Boots: return (ball ? "كل كورة تضرب ضربتين" : bow ? "كل سهم يضرب ضربتين" : "كل حصاة تضرب ضربتين");
+                case Boost.Sunglasses: return "الخط يوريك الارتداد الثاني";
+                default: return (ball ? "+٣ كور من البداية" : bow ? "+٣ سهام من البداية" : "+٣ حصى من البداية");
             }
         }
 
@@ -122,12 +122,12 @@ namespace Alhaq.Core
         {
             switch (g)
             {
-                case Gear.Pebbles: return Loc.T("كل حصاة تنقص ١");
-                case Gear.Football: return Loc.T("كل ضربة تنقص ١");
-                case Gear.Twin: return Loc.T("تنقسم ثنتين أول ما تضرب");
-                case Gear.Ember: return Loc.T("كل تمرة تلمسها تنقص ١ زيادة آخر الدور");
-                case Gear.Top: return Loc.T("تدوّر عند أول تمرة تضربها: كل اللي حولها ينقص ١");
-                default: return Loc.T("تخترق أول تمرة تضربها");
+                case Gear.Pebbles: return "كل حصاة تنقص ١";
+                case Gear.Football: return "كل ضربة تنقص ١";
+                case Gear.Twin: return "تنقسم ثنتين أول ما تضرب";
+                case Gear.Ember: return "كل تمرة تلمسها تنقص ١ زيادة آخر الدور";
+                case Gear.Top: return "تدوّر عند أول تمرة تضربها: كل اللي حولها ينقص ١";
+                default: return "تخترق أول تمرة تضربها";
             }
         }
 

@@ -11,7 +11,7 @@ namespace Alhaq.Core
         public sealed class Dance
         {
             public int id;
-            public string name;     // Arabic; Loc.T gives the English
+            public string name;     
             public int stars;       // total stars that open it
         }
 

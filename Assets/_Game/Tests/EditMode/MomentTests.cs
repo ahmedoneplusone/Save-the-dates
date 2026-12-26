@@ -32,26 +32,5 @@ namespace Alhaq.Tests
             var back = Profile.FromJson(p.ToJson());
             Assert.AreEqual(p.momentWeek, back.momentWeek);
         }
-
-        [Test]
-        public void EveryMomentAndTipHasEnglish()
-        {
-            Loc.En = true;
-            try
-            {
-                foreach (var m in Moments.All)
-                {
-                    Assert.AreNotEqual(m.title, Loc.T(m.title), "title: " + m.title);
-                    Assert.AreNotEqual(m.line, Loc.T(m.line), "line: " + m.line);
-                }
-                foreach (var f in Folk.People)
-                {
-                    Assert.AreNotEqual(f.name, Loc.T(f.name));
-                    Assert.AreNotEqual(f.job, Loc.T(f.job));
-                    foreach (var t in f.tips) Assert.AreNotEqual(t, Loc.T(t), "tip: " + t);
-                }
-            }
-            finally { Loc.En = false; }
-        }
     }
 }

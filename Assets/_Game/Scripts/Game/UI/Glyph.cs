@@ -9,7 +9,7 @@ namespace Alhaq.Game.UI
     /// </summary>
     public sealed class Glyph : VisualElement
     {
-        public enum Kind { Close, Back, Lock, Check, Retry, Music, Sound, SoundOff, Vibrate, Play, Home, Next, Chest, Calendar, Fast, Language }
+        public enum Kind { Close, Back, Lock, Check, Retry, Music, Sound, SoundOff, Vibrate, Play, Home, Next, Chest, Calendar, Fast }
 
         Kind _kind;
         Color _color;
@@ -99,14 +99,6 @@ namespace Alhaq.Game.UI
                     break;
                 case Kind.Play:     // the play triangle points left in Arabic
                     p.BeginPath(); p.MoveTo(P(0.26f, -0.32f)); p.LineTo(P(-0.3f, 0f)); p.LineTo(P(0.26f, 0.32f)); p.ClosePath(); p.Fill();
-                    break;
-                case Kind.Language:
-                    // the universal language mark: the character 文 (a top dot and bar over a crossing 乂), like Google Translate
-                    p.lineWidth = s * 0.1f;
-                    Line(p, P(-0.02f, -0.46f), P(0.03f, -0.34f));      // the top dot (亠)
-                    Line(p, P(-0.3f, -0.2f), P(0.3f, -0.2f));          // the bar under it
-                    p.BeginPath(); p.MoveTo(P(0.1f, -0.2f)); p.LineTo(P(-0.32f, 0.44f)); p.Stroke();   // the left-falling stroke 丿
-                    p.BeginPath(); p.MoveTo(P(-0.14f, -0.02f)); p.LineTo(P(0.32f, 0.44f)); p.Stroke(); // the right-falling stroke ㇏
                     break;
                 case Kind.Fast:     // two play triangles, pointing left like Play
                     p.BeginPath(); p.MoveTo(P(0.04f, -0.28f)); p.LineTo(P(-0.4f, 0f)); p.LineTo(P(0.04f, 0.28f)); p.ClosePath(); p.Fill();

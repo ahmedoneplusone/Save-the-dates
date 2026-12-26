@@ -58,6 +58,17 @@ namespace Alhaq.Core
         public bool endless;                   // «بلا نهاية»: a new row every turn, no goal but lasting (Endless); never in a file
         public List<CellData> cells = new List<CellData>();
 
+        /// <summary>
+        /// The hard levels, marked «صعب» on the map and the level card: the 10th, 15th and 20th of every region after the
+        /// first. The next one is always an easy one (Tools/LevelLab, "waves").
+        /// </summary>
+        public static bool IsHard(int levelId)
+        {
+            if (levelId <= Chapters.Last(1) || levelId > Chapters.Levels || Chapters.IsBoss(levelId)) return false;
+            int k = Chapters.Local(levelId);
+            return k == 10 || k == 15 || k == 20;
+        }
+
         /// <summary>Short and unique, so each sample gets its own row in the Test Runner.</summary>
         public override string ToString() => "Level" + id;
 

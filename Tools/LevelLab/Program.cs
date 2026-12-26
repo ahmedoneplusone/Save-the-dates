@@ -10,7 +10,7 @@ namespace Alhaq.LevelLab
 {
     /// <summary>
     /// Generates and tunes the levels with the automatic tester, then writes them as level files into
-    /// Assets/_Game/Resources/Levels so the game loads them. Usage: all | world N | level ID... | test ID [plays]
+    /// Assets/_Game/Resources/Levels so the game loads them. Usage: all | world N | level ID... | test ID [plays] | waves [game level...]
     /// </summary>
     public static class Program
     {
@@ -107,6 +107,8 @@ namespace Alhaq.LevelLab
                 Console.WriteLine($"done {count} weekly levels in {sw.Elapsed.TotalMinutes:0.0} min");
                 return 0;
             }
+
+            if (mode == "waves") return Waves.Run(outDir, _root, args.Skip(1).Select(int.Parse).ToArray());
 
             int[] ids;
             bool careful = mode == "retune";

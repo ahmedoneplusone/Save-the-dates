@@ -43,11 +43,11 @@ namespace Alhaq.Core
         {
             switch (p)
             {
-                case Praise.Good: return Loc.T("ممتاز!");
-                case Praise.Bounces: return Loc.T("ارتدادات!");
-                case Praise.Legend: return Loc.T("أسطورة!");
+                case Praise.Good: return "ممتاز!";
+                case Praise.Bounces: return "ارتدادات!";
+                case Praise.Legend: return "أسطورة!";
                 // «بطل» is a boy's word: رؤيا gets the feminine one (update 1.7)
-                case Praise.Hero: return Loc.T(HeroPlaying.Roya ? "بطلة الحارة!" : "بطل الحارة!");
+                case Praise.Hero: return (HeroPlaying.Roya ? "بطلة الحارة!" : "بطل الحارة!");
                 default: return "";
             }
         }

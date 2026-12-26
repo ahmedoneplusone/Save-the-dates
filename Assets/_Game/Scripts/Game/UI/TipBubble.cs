@@ -84,8 +84,8 @@ namespace Alhaq.Game.UI
             if (_tip != null) Hide(false);
             _tip = tip;
             _shownAt = Time.unscaledTime;
-            _title.text = Loc.T(tip.title);
-            _text.text = Loc.T(tip.text);
+            _title.text = tip.title;
+            _text.text = tip.text;
             _tailUp.style.display = _tailDown.style.display = DisplayStyle.None;
             if (target is Rect r)
             {

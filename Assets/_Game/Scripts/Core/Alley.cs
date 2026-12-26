@@ -14,7 +14,7 @@ namespace Alhaq.Core
             public int bit;          // its place in Profile.alleyBuilt
             public string id;
             public string sprite;     // under Art/town
-            public string name;       // Arabic; Loc.T gives the English
+            public string name;       
             public int price;         // dates
             public float x, y, h;     // in the 320 x 196 alley scene: the foot point (x,y) and the drawn height h
         }

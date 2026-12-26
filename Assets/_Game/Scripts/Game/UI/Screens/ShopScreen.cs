@@ -30,12 +30,10 @@ namespace Alhaq.Game.UI.Screens
         Look _trying;            // a piece on the mirror (or the السلاح stage) that is not bought yet
         Outfit _tryingOutfit;
         int _pageShown;
-        static readonly string[] ShelfEn = { "Thobes", "Headwear", "Glasses", "Hair", "Balls", "Slingshots", "Stones", "Bows" };   // the shelves' names in English (Looks.ShelfNames)
         static readonly Shelf[] LookShelves = { Shelf.Thobe, Shelf.Head, Shelf.Glasses, Shelf.Hair };
         static readonly Shelf[] ArmsShelves = { Shelf.Weapon, Shelf.Bow, Shelf.Ammo, Shelf.Ball };   // right to left: the نبّاطات, the bows, the حصى both of them shoot, the balls
-        static readonly string[] ShelfEnRoya = { "Dresses", "Head", "Glasses", "Hair", "Balls", "Slingshots", "Stones", "Bows" };
         Hero Kid => _app.Profile.hero;
-        string ShelfName(Shelf s) => Loc.En ? (Kid == Hero.Roya ? ShelfEnRoya : ShelfEn)[(int)s] : Looks.ShelfName(s, Kid);
+        string ShelfName(Shelf s) => Looks.ShelfName(s, Kid);
         readonly Label[] _shelfLabels = new Label[4], _armsLabels = new Label[4];
         readonly VisualElement[] _kidTags = new VisualElement[2];
 
@@ -94,7 +92,7 @@ namespace Alhaq.Game.UI.Screens
             El.Rect(arrow, 12, 12, 20, 20);
             back.Add(arrow);
             El.Tap(back, () => app.ShowMap(), "panel_close");
-            var title = El.Text(Loc.T("المتجر"), "h1", _page, 28);
+            var title = El.Text("المتجر", "h1", _page, 28);
             El.Rect(title, 130, 44, 190, 44);
             title.style.unityTextAlign = TextAnchor.MiddleRight;
             var (pill, amount) = El.CoinsPill(_page, false);
@@ -102,7 +100,7 @@ namespace Alhaq.Game.UI.Screens
             _coins = amount;
 
             // page tabs, right to left: محل الشكل, السلاح, العدّة (page 0, 2, 1: the map opens pages 0 and 1)
-            string[] pages = { Loc.T("محل الشكل"), Loc.T("العدّة"), Loc.T("السلاح") };
+            string[] pages = { "محل الشكل", "العدّة", "السلاح" };
             int[] slot = { 0, 2, 1 };
             for (int i = 0; i < 3; i++)
             {
@@ -136,7 +134,7 @@ namespace Alhaq.Game.UI.Screens
             _mirrorBall.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Contain);
             // who to dress and play as: two name tags hung beside the mirror, حمودي and رؤيا (update 1.7); the one picked is
             // white and tilted out, the other faded
-            string[] names = { Loc.T("حمودي"), Loc.T("رؤيا") };
+            string[] names = { "حمودي", "رؤيا" };
             for (int h = 0; h < 2; h++)
             {
                 var tag = El.Box(null, _looksPage);
@@ -162,7 +160,7 @@ namespace Alhaq.Game.UI.Screens
             dance.style.borderBottomWidth = 3;
             dance.style.borderBottomColor = new Color(0.93f, 0.74f, 0.33f);
             Round(dance, 12);
-            var danceName = El.Text(Loc.T("رقصة الفوز"), "h3", dance, 14);
+            var danceName = El.Text("رقصة الفوز", "h3", dance, 14);
             El.Rect(danceName, 0, 0, 86, 48);
             danceName.style.unityTextAlign = TextAnchor.MiddleCenter;
             danceName.style.whiteSpace = WhiteSpace.Normal;
@@ -189,7 +187,7 @@ namespace Alhaq.Game.UI.Screens
             }
             _outfitTab = El.Box("tab", _looksPage);
             El.Rect(_outfitTab, 306 - 4 * 75, 348, 72, 52);
-            El.Text(Loc.T("جاهزة"), "muted", _outfitTab, 12);
+            El.Text("جاهزة", "muted", _outfitTab, 12);
             El.Tap(_outfitTab, () => { _outfitsMode = true; _trying = null; _tryingOutfit = null; Refresh(); });
             var scroll = new ScrollView(ScrollViewMode.Vertical);
             El.Rect(scroll, 8, 406, 374, 0);
@@ -299,7 +297,7 @@ namespace Alhaq.Game.UI.Screens
             b.style.flexShrink = 0;
             b.Clear();
             // two short lines, so the label never runs past the button on a narrow phone
-            var l = El.Text(Loc.T("جرّبها بمرحلة"), "btn-label", b, 14);
+            var l = El.Text("جرّبها بمرحلة", "btn-label", b, 14);
             l.style.width = TryW;
             l.style.unityTextAlign = TextAnchor.MiddleCenter;
             l.style.whiteSpace = WhiteSpace.Normal;
@@ -410,13 +408,13 @@ namespace Alhaq.Game.UI.Screens
             if (_tryingOutfit != null)
             {
                 int cost = Looks.MissingPrice(p, _tryingOutfit);
-                _pieceName.text = Loc.T(_tryingOutfit.name);
-                SetBuy(cost > 0 ? Loc.T("اشترِ") : Loc.T("البس"), cost, cost <= p.coins);
+                _pieceName.text = _tryingOutfit.name;
+                SetBuy(cost > 0 ? "اشترِ" : "البس", cost, cost <= p.coins);
             }
             else if (_trying != null)
             {
-                _pieceName.text = Loc.T(_trying.name);
-                SetBuy(Loc.T("اشترِ"), _trying.price, _trying.price <= p.coins);
+                _pieceName.text = _trying.name;
+                SetBuy("اشترِ", _trying.price, _trying.price <= p.coins);
             }
             else if (_outfitsMode)
             {
@@ -426,7 +424,7 @@ namespace Alhaq.Game.UI.Screens
             else
             {
                 var current = Looks.Find(p.Equipped(_shelf));
-                _pieceName.text = current != null ? Loc.T(current.name) : "";
+                _pieceName.text = current != null ? current.name : "";
                 _buy.style.display = DisplayStyle.None;
             }
             bool showTry = _trying != null && _tryingOutfit == null;
@@ -496,7 +494,7 @@ namespace Alhaq.Game.UI.Screens
                 img.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Contain);
             }
             El.Text(look.name, "body", t, 14);
-            if (owned) El.Text(Loc.T("معك"), "owned-chip", t);
+            if (owned) El.Text("معك", "owned-chip", t);
             else
             {
                 var pr = El.Box("price", t);
@@ -542,7 +540,7 @@ namespace Alhaq.Game.UI.Screens
             }
             El.Text(o.name, "body", t, 13);
             int cost = Looks.MissingPrice(p, o);
-            if (cost == 0) El.Text(Loc.T("معك"), "owned-chip", t);
+            if (cost == 0) El.Text("معك", "owned-chip", t);
             else
             {
                 var pr = El.Box("price", t);
@@ -556,7 +554,7 @@ namespace Alhaq.Game.UI.Screens
         void Short(int price, VisualElement button)
         {
             int missing = price - _app.Profile.coins;
-            _app.Ui.Toast(missing > 0 ? Loc.Pick("ناقصك ", "You need ") + Ar.Num(missing) + Loc.Pick(" من التمر", " more dates") : Loc.T("ما عندك تمر كافي"));
+            _app.Ui.Toast(missing > 0 ? "ناقصك " + Ar.Num(missing) + " من التمر" : "ما عندك تمر كافي");
             Anim.Shake(button);
         }
 
@@ -611,25 +609,25 @@ namespace Alhaq.Game.UI.Screens
             {
                 SetStage(_armsWeapon, Looks.WeaponIcon(weapon));
                 SetStage(_armsBag, WeaponLooks.Get(weapon).worn);
-                _armsNote.text = bow ? Loc.T("مع جعبتها: السهام ترجع لها لحالها") : Loc.T("مع مخباتها: الحصى يرجع لها");
+                _armsNote.text = bow ? "مع جعبتها: السهام ترجع لها لحالها" : "مع مخباتها: الحصى يرجع لها";
             }
             else if (_armsShelf == Shelf.Ammo)
             {
                 var a = WeaponLooks.GetAmmo(ammo);
                 SetStage(_armsStrip, "ammo/strip_" + ammo.Substring(3));
                 SetStage(_armsArrow, a.arrow);              // what this حصى turns into with a bow
-                _armsNote.text = Loc.T("بالقوس تصير سهام بنفس الشكل");
+                _armsNote.text = "بالقوس تصير سهام بنفس الشكل";
             }
             else SetStage(_armsStrip, "ammo/ballstrip_" + (ball.StartsWith("ball_") ? ball.Substring(5) : "classic"));
             if (_trying != null)
             {
-                _armsName.text = Loc.T(_trying.name);
-                SetBuy(_armsBuy, Loc.T("اشترِ"), _trying.price, _trying.price <= p.coins);
+                _armsName.text = _trying.name;
+                SetBuy(_armsBuy, "اشترِ", _trying.price, _trying.price <= p.coins);
             }
             else
             {
                 var current = Looks.Find(p.Equipped(_armsShelf));
-                _armsName.text = current != null ? Loc.T(current.name) : "";
+                _armsName.text = current != null ? current.name : "";
                 _armsBuy.style.display = DisplayStyle.None;
             }
             _tryArms.style.display = _trying != null ? DisplayStyle.Flex : DisplayStyle.None;
@@ -665,29 +663,29 @@ namespace Alhaq.Game.UI.Screens
             }
             var scroll = _gearList;
             scroll.Clear();
-            Header(scroll, Loc.T("الأغراض"), Loc.T("تستخدمها مرة وحدة وسط المستوى"));
+            Header(scroll, "الأغراض", "تستخدمها مرة وحدة وسط المستوى");
             for (int i = 0; i < 4; i++)
             {
                 var item = (Item)i;
                 Row(scroll, El.ItemSprite(item), Progress.ItemNames[i], Progress.ItemHelp(item), p.items[i], Progress.Price(item),
-                    Progress.ItemOpen(p, item), Loc.T("يفتح في ") + Ar.Level(Progress.IntroLevel(item)), () => Progress.Buy(p, item));
+                    Progress.ItemOpen(p, item), "يفتح في " + Ar.Level(Progress.IntroLevel(item)), () => Progress.Buy(p, item));
             }
-            Header(scroll, Loc.T("المقوّيات"), Loc.T("تختارها قبل المستوى وتشتغل طول المستوى"));
+            Header(scroll, "المقوّيات", "تختارها قبل المستوى وتشتغل طول المستوى");
             for (int i = 0; i < 3; i++)
             {
                 var boost = (Boost)i;
                 Row(scroll, El.BoostSprite(boost, p), Progress.BoostName(boost, p), Progress.BoostHelp(boost, p), p.boosts[i], Progress.Price(boost),
-                    Progress.BoostOpen(p, boost), Loc.T("يفتح في ") + Ar.Level(Progress.IntroLevel(boost)), () => Progress.Buy(p, boost));
+                    Progress.BoostOpen(p, boost), "يفتح في " + Ar.Level(Progress.IntroLevel(boost)), () => Progress.Buy(p, boost));
             }
             // the special shots: each opens after a boss, then a level played with one uses one
-            Header(scroll, Loc.T("الذخيرة الخاصة"), Loc.T("تختارها من بطاقة المستوى، وكل مستوى ياخذ وحدة"));
+            Header(scroll, "الذخيرة الخاصة", "تختارها من بطاقة المستوى، وكل مستوى ياخذ وحدة");
             foreach (var g in Progress.Specials)
             {
                 var shot = g;
                 Row(scroll, El.ShotSprite(shot, p.weapon, p), Progress.GearName(shot, p.weapon), Progress.GearHelp(shot), Progress.SpecialsLeft(p, shot),
-                    Progress.Price(shot), Progress.GearOpen(p, shot), Loc.T("تفتح في ") + Ar.Level(GearRules.UnlockLevel(shot)), () => Progress.Buy(p, shot));
+                    Progress.Price(shot), Progress.GearOpen(p, shot), "تفتح في " + Ar.Level(GearRules.UnlockLevel(shot)), () => Progress.Buy(p, shot));
             }
-            var note = El.Text(Loc.T("كل شي بالتمر اللي تلقطه وأنت تلعب، وما فيه شراء بفلوس"), "muted", null, 12);
+            var note = El.Text("كل شي بالتمر اللي تلقطه وأنت تلعب، وما فيه شراء بفلوس", "muted", null, 12);
             note.style.marginTop = 14;
             note.style.marginBottom = 40;
             scroll.Add(note);

@@ -39,7 +39,7 @@ namespace Alhaq.Game.UI
 
         public static Label Text(string text, string cls = null, VisualElement parent = null, float size = 0)
         {
-            var l = new Label(Alhaq.Core.Loc.T(text));     // in the game's current language
+            var l = new Label(text);     // in the game's current language
             if (cls != null) foreach (var c in cls.Split(' ')) l.AddToClassList(c);
             if (size > 0) l.style.fontSize = size;
             l.pickingMode = PickingMode.Ignore;
@@ -112,7 +112,7 @@ namespace Alhaq.Game.UI
         public static void SetButtonLabel(VisualElement b, string label)
         {
             var l = b.Q<Label>(className: "btn-label");
-            if (l != null) l.text = Alhaq.Core.Loc.T(label);
+            if (l != null) l.text = label;
         }
 
         /// <summary>The coins pill: red date, the amount in Arabic digits, optional teal plus.</summary>

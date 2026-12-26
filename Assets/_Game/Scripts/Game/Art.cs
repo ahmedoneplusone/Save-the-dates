@@ -379,7 +379,7 @@ namespace Alhaq.Game
             tm.alignment = TextAlignment.Center;
             tm.fontStyle = FontStyle.Normal;
             tm.color = color;
-            tm.text = Alhaq.Core.Loc.T(text);
+            tm.text = text;
             var mr = go.GetComponent<MeshRenderer>();
             mr.sharedMaterial = Font.material;
             mr.sortingOrder = order;

@@ -69,11 +69,11 @@ namespace Alhaq.Game
             var v = Get(blockId);
             if (v == null) return;
             v.OnCollect();
-            if (v.Kind == PieceKind.Football) _effects.Add(Effect.Float(_root, v.Root.transform.localPosition, Loc.T("+١"), Art.Hex("#3C3D55")));
+            if (v.Kind == PieceKind.Football) _effects.Add(Effect.Float(_root, v.Root.transform.localPosition, "+١", Art.Hex("#3C3D55")));
             if (v.Kind == PieceKind.Coffee && !v.FloatedThisTurn)
             {
                 v.FloatedThisTurn = true;                     // one "x2" per cup per turn, however many balls go through
-                _effects.Add(Effect.Float(_root, v.Root.transform.localPosition, Loc.T("٢×"), Art.Hex("#8A5A2B")));
+                _effects.Add(Effect.Float(_root, v.Root.transform.localPosition, "٢×", Art.Hex("#8A5A2B")));
             }
         }
 
@@ -342,7 +342,7 @@ namespace Alhaq.Game
                             }
                             var tagPlate = Art.SpriteObj("Tag", _body, Art.Pill(20, 13), Art.Hex("#24B47E"), 25);
                             tagPlate.transform.localPosition = U(12, -12);
-                            var tagText = Art.Label("TagText", _body, Loc.T("+١"), 8.5f * BoardSpace.Scale, Color.white, 26);
+                            var tagText = Art.Label("TagText", _body, "+١", 8.5f * BoardSpace.Scale, Color.white, 26);
                             tagText.transform.localPosition = U(12, -11.4f);
                             break;
                         }
@@ -351,7 +351,7 @@ namespace Alhaq.Game
                             cup.transform.localPosition = U(0, 1);
                             var coffee = Art.SpriteObj("Coffee", _body, Art.CupCoffee(), Art.Hex("#C8A15A"), 22);
                             coffee.transform.localPosition = U(0, 1);
-                            Tag(_body, Loc.T("٢×"), Art.Hex("#8A5A2B"), U(11, -11));
+                            Tag(_body, "٢×", Art.Hex("#8A5A2B"), U(11, -11));
                             break;
                         case PieceKind.Door:
                         {

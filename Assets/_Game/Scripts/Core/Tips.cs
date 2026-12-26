@@ -5,7 +5,7 @@ namespace Alhaq.Core
     /// <summary>What a tip points at on the play screen.</summary>
     public enum TipTarget { None, Block, Goat, LevelPill, StarBar, SpeedButton }
 
-    /// <summary>One tip: a title and a line or two (Arabic; Loc gives the English), and when it shows.</summary>
+    /// <summary>One tip: a title and a line or two, and when it shows.</summary>
     public sealed class Tip
     {
         public string id;                // kept in Profile.tips once it has been read
@@ -53,9 +53,9 @@ namespace Alhaq.Core
             // ---- a new kind of goal: pointing at the level pill, where its count is
             new Tip { id = "goal_break", goal = GoalType.BreakCount, level = 4, target = TipTarget.LevelPill,
                 title = "الهدف", text = "مو لازم تطيّح كل التمر: اكسر العدد اللي هنا وتفوز" },
-            new Tip { id = "goal_gold", goal = GoalType.CollectGold, level = 50, target = TipTarget.LevelPill,
+            new Tip { id = "goal_gold", goal = GoalType.CollectGold, level = 19, target = TipTarget.LevelPill,
                 title = "الهدف", text = "طيّح التمر الذهبي بالعدد اللي هنا وتفوز" },
-            new Tip { id = "goal_survive", goal = GoalType.SurviveTurns, level = 69, target = TipTarget.LevelPill,
+            new Tip { id = "goal_survive", goal = GoalType.SurviveTurns, level = 28, target = TipTarget.LevelPill,
                 title = "الهدف", text = "خلّ العنز جوعانة هالعدد من الأدوار وتفوز" },
 
             // ---- the region bosses' moves (update 1.7): on the boss level itself

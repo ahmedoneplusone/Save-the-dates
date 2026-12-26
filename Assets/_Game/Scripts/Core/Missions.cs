@@ -14,7 +14,7 @@ namespace Alhaq.Core
         public bool claimed;
         public bool Done => progress >= target;
 
-        /// <summary>The line on the card, in Arabic with {0} for the count (Loc gives the English).</summary>
+        /// <summary>The line on the card, in Arabic with {0} for the count.</summary>
         public string Text => Missions.Text(kind, target);
     }
 

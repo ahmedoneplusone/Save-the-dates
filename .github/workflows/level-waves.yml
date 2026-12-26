@@ -1,0 +1,20 @@
+name: Level waves
+# one-off: reshapes the level files (Tools/LevelLab waves) on several machines at once
+on: { push: { branches: [claude/level-waves] } }
+jobs:
+  waves:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        ids: ["1 16 31 46 61 76 91 106", "2 17 32 47 62 77 92 107", "3 18 33 48 63 78 93 108", "4 19 34 49 64 79 94 109", "5 20 35 50 65 80 95 110", "6 21 36 51 66 81 96 111", "7 22 37 52 67 82 97 112", "8 23 38 53 68 83 98 113", "9 24 39 54 69 84 99 114", "10 25 40 55 70 85 100 115", "11 26 41 56 71 86 101 116", "12 27 42 57 72 87 102", "13 28 43 58 73 88 103", "14 29 44 59 74 89 104", "15 30 45 60 75 90 105"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: 8.0.x }
+      - run: |
+          dotnet build -c Release Tools/LevelLab -nologo
+          dotnet Tools/LevelLab/bin/Release/net8.0/LevelLab.dll waves ${{ matrix.ids }} | tee out.csv
+          mkdir up && cp out.csv up/out-${{ strategy.job-index }}.csv && cp $(git diff --name-only Assets/_Game/Resources/Levels) up/
+      - uses: actions/upload-artifact@v4
+        with: { name: "w-${{ strategy.job-index }}", path: up }

@@ -12,7 +12,7 @@ namespace Alhaq.Core
         {
             public string id;         // the sprite under Art/town or Art/goat, and the key
             public string sprite;
-            public string name;        // Arabic; Loc.T gives the English
+            public string name;        
             public string job;
             public string[] tips;      // things they say / bits of advice, one shown at a time
         }

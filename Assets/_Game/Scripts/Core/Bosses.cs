@@ -35,7 +35,7 @@ namespace Alhaq.Core
         /// <summary>The column the towers guard on a turn: it walks across the board, three columns a turn.</summary>
         public static int TowerColumn(int turn, int columns) => (turn * 3 + 1) % columns;
 
-        /// <summary>The boss's name for the move, for its tip and the level card (Arabic; Loc gives the English).</summary>
+        /// <summary>The boss's name for the move, for its tip and the level card.</summary>
         public static string Name(BossMove m)
         {
             switch (m)

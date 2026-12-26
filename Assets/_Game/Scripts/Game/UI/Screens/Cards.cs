@@ -42,11 +42,11 @@ namespace Alhaq.Game.UI.Screens
             bool pickWeapon = GearRules.ForLevel(L.id) != Gear.Pebbles && p.footballScene;     // the نبّاطة or the football, from level 4
             float h = 420 + (hasBest ? 32 : 0) + 60 + (replay ? 112 : 0) + (pickWeapon ? 50 : 0)
                       + (weekly ? 44 + 25 * boardRows + (p.lastWeekBest > 0 ? 20 : 0) : 0);
-            card = El.Card(ui, weekly ? Loc.T("تحدي الأسبوع") : daily ? Loc.T("تحدي اليوم") : Ar.Level(L.id), 340, h, () => ui.Pop(card));
+            card = El.Card(ui, weekly ? "تحدي الأسبوع" : daily ? "تحدي اليوم" : Ar.Level(L.id), 340, h, () => ui.Pop(card));
             int daysLeft = Progress.WeekDaysLeft(now);
-            string sub = weekly ? Loc.T("مستوى طويل يتجدد كل أسبوع، ") + (daysLeft <= 1 ? Loc.T("اليوم آخر يوم") : Loc.T("باقي ") + DaysLeft(daysLeft))
-                       : daily ? Loc.T("مستوى أطول، والجائزة سلة")
-                       : Ar.World(L.world) + (L.boss ? Loc.T("، يوم الصرام") : "");
+            string sub = weekly ? "مستوى طويل يتجدد كل أسبوع، " + (daysLeft <= 1 ? "اليوم آخر يوم" : "باقي " + DaysLeft(daysLeft))
+                       : daily ? "مستوى أطول، والجائزة سلة"
+                       : Ar.World(L.world) + (L.boss ? "، يوم الصرام" : "");
             El.Text(sub, "muted", card, 14);
 
             var goal = El.Box(null, card);
@@ -69,7 +69,7 @@ namespace Alhaq.Game.UI.Screens
                 best.style.flexDirection = FlexDirection.RowReverse;
                 best.style.alignItems = Align.Center;
                 best.style.marginTop = 8;
-                El.Text(Loc.T("أفضل نتيجة: ") + Ar.Num(p.best[L.id]), "muted", best, 14);
+                El.Text("أفضل نتيجة: " + Ar.Num(p.best[L.id]), "muted", best, 14);
                 var stars = El.Stars(p.stars[L.id], 20, best);
                 stars.style.marginRight = 8;
             }
@@ -87,7 +87,7 @@ namespace Alhaq.Game.UI.Screens
                 {
                     if (boostSlots[i] == null) continue;
                     El.SetImg(boostSlots[i].Q("icon"), El.BoostSprite((Boost)i, Wpn()), 40, 40);
-                    boostSlots[i].Q<Label>().text = Loc.T(Progress.BoostName((Boost)i, Wpn()));
+                    boostSlots[i].Q<Label>().text = Progress.BoostName((Boost)i, Wpn());
                 }
             }
             // from level 4: the weapon (one button: نبّاطة, bow, football) and beside it the special shot; every hit takes 1
@@ -109,7 +109,7 @@ namespace Alhaq.Game.UI.Screens
                 int k = i;
                 El.Tap(slot, () =>
                 {
-                    if (!Progress.BoostOpen(p, boost)) { ui.Toast(Loc.T(Progress.BoostName(boost, Wpn())) + Loc.T(" يفتح في ") + Ar.Level(Progress.IntroLevel(boost))); return; }
+                    if (!Progress.BoostOpen(p, boost)) { ui.Toast(Progress.BoostName(boost, Wpn()) + " يفتح في " + Ar.Level(Progress.IntroLevel(boost))); return; }
                     if (!chosen[k] && p.boosts[k] <= 0) { OfferBoost(app, boost, () => { chosen[k] = p.boosts[k] > 0; Refresh(slot, p, k, chosen[k]); }, Wpn()); return; }      // bought from here: it is for this level
                     chosen[k] = !chosen[k];
                     Refresh(slot, p, k, chosen[k]);
@@ -123,14 +123,14 @@ namespace Alhaq.Game.UI.Screens
             int sky = replay ? _lastSky : 0;
             if (replay)
             {
-                var prow = OptionRow(card, Loc.T("تمرين"), Loc.T("بدون نتيجة ولا نجوم، بس للمتعة"));
+                var prow = OptionRow(card, "تمرين", "بدون نتيجة ولا نجوم، بس للمتعة");
                 prow.style.marginTop = 12;
                 El.Switch(false, on => practice = on, prow);
                 bool skyOpen = p.stars[Chapters.Last(Mathf.Clamp(L.world, 1, Chapters.Count))] > 0;
                 if (!skyOpen) sky = 0;
                 // the list goes on its own line, so it never wraps with one word left alone; no colon before the break,
                 // because Unity's text engine puts punctuation that ends a line on the wrong side
-                var srow = OptionRow(card, Loc.T("وقت اللعب"), skyOpen ? Loc.T("اضغط وغيّر\nضحى، عصر، ليل، شتاء، صيف") : Loc.T("يفتح لما تخلّص ") + Loc.T(Generator.WorldNames[L.world - 1]));
+                var srow = OptionRow(card, "وقت اللعب", skyOpen ? "اضغط وغيّر\nضحى، عصر، ليل، شتاء، صيف" : "يفتح لما تخلّص " + Generator.WorldNames[L.world - 1]);
                 srow.style.marginTop = 10;
                 var chip = El.Box(null, srow);
                 chip.style.flexDirection = FlexDirection.RowReverse;
@@ -148,7 +148,7 @@ namespace Alhaq.Game.UI.Screens
                 var skyLabel = El.Text("", "h3", chip, 14);
                 void ShowSky()
                 {
-                    skyLabel.text = Loc.T(SkyNames[sky]);
+                    skyLabel.text = SkyNames[sky];
                     dot.style.backgroundColor = SkyDots[sky];
                 }
                 ShowSky();
@@ -161,21 +161,21 @@ namespace Alhaq.Game.UI.Screens
                 }
                 El.Tap(chip, () =>
                 {
-                    if (!skyOpen) { ui.Toast(Loc.T("خلّص ") + Ar.World(L.world) + Loc.T(" عشان تختار وقت اللعب")); Anim.Shake(chip, 4f); return; }
+                    if (!skyOpen) { ui.Toast("خلّص " + Ar.World(L.world) + " عشان تختار وقت اللعب"); Anim.Shake(chip, 4f); return; }
                     sky = (sky + 1) % SkyNames.Length;
                     _lastSky = sky;
                     ShowSky();
                 });
             }
 
-            var play = El.Button(weekly && p.weekScores.Count > 0 ? Loc.T("حسّن نتيجتك") : Loc.T("العب"), () =>
+            var play = El.Button(weekly && p.weekScores.Count > 0 ? "حسّن نتيجتك" : "العب", () =>
             {
                 for (int i = 0; i < 3; i++) if (chosen[i] && !Progress.UseBoost(p, (Boost)i)) chosen[i] = false;
                 opts.boosts = new BoostSet(chosen[0], chosen[1], chosen[2]);
                 // a special shot is used up by the level (a retry of it keeps the shot); none left: the plain shot
                 if (Progress.IsSpecial(opts.gear) && !Progress.UseSpecial(p, opts.gear))
                 {
-                    ui.Toast(Loc.T("خلصت ") + Loc.T(Progress.GearName(opts.gear, Wpn())) + Loc.T("، تلعب بالعادي"), 2f);
+                    ui.Toast("خلصت " + Progress.GearName(opts.gear, Wpn()) + "، تلعب بالعادي", 2f);
                     opts.gear = Gear.Football;
                 }
                 opts.practice = practice;
@@ -190,7 +190,7 @@ namespace Alhaq.Game.UI.Screens
             ui.Push(card);
         }
 
-        static string DaysLeft(int days) => days <= 1 ? Loc.T("آخر يوم") : days == 2 ? Loc.T("يومين") : Ar.Digits(days) + Loc.T(" أيام");
+        static string DaysLeft(int days) => days <= 1 ? "آخر يوم" : days == 2 ? "يومين" : Ar.Digits(days) + " أيام";
 
         /// <summary>The score each star needs: one for winning, two and three at the level's lines.</summary>
         static void StarScores(VisualElement card, LevelData L)
@@ -213,7 +213,7 @@ namespace Alhaq.Game.UI.Screens
                 var stars = El.Box(null, col);
                 stars.style.flexDirection = FlexDirection.RowReverse;
                 for (int i = 0; i < s; i++) El.Img("play/star_on", stars, 14);
-                var label = El.Text(s == 1 ? Loc.T("بالفوز") : Ar.Num(s == 2 ? L.twoStars : L.threeStars), s == 1 ? "muted" : "num", col, s == 1 ? 13 : 15);
+                var label = El.Text(s == 1 ? "بالفوز" : Ar.Num(s == 2 ? L.twoStars : L.threeStars), s == 1 ? "muted" : "num", col, s == 1 ? 13 : 15);
                 label.style.marginTop = 2;
             }
         }
@@ -228,12 +228,12 @@ namespace Alhaq.Game.UI.Screens
             box.style.paddingLeft = 14; box.style.paddingRight = 14;
             box.style.backgroundColor = Color.white;
             Round(box, 14);
-            var head = El.Text(Loc.T("أفضل نتائجك هالأسبوع"), "h3", box, 15);
+            var head = El.Text("أفضل نتائجك هالأسبوع", "h3", box, 15);
             head.style.unityTextAlign = TextAnchor.MiddleRight;
             Color[] medal = { new Color(1f, 0.79f, 0.24f), new Color(0.75f, 0.78f, 0.84f), new Color(0.86f, 0.55f, 0.3f) };
             if (p.weekScores.Count == 0)
             {
-                var none = El.Text(Loc.T("ما لعبته للحين: فز وسجّل أول نتيجة"), "muted", box, 13);
+                var none = El.Text("ما لعبته للحين: فز وسجّل أول نتيجة", "muted", box, 13);
                 none.style.height = 25;
                 none.style.unityTextAlign = TextAnchor.MiddleRight;
             }
@@ -256,7 +256,7 @@ namespace Alhaq.Game.UI.Screens
             }
             if (p.lastWeekBest > 0)
             {
-                var last = El.Text(Loc.T("أفضل نتيجة الأسبوع اللي فات: ") + Ar.Num(p.lastWeekBest), "muted", card, 12);
+                var last = El.Text("أفضل نتيجة الأسبوع اللي فات: " + Ar.Num(p.lastWeekBest), "muted", card, 12);
                 last.style.marginTop = 4;
             }
         }
@@ -324,7 +324,7 @@ namespace Alhaq.Game.UI.Screens
             {
                 var w = Wpn();
                 El.SetImg(weaponIcon, w == Weapon.Ball ? "gear/football" : Looks.WeaponIcon(p.WeaponLook(w)), 26, 26);
-                weaponName.text = Loc.T(Progress.WeaponName(w));
+                weaponName.text = Progress.WeaponName(w);
                 ChipStyle(weapon, true);
                 for (int i = 0; i < round.Length; i++)
                 {
@@ -335,7 +335,7 @@ namespace Alhaq.Game.UI.Screens
                 bool on = Progress.IsSpecial(opts.gear);
                 var g = on ? opts.gear : open.Count > 0 ? open[0] : Progress.Specials[0];
                 El.SetImg(shotIcon, El.ShotSprite(g, w, p), 26, 26);
-                shotName.text = Loc.T(Progress.GearName(g, w));
+                shotName.text = Progress.GearName(g, w);
                 ChipStyle(shot, on);
                 shot.style.opacity = open.Count == 0 ? 0.45f : on ? 1f : 0.85f;
                 locked.style.display = open.Count == 0 ? DisplayStyle.Flex : DisplayStyle.None;
@@ -354,7 +354,7 @@ namespace Alhaq.Game.UI.Screens
             {
                 if (open.Count == 0)
                 {
-                    ui.Toast(Loc.T("الذخيرة الخاصة تفتح في ") + Ar.Level(GearRules.UnlockLevel(Progress.Specials[0])));
+                    ui.Toast("الذخيرة الخاصة تفتح في " + Ar.Level(GearRules.UnlockLevel(Progress.Specials[0])));
                     Anim.Shake(shot, 4f);
                     return;
                 }
@@ -442,10 +442,10 @@ namespace Alhaq.Game.UI.Screens
             var ui = app.Ui;
             VisualElement card = null;
             void Resume() { ui.Pop(card); app.Resume(); }
-            card = El.Card(ui, Loc.T("استراحة"), 300, 420, Resume);
-            El.Button(Loc.T("كمّل"), Resume, "", card).style.width = 220;
-            El.Button(Loc.T("أعد المستوى"), () => { ui.Pop(card); app.Retry(true); }, "btn-orange", card).style.width = 220;
-            El.Button(Loc.T("الخريطة"), () => { ui.Pop(card); app.ShowMap(); }, "btn-white", card).style.width = 220;
+            card = El.Card(ui, "استراحة", 300, 420, Resume);
+            El.Button("كمّل", Resume, "", card).style.width = 220;
+            El.Button("أعد المستوى", () => { ui.Pop(card); app.Retry(true); }, "btn-orange", card).style.width = 220;
+            El.Button("الخريطة", () => { ui.Pop(card); app.ShowMap(); }, "btn-white", card).style.width = 220;
             SoundRows(app, card);
             ui.Push(card);
         }
@@ -454,15 +454,14 @@ namespace Alhaq.Game.UI.Screens
         {
             var ui = app.Ui;
             VisualElement card = null;
-            card = El.Card(ui, Loc.T("الإعدادات"), 320, 612, () => ui.Pop(card));
+            card = El.Card(ui, "الإعدادات", 320, 612, () => ui.Pop(card));
             SoundRows(app, card);
             var p = app.Profile;
-            Row(card, Loc.T("الهزّة"), Glyph.Kind.Vibrate, p.haptics, on => { p.haptics = on; app.ApplySettings(); });
+            Row(card, "الهزّة", Glyph.Kind.Vibrate, p.haptics, on => { p.haptics = on; app.ApplySettings(); });
             // for players the shaking screen bothers: no shake and no freeze frame, everything else stays
-            Row(card, Loc.T("حركة أقل"), Glyph.Kind.Fast, p.lessMotion, on => { p.lessMotion = on; app.ApplySettings(); });
-            LanguageRow(app, card);
+            Row(card, "حركة أقل", Glyph.Kind.Fast, p.lessMotion, on => { p.lessMotion = on; app.ApplySettings(); });
             // the reminders (Core/Reminders): turning them on asks the phone's permission first
-            Row(card, Loc.T("التنبيهات"), Glyph.Kind.Calendar, p.notify && p.notifyAsked, on =>
+            Row(card, "التنبيهات", Glyph.Kind.Calendar, p.notify && p.notifyAsked, on =>
             {
                 p.notifyAsked = true;
                 // the phone said no: the switch must not stay on
@@ -470,24 +469,24 @@ namespace Alhaq.Game.UI.Screens
             });
             // no « » here: Unity's text engine moves a quote mark that starts a line to the far end and points it the
             // wrong way, so the game's name stands on its own
-            var unlock = El.Button(Loc.T("افتح كل المراحل"), () => UnlockAll(app), "btn-white", card);
+            var unlock = El.Button("افتح كل المراحل", () => UnlockAll(app), "btn-white", card);
             unlock.style.marginTop = 12;
             // the tips (Tips) and the first aim's drag hint show again, from the next level played
-            var tips = El.Button(Loc.T("التلميحات من جديد"), () =>
+            var tips = El.Button("التلميحات من جديد", () =>
             {
                 p.tips.Clear();
                 p.tutorialDone = false;
                 app.Save();
-                ui.Toast(Loc.T("بتطلع لك التلميحات من جديد"));
+                ui.Toast("بتطلع لك التلميحات من جديد");
             }, "btn-white", card);
             tips.style.marginTop = 8;
-            var privacy = El.Button(Loc.T("الخصوصية والتواصل"), () => Privacy(app), "btn-white", card);
+            var privacy = El.Button("الخصوصية والتواصل", () => Privacy(app), "btn-white", card);
             privacy.style.marginTop = 8;
-            var about = El.Text(Loc.T("الحق التمر قبل ما تاكله العنز!"), "muted", card, 12);
+            var about = El.Text("الحق التمر قبل ما تاكله العنز!", "muted", card, 12);
             about.style.marginTop = 14;
             var cloud = El.Text(app.CloudStatus, "muted", card, 12);
             cloud.style.marginTop = 2;
-            var version = El.Text(Loc.T("الإصدار") + " " + Application.version, "muted", card, 11);
+            var version = El.Text("الإصدار" + " " + Application.version, "muted", card, 11);
             version.style.marginTop = 2;
             ui.Push(card);
         }
@@ -501,7 +500,7 @@ namespace Alhaq.Game.UI.Screens
             var ui = app.Ui;
             var p = app.Profile;
             VisualElement card = null;
-            card = El.Card(ui, Loc.T("عجبتك؟"), 300, 360, () => ui.Pop(card));
+            card = El.Card(ui, "عجبتك؟", 300, 360, () => ui.Pop(card));
             string icon = look.shelf == Shelf.Weapon || look.shelf == Shelf.Bow ? Looks.WeaponIcon(look.id)
                         : look.shelf == Shelf.Ammo ? Play.WeaponLooks.GetAmmo(look.id).rock
                         : look.shelf == Shelf.Ball ? BallsView.SkinSprite(look.id) : null;
@@ -523,10 +522,10 @@ namespace Alhaq.Game.UI.Screens
                 kid.style.marginTop = 4;
                 card.Add(kid);
             }
-            El.Text(Loc.T(look.name), "h3", card, 18).style.marginTop = 6;
-            var buy = El.Button(Loc.T("اشترها") + "  " + Ar.Num(look.price), () =>
+            El.Text(look.name, "h3", card, 18).style.marginTop = 6;
+            var buy = El.Button("اشترها" + "  " + Ar.Num(look.price), () =>
             {
-                if (!Progress.Buy(p, look)) { ui.Toast(Loc.T("ما عندك تمر كافي")); return; }
+                if (!Progress.Buy(p, look)) { ui.Toast("ما عندك تمر كافي"); return; }
                 p.Equip(look);
                 app.Save();
                 app.Session.Dress(p);
@@ -535,7 +534,7 @@ namespace Alhaq.Game.UI.Screens
             }, "btn-gold", card);
             buy.style.marginTop = 10;
             if (look.price > p.coins) buy.EnableInClassList("btn-disabled", true);
-            El.Button(Loc.T("لا، رجّعني"), () => ui.Pop(card), "btn-white", card).style.marginTop = 6;
+            El.Button("لا، رجّعني", () => ui.Pop(card), "btn-white", card).style.marginTop = 6;
             ui.Push(card);
         }
 
@@ -548,14 +547,14 @@ namespace Alhaq.Game.UI.Screens
         {
             var ui = app.Ui;
             VisualElement card = null;
-            card = El.Card(ui, Loc.T("الخصوصية والتواصل"), 320, 380, () => ui.Pop(card));
-            var t = El.Text(Loc.T("اللعبة ما تطلب حساب ولا تجمع اسمك أو إيميلك. تقدمك ينحفظ على جوالك، ونسخة منه في حسابك على iCloud أو Google Play Games."), "body", card, 14);
+            card = El.Card(ui, "الخصوصية والتواصل", 320, 380, () => ui.Pop(card));
+            var t = El.Text("اللعبة ما تطلب حساب ولا تجمع اسمك أو إيميلك. تقدمك ينحفظ على جوالك، ونسخة منه في حسابك على iCloud أو Google Play Games.", "body", card, 14);
             t.style.whiteSpace = WhiteSpace.Normal;
             t.style.width = 270;
             t.style.marginTop = 10;
             t.style.unityTextAlign = TextAnchor.MiddleCenter;
-            El.Button(Loc.T("سياسة الخصوصية"), () => Application.OpenURL(PrivacyUrl), "", card).style.marginTop = 16;
-            El.Button(Loc.T("تواصل معنا"), () => Application.OpenURL(ContactUrl), "btn-white", card).style.marginTop = 8;
+            El.Button("سياسة الخصوصية", () => Application.OpenURL(PrivacyUrl), "", card).style.marginTop = 16;
+            El.Button("تواصل معنا", () => Application.OpenURL(ContactUrl), "btn-white", card).style.marginTop = 8;
             ui.Push(card);
         }
 
@@ -568,56 +567,22 @@ namespace Alhaq.Game.UI.Screens
             var ui = app.Ui;
             VisualElement card = null;
             void No() { ui.Pop(card); app.SetReminders(false); }
-            card = El.Card(ui, Loc.T("تبي نذكّرك بالهدية اليومية؟"), 320, 330, No);
+            card = El.Card(ui, "تبي نذكّرك بالهدية اليومية؟", 320, 330, No);
             El.Img("map/date_basket", card, 70, 62).style.marginTop = 6;
-            var t = El.Text(Loc.T("مرة باليوم بالكثير، العصر أو المغرب، وتقدر توقفها من الإعدادات"), "muted", card, 13);
+            var t = El.Text("مرة باليوم بالكثير، العصر أو المغرب، وتقدر توقفها من الإعدادات", "muted", card, 13);
             t.style.whiteSpace = WhiteSpace.Normal;
             t.style.width = 260;
             t.style.unityTextAlign = TextAnchor.MiddleCenter;
-            El.Button(Loc.T("إيه، ذكّرني"), () => { ui.Pop(card); app.SetReminders(true); }, "btn-gold", card).style.marginTop = 12;
-            El.Button(Loc.T("لا، شكراً"), No, "btn-white", card).style.marginTop = 6;
+            El.Button("إيه، ذكّرني", () => { ui.Pop(card); app.SetReminders(true); }, "btn-gold", card).style.marginTop = 12;
+            El.Button("لا، شكراً", No, "btn-white", card).style.marginTop = 6;
             ui.Push(card);
         }
 
         static void SoundRows(App app, VisualElement card)
         {
             var p = app.Profile;
-            Row(card, Loc.T("الموسيقى"), Glyph.Kind.Music, p.music, on => { p.music = on; app.ApplySettings(); });
-            Row(card, Loc.T("الأصوات"), Glyph.Kind.Sound, p.sfx, on => { p.sfx = on; app.ApplySettings(); });
-        }
-
-        /// <summary>The language: Arabic (the game's own, and the default) or English. Picking the other one builds every screen again.</summary>
-        static void LanguageRow(App app, VisualElement parent)
-        {
-            var r = El.Box("row", parent);
-            var left = El.Box(null, r);
-            left.style.flexDirection = FlexDirection.RowReverse;
-            left.style.alignItems = Align.Center;
-            // the universal language mark (文), where the other rows have their icon
-            var g = new Glyph(Glyph.Kind.Language, Ink);
-            g.style.width = 22; g.style.height = 22; g.style.marginLeft = 10; g.style.marginRight = 0;
-            left.Add(g);
-            El.Text(Loc.T("اللغة"), "h3", left, 18);
-            var both = El.Box(null, r);
-            both.style.flexDirection = FlexDirection.Row;
-            both.style.alignItems = Align.Center;
-            Choice(both, "English", app.Profile.english, () => app.SetLanguage(true));
-            Choice(both, "العربية", !app.Profile.english, () => app.SetLanguage(false));
-        }
-
-        static void Choice(VisualElement parent, string label, bool chosen, Action pick)
-        {
-            var c = El.Box(null, parent);
-            c.style.marginLeft = 6;
-            c.style.paddingLeft = 11; c.style.paddingRight = 11;
-            c.style.height = 34;
-            c.style.justifyContent = Justify.Center;
-            c.style.backgroundColor = chosen ? new Color(0.24f, 0.77f, 0.44f) : new Color(0.95f, 0.91f, 0.85f);
-            Round(c, 17);
-            var l = El.Text(label, "h3", c, 15);
-            l.style.color = chosen ? Color.white : Ink;
-            l.style.marginLeft = 0; l.style.marginRight = 0; l.style.marginTop = 0; l.style.marginBottom = 0;
-            if (!chosen) El.Tap(c, pick);
+            Row(card, "الموسيقى", Glyph.Kind.Music, p.music, on => { p.music = on; app.ApplySettings(); });
+            Row(card, "الأصوات", Glyph.Kind.Sound, p.sfx, on => { p.sfx = on; app.ApplySettings(); });
         }
 
         static void Row(VisualElement parent, string label, Glyph.Kind icon, bool on, Action<bool> changed)
@@ -643,17 +608,17 @@ namespace Alhaq.Game.UI.Screens
             bool weekly = week.HasValue;
             // the praise names whoever is being played, in her words when it is رؤيا (update 1.7)
             bool roya = app.Profile.IsRoya;
-            string praise = loop.ClearedBoard ? Loc.T(roya ? "رؤيا بطلة الحارة!" : "حمودي بطل الحارة!")
-                          : loop.Stars == 3 ? Loc.T(roya ? "رؤيا أسطورة!" : "حمودي أسطورة!")
-                          : Loc.T(roya ? "ممتازة يا رؤيا!" : "ممتاز يا حمودي!");
+            string praise = loop.ClearedBoard ? (roya ? "رؤيا بطلة الحارة!" : "حمودي بطل الحارة!")
+                          : loop.Stars == 3 ? (roya ? "رؤيا أسطورة!" : "حمودي أسطورة!")
+                          : (roya ? "ممتازة يا رؤيا!" : "ممتاز يا حمودي!");
             bool last0 = !daily && L.id >= Profile.MaxLevel;
             float h = 440 + (r.newBest && !daily ? 22 : 0) + (r.levelCoins > 0 ? 28 : 0) + (r.starCoins > 0 ? 28 : 0) + (r.dayCoins > 0 ? 28 : 0)
                       + (r.hasBonus || (extra != null && extra.Count > 0) ? 78 : 0) - (daily || last0 ? 26 : 0) + (weekly ? 22 : 0);
             card = El.Card(ui, praise, 340, h, null);
             // with his name in it the praise is longer: it stays on one line, a little smaller
             var praiseLabel = card.Q<Label>(className: "card-title");
-            if (praiseLabel != null) { praiseLabel.style.fontSize = Loc.En ? 23 : 26; praiseLabel.style.whiteSpace = WhiteSpace.NoWrap; }
-            El.Text(weekly ? Loc.T("تحدي الأسبوع") : daily ? Loc.T("تحدي اليوم") : Ar.Level(L.id), "muted", card, 15);
+            if (praiseLabel != null) { praiseLabel.style.fontSize = 26; praiseLabel.style.whiteSpace = WhiteSpace.NoWrap; }
+            El.Text(weekly ? "تحدي الأسبوع" : daily ? "تحدي اليوم" : Ar.Level(L.id), "muted", card, 15);
             var stars = El.Box(null, card);
             stars.style.flexDirection = FlexDirection.RowReverse;
             stars.style.marginTop = 8;
@@ -674,11 +639,11 @@ namespace Alhaq.Game.UI.Screens
             var score = El.Text("", "h1", card, 34);
             score.style.marginTop = 6;
             Anim.Count(score, 0, loop.FinalScore, 0.9f, 0.2f);
-            if (r.newBest && !daily) { var nb = El.Text(Loc.T("أفضل نتيجة جديدة!"), "muted", card, 13); nb.style.color = new Color(0.94f, 0.48f, 0.12f); }
+            if (r.newBest && !daily) { var nb = El.Text("أفضل نتيجة جديدة!", "muted", card, 13); nb.style.color = new Color(0.94f, 0.48f, 0.12f); }
             if (weekly)
             {
                 var w = week.Value;
-                string line = w.rank == 1 && w.newBest ? Loc.T("أفضل نتيجة لك هالأسبوع!") : w.rank > 0 ? Loc.T("المركز ") + Ar.Digits(w.rank) + Loc.T(" في نتائجك هالأسبوع") : Loc.T("ما دخلت أفضل خمس نتائج، حاول مرة ثانية");
+                string line = w.rank == 1 && w.newBest ? "أفضل نتيجة لك هالأسبوع!" : w.rank > 0 ? "المركز " + Ar.Digits(w.rank) + " في نتائجك هالأسبوع" : "ما دخلت أفضل خمس نتائج، حاول مرة ثانية";
                 var wl = El.Text(line, "muted", card, 13);
                 wl.style.color = w.rank > 0 ? new Color(0.94f, 0.48f, 0.12f) : new Color(0.45f, 0.45f, 0.52f);
                 if (w.rank == 1) Anim.Stamp(wl, 1.1f);
@@ -690,13 +655,13 @@ namespace Alhaq.Game.UI.Screens
             coins.style.backgroundColor = Color.white;
             coins.style.paddingTop = 8; coins.style.paddingBottom = 8;
             Round(coins, 16);
-            CoinLine(coins, Loc.T("تمر لقطته"), r.dateCoins);
-            if (r.levelCoins > 0) CoinLine(coins, Loc.T("جائزة المستوى"), r.levelCoins);
-            if (r.starCoins > 0) CoinLine(coins, Loc.T("نجوم جديدة"), r.starCoins);
-            if (r.dayCoins > 0) CoinLine(coins, Loc.T("أول فوز اليوم"), r.dayCoins);
-            if (app.Session.CatchRoundCaught > 0) CoinLine(coins, Loc.T("جولة اللقط"), app.Session.CatchRoundCaught);
+            CoinLine(coins, "تمر لقطته", r.dateCoins);
+            if (r.levelCoins > 0) CoinLine(coins, "جائزة المستوى", r.levelCoins);
+            if (r.starCoins > 0) CoinLine(coins, "نجوم جديدة", r.starCoins);
+            if (r.dayCoins > 0) CoinLine(coins, "أول فوز اليوم", r.dayCoins);
+            if (app.Session.CatchRoundCaught > 0) CoinLine(coins, "جولة اللقط", app.Session.CatchRoundCaught);
             // a win adds points to دوري الحواري (update 1.7)
-            if (app.LeaguePoints > 0) EventLine(coins, Loc.T("نقاط الحارة"), "map/league_button", app.LeaguePoints);
+            if (app.LeaguePoints > 0) EventLine(coins, "نقاط الحارة", "map/league_button", app.LeaguePoints);
             if (r.hasBonus || (extra != null && extra.Count > 0))
             {
                 var rewards = El.Box(null, card);
@@ -710,16 +675,16 @@ namespace Alhaq.Game.UI.Screens
             row.style.flexDirection = FlexDirection.RowReverse;
             row.style.marginTop = 14;
             bool last = !daily && L.id >= Profile.MaxLevel;
-            El.Button(daily || last ? Loc.T("الخريطة") : Loc.T("التالي"), () => { ui.Pop(card); if (daily || last) app.ShowMap(); else app.NextLevel(); }, "", row).style.width = 150;
-            El.Button(Loc.T("أعد"), () => { ui.Pop(card); app.Retry(false); }, "btn-white", row).style.width = 110;
+            El.Button(daily || last ? "الخريطة" : "التالي", () => { ui.Pop(card); if (daily || last) app.ShowMap(); else app.NextLevel(); }, "", row).style.width = 150;
+            El.Button("أعد", () => { ui.Pop(card); app.Retry(false); }, "btn-white", row).style.width = 110;
             // «شارك»: a brag image for Snapchat, WhatsApp and the rest (update 1.7)
-            var share = El.Text(Loc.T("شارك النتيجة"), "muted", card, 15);
+            var share = El.Text("شارك النتيجة", "muted", card, 15);
             share.style.marginTop = 8;
             share.style.color = new Color(0.2f, 0.55f, 0.85f);
             El.Tap(share, () => app.ShareResult(loop, L));
             if (!daily && !last)
             {
-                var map = El.Text(Loc.T("الخريطة"), "muted", card, 15);
+                var map = El.Text("الخريطة", "muted", card, 15);
                 map.style.marginTop = 6;
                 El.Tap(map, () => { ui.Pop(card); app.ShowMap(); });
             }
@@ -734,8 +699,8 @@ namespace Alhaq.Game.UI.Screens
         {
             var ui = app.Ui;
             VisualElement card = null;
-            card = El.Card(ui, Loc.T("خلّصتها!"), 320, 430, null);
-            El.Text(Ar.Level(L.id) + Loc.T("، تمرين"), "muted", card, 15);
+            card = El.Card(ui, "خلّصتها!", 320, 430, null);
+            El.Text(Ar.Level(L.id) + "، تمرين", "muted", card, 15);
             var kid = new KidPortrait(92);
             kid.Dress(app.Profile);
             kid.style.marginTop = 6;
@@ -747,13 +712,13 @@ namespace Alhaq.Game.UI.Screens
             coins.style.backgroundColor = Color.white;
             coins.style.paddingTop = 8; coins.style.paddingBottom = 8;
             Round(coins, 16);
-            CoinLine(coins, Loc.T("تمر لقطته"), coinsAfter - coinsBefore);
-            El.Text(Loc.T("التمرين ما يغيّر نجومك ولا أفضل نتيجة"), "muted", card, 12).style.marginTop = 6;
+            CoinLine(coins, "تمر لقطته", coinsAfter - coinsBefore);
+            El.Text("التمرين ما يغيّر نجومك ولا أفضل نتيجة", "muted", card, 12).style.marginTop = 6;
             var row = El.Box(null, card);
             row.style.flexDirection = FlexDirection.RowReverse;
             row.style.marginTop = 12;
-            El.Button(Loc.T("الخريطة"), () => { ui.Pop(card); app.ShowMap(); }, "", row).style.width = 140;
-            El.Button(Loc.T("أعد"), () => { ui.Pop(card); app.Retry(false); }, "btn-white", row).style.width = 110;
+            El.Button("الخريطة", () => { ui.Pop(card); app.ShowMap(); }, "", row).style.width = 140;
+            El.Button("أعد", () => { ui.Pop(card); app.Retry(false); }, "btn-white", row).style.width = 110;
             ui.Push(card);
             Juice.FlyCoins(ui, coins, coinsBefore, coinsAfter, 1.1f);
         }
@@ -765,8 +730,8 @@ namespace Alhaq.Game.UI.Screens
             var ui = app.Ui;
             var p = app.Profile;
             VisualElement card = null;
-            card = El.Card(ui, Loc.T("الإنجازات"), 340, 600, () => ui.Pop(card));
-            El.Text(Ar.Digits(Alhaq.Core.Achievements.DoneCount(p)) + Loc.T(" من ") + Ar.Digits(Alhaq.Core.Achievements.All.Length) + Loc.T("، وكل إنجاز له جائزة"), "muted", card, 13);
+            card = El.Card(ui, "الإنجازات", 340, 600, () => ui.Pop(card));
+            El.Text(Ar.Digits(Alhaq.Core.Achievements.DoneCount(p)) + " من " + Ar.Digits(Alhaq.Core.Achievements.All.Length) + "، وكل إنجاز له جائزة", "muted", card, 13);
             var scroll = new ScrollView(ScrollViewMode.Vertical);
             scroll.style.width = 310;
             scroll.style.height = 480;
@@ -881,7 +846,7 @@ namespace Alhaq.Game.UI.Screens
             var ui = app.Ui;
             var p = app.Profile;
             VisualElement card = null;
-            card = El.Card(ui, Loc.T("العنز أكلت التمر!"), 330, (loop.CanRevive ? 470 : 400) + 24, null);
+            card = El.Card(ui, "العنز أكلت التمر!", 330, (loop.CanRevive ? 470 : 400) + 24, null);
             var goat = El.Img("goat/chew", card, 120);
             goat.style.marginTop = 4;
             Anim.Bob(goat, 3f, 0.5f);
@@ -890,14 +855,14 @@ namespace Alhaq.Game.UI.Screens
             // a close loss says so: it is the best reason to try again
             int left = needed - done;
             if (L.goal != GoalType.SurviveTurns && left > 0 && left <= 5)
-                El.Text(Loc.T("كانت باقي ") + Ar.Num(left) + Loc.T(" بس!"), "h3", card, 17).style.color = new Color(0.94f, 0.24f, 0.33f);
+                El.Text("كانت باقي " + Ar.Num(left) + " بس!", "h3", card, 17).style.color = new Color(0.94f, 0.24f, 0.33f);
             if (dateCoins > 0)
             {
                 var c = El.Box(null, card);
                 c.style.flexDirection = FlexDirection.RowReverse;
                 c.style.alignItems = Align.Center;
                 c.style.marginTop = 6;
-                El.Text(Loc.T("تمر لقطته: "), "body", c, 14);
+                El.Text("تمر لقطته: ", "body", c, 14);
                 El.Img("play/coin", c, 11, 16).style.marginRight = 4;
                 El.Text(Ar.Num(dateCoins), "num", c, 16);
             }
@@ -914,7 +879,7 @@ namespace Alhaq.Game.UI.Screens
                 save.Clear();
                 save.style.width = 250;
                 save.style.height = 60;
-                El.Text(Loc.T("رجّع التمر صفّين"), "btn-label", save, 19);
+                El.Text("رجّع التمر صفّين", "btn-label", save, 19);
                 var price = El.Box(null, save);
                 price.style.flexDirection = FlexDirection.Row;
                 price.style.alignItems = Align.Center;
@@ -923,13 +888,13 @@ namespace Alhaq.Game.UI.Screens
                 var pl = El.Text(Ar.Num(Progress.ReviveCost), "btn-label", price, 17);
                 pl.style.marginLeft = 4;
                 save.style.marginTop = 12;
-                if (!afford) El.Text(Loc.T("تحتاج ") + Ar.Num(Progress.ReviveCost - p.coins) + Loc.T(" زيادة"), "muted", card, 12);
+                if (!afford) El.Text("تحتاج " + Ar.Num(Progress.ReviveCost - p.coins) + " زيادة", "muted", card, 12);
             }
             var row = El.Box(null, card);
             row.style.flexDirection = FlexDirection.RowReverse;
             row.style.marginTop = 10;
-            El.Button(Loc.T("أعد المحاولة"), () => { ui.Pop(card); app.Retry(true); }, "", row).style.width = 170;
-            El.Button(Loc.T("الخريطة"), () => { ui.Pop(card); app.ShowMap(); }, "btn-white", row).style.width = 110;
+            El.Button("أعد المحاولة", () => { ui.Pop(card); app.Retry(true); }, "", row).style.width = 170;
+            El.Button("الخريطة", () => { ui.Pop(card); app.ShowMap(); }, "btn-white", row).style.width = 110;
             El.FitHeight(card, ui);
             ui.Push(card);
         }
@@ -940,26 +905,26 @@ namespace Alhaq.Game.UI.Screens
             var ui = app.Ui;
             var p = app.Profile;
             VisualElement card = null;
-            card = El.Card(ui, Loc.T("العنز أكلت التمر!"), 330, (loop.CanRevive ? 480 : 410) + 24, null);
+            card = El.Card(ui, "العنز أكلت التمر!", 330, (loop.CanRevive ? 480 : 410) + 24, null);
             var goat = El.Img("goat/chew", card, 110);
             goat.style.marginTop = 4;
             Anim.Bob(goat, 3f, 0.5f);
-            var big = El.Text(Loc.T("صمدت ") + Ar.Digits(turns) + Loc.T(" دور"), "h2", card, 24);
+            var big = El.Text("صمدت " + Ar.Digits(turns) + " دور", "h2", card, 24);
             big.style.marginTop = 4;
             if (best && turns > 0)
             {
-                var nb = El.Text(Loc.T("رقم جديد!"), "h3", card, 18);
+                var nb = El.Text("رقم جديد!", "h3", card, 18);
                 nb.style.color = new Color(0.94f, 0.55f, 0.14f);
                 Anim.Pulse(nb, 0.08f, 0.7f);
             }
-            else El.Text(Loc.T("أفضل رقم: ") + Ar.Digits(p.endlessBest) + Loc.T(" دور"), "muted", card, 15);
+            else El.Text("أفضل رقم: " + Ar.Digits(p.endlessBest) + " دور", "muted", card, 15);
             if (dateCoins > 0)
             {
                 var c = El.Box(null, card);
                 c.style.flexDirection = FlexDirection.RowReverse;
                 c.style.alignItems = Align.Center;
                 c.style.marginTop = 6;
-                El.Text(Loc.T("تمر لقطته: "), "body", c, 14);
+                El.Text("تمر لقطته: ", "body", c, 14);
                 El.Img("play/coin", c, 11, 16).style.marginRight = 4;
                 El.Text(Ar.Num(dateCoins), "num", c, 16);
             }
@@ -978,7 +943,7 @@ namespace Alhaq.Game.UI.Screens
                 save.Clear();
                 save.style.width = 250;
                 save.style.height = 60;
-                El.Text(Loc.T("رجّع التمر صفّين"), "btn-label", save, 19);
+                El.Text("رجّع التمر صفّين", "btn-label", save, 19);
                 var price = El.Box(null, save);
                 price.style.flexDirection = FlexDirection.Row;
                 price.style.alignItems = Align.Center;
@@ -990,9 +955,9 @@ namespace Alhaq.Game.UI.Screens
             var row = El.Box(null, card);
             row.style.flexDirection = FlexDirection.RowReverse;
             row.style.marginTop = 10;
-            El.Button(Loc.T("مرة ثانية"), () => { ui.Pop(card); app.Retry(true); }, "", row).style.width = 170;
-            El.Button(Loc.T("الخريطة"), () => { ui.Pop(card); app.ShowMap(); }, "btn-white", row).style.width = 110;
-            var share = El.Text(Loc.T("شارك النتيجة"), "muted", card, 15);
+            El.Button("مرة ثانية", () => { ui.Pop(card); app.Retry(true); }, "", row).style.width = 170;
+            El.Button("الخريطة", () => { ui.Pop(card); app.ShowMap(); }, "btn-white", row).style.width = 110;
+            var share = El.Text("شارك النتيجة", "muted", card, 15);
             share.style.marginTop = 8;
             share.style.color = new Color(0.2f, 0.55f, 0.85f);
             El.Tap(share, () => app.ShareResult(loop, loop.Level));
@@ -1007,12 +972,12 @@ namespace Alhaq.Game.UI.Screens
             var ui = app.Ui;
             var p = app.Profile;
             VisualElement card = null;
-            card = El.Card(ui, Loc.T("سلة النجوم"), 330, 470, () => ui.Pop(card));
+            card = El.Card(ui, "سلة النجوم", 330, 470, () => ui.Pop(card));
             var basket = El.Img("map/date_basket", card, 110);
             basket.style.marginTop = 6;
             var (have, need) = Progress.ChestMeter(p);
             bool ready = Progress.ChestReady(p);
-            El.Text(ready ? Loc.T("السلة مليانة! هذا اللي فيها:") : Loc.T("كل ") + Ar.Digits(Progress.ChestEvery) + Loc.T(" نجمة تفتح سلة، ومعك ") + Ar.Digits(have) + "/" + Ar.Digits(need), "body", card, 15).style.marginTop = 6;
+            El.Text(ready ? "السلة مليانة! هذا اللي فيها:" : "كل " + Ar.Digits(Progress.ChestEvery) + " نجمة تفتح سلة، ومعك " + Ar.Digits(have) + "/" + Ar.Digits(need), "body", card, 15).style.marginTop = 6;
             var row = El.Box(null, card);
             row.style.flexDirection = FlexDirection.RowReverse;
             row.style.justifyContent = Justify.Center;
@@ -1021,13 +986,13 @@ namespace Alhaq.Game.UI.Screens
             if (ready)
             {
                 Anim.Pulse(basket, 0.06f, 0.8f);
-                El.Button(Loc.T("افتح السلة"), () =>
+                El.Button("افتح السلة", () =>
                 {
                     var got = Progress.OpenChest(p);
                     app.Save();
                     Sound.I?.Play("chest_open");
                     ui.Pop(card);
-                    Rewards(app, Loc.T("من السلة"), got);
+                    Rewards(app, "من السلة", got);
                     app.CheckAchievements(1.2f);     // «سلال الخير»
                     app.RefreshMap();
                 }, "btn-gold", card).style.marginTop = 16;
@@ -1045,8 +1010,8 @@ namespace Alhaq.Game.UI.Screens
             var p = app.Profile;
             app.RollMissions();
             VisualElement card = null;
-            card = El.Card(ui, Loc.T("مهمات اليوم"), 340, 486, () => ui.Pop(card));
-            El.Text(Loc.T("مهمات جديدة كل يوم"), "muted", card, 13).style.marginTop = 2;
+            card = El.Card(ui, "مهمات اليوم", 340, 486, () => ui.Pop(card));
+            El.Text("مهمات جديدة كل يوم", "muted", card, 13).style.marginTop = 2;
             var list = El.Box(null, card);
             list.style.marginTop = 10;
             var bonus = El.Box(null, card);
@@ -1067,8 +1032,8 @@ namespace Alhaq.Game.UI.Screens
             var ui = app.Ui;
             var p = app.Profile;
             VisualElement card = null;
-            card = El.Card(ui, Loc.T("حارتي"), 360, 600, () => ui.Pop(card));
-            El.Text(Loc.T("ابنِ حارتك بالتمر"), "muted", card, 13).style.marginTop = 2;
+            card = El.Card(ui, "حارتي", 360, 600, () => ui.Pop(card));
+            El.Text("ابنِ حارتك بالتمر", "muted", card, 13).style.marginTop = 2;
 
             // the alley scene: a sky, a sand strip, and every bought piece at its spot
             var scene = El.Box(null, card);
@@ -1099,7 +1064,7 @@ namespace Alhaq.Game.UI.Screens
 
             var count = El.Text("", "muted", card, 13);
             count.style.marginTop = 4;
-            void SetCount() => count.text = Loc.T("بنيت ") + Ar.Digits(Alhaq.Core.Alley.Built(p)) + " / " + Ar.Digits(Alhaq.Core.Alley.Pieces.Count);
+            void SetCount() => count.text = "بنيت " + Ar.Digits(Alhaq.Core.Alley.Built(p)) + " / " + Ar.Digits(Alhaq.Core.Alley.Pieces.Count);
             SetCount();
 
             // the shelf of pieces to buy, scrolling
@@ -1131,7 +1096,7 @@ namespace Alhaq.Game.UI.Screens
                     Round(cell, 14);
                     var ic = El.Img(piece.sprite, cell, 48, 48);
                     ic.style.marginTop = 8;
-                    El.Text(Loc.T(piece.name), "muted", cell, 12).style.height = 16;
+                    El.Text(piece.name, "muted", cell, 12).style.height = 16;
                     if (owns)
                     {
                         var done = new Glyph(Glyph.Kind.Check, new Color(0.24f, 0.72f, 0.45f));
@@ -1148,7 +1113,7 @@ namespace Alhaq.Game.UI.Screens
                         buy.style.opacity = afford ? 1f : 0.5f;
                         El.Tap(cell, () =>
                         {
-                            if (!Alhaq.Core.Alley.Buy(p, piece)) { if (!afford) ui.Toast(Loc.T("ما يكفي تمر")); return; }
+                            if (!Alhaq.Core.Alley.Buy(p, piece)) { if (!afford) ui.Toast("ما يكفي تمر"); return; }
                             app.Save();
                             Sound.I?.Play("buy");
                             DrawScene(); DrawShelf(); SetCount();
@@ -1170,12 +1135,12 @@ namespace Alhaq.Game.UI.Screens
             var folk = Alhaq.Core.Folk.Find(m.folk);
             bool gift = Alhaq.Core.Moments.GiftReady(p, DateTime.Now);
             VisualElement card = null;
-            card = El.Card(ui, Loc.T(m.title), 330, gift ? 440 : 388, () => ui.Pop(card));
+            card = El.Card(ui, m.title, 330, gift ? 440 : 388, () => ui.Pop(card));
 
             var who = El.Img(folk.sprite, card, 120, 120);
             who.style.marginTop = 6;
             Anim.Bob(who, 3f, 0.6f);
-            El.Text(Loc.T(folk.name) + " · " + Loc.T(folk.job), "muted", card, 13).style.marginTop = 2;
+            El.Text(folk.name + " · " + folk.job, "muted", card, 13).style.marginTop = 2;
 
             // the line in a speech bubble
             var bubble = El.Box(null, card);
@@ -1186,7 +1151,7 @@ namespace Alhaq.Game.UI.Screens
             bubble.style.borderBottomWidth = 4;
             bubble.style.borderBottomColor = new Color(0.93f, 0.86f, 0.74f);
             Round(bubble, 16);
-            var line = El.Text(Loc.T(m.line), "h3", bubble, 18);
+            var line = El.Text(m.line, "h3", bubble, 18);
             line.style.whiteSpace = WhiteSpace.Normal;
             line.style.unityTextAlign = TextAnchor.MiddleCenter;
 
@@ -1208,7 +1173,7 @@ namespace Alhaq.Game.UI.Screens
                 b.style.flexDirection = FlexDirection.RowReverse;
                 b.style.alignItems = Align.Center;
                 b.style.justifyContent = Justify.Center;
-                El.Text(Loc.T("خذ هديتك"), "btn-label", b, 18).style.marginLeft = 10;
+                El.Text("خذ هديتك", "btn-label", b, 18).style.marginLeft = 10;
                 El.Text(Ar.Digits(Alhaq.Core.Moments.Dates), "btn-label", b, 18).style.marginLeft = 4;
                 El.Img("play/coin", b, 12, 17);
             }
@@ -1225,8 +1190,8 @@ namespace Alhaq.Game.UI.Screens
             var p = app.Profile;
             Alhaq.Core.Kashta.Roll(p, DateTime.Now);
             VisualElement card = null;
-            card = El.Card(ui, Loc.T("الكشتة"), 340, 560, () => ui.Pop(card));
-            El.Text(Loc.T("كل فوز يجيب حطب للنار"), "muted", card, 13).style.marginTop = 2;
+            card = El.Card(ui, "الكشتة", 340, 560, () => ui.Pop(card));
+            El.Text("كل فوز يجيب حطب للنار", "muted", card, 13).style.marginTop = 2;
 
             // the fire: a bar that fills, with the wood counted beside it
             var fire = El.Box(null, card);
@@ -1265,11 +1230,11 @@ namespace Alhaq.Game.UI.Screens
                     row.style.borderBottomWidth = 4;
                     row.style.borderBottomColor = ready ? new Color(1f, 0.79f, 0.24f) : new Color(0.92f, 0.86f, 0.78f);
                     Round(row, 14);
-                    var name = El.Text(Loc.T(ladder[rung].name), "h3", row, 16);
-                    El.Rect(name, Loc.En ? 14 : 110, 0, 176, 52);
-                    name.style.unityTextAlign = Loc.En ? TextAnchor.MiddleLeft : TextAnchor.MiddleRight;
+                    var name = El.Text(ladder[rung].name, "h3", row, 16);
+                    El.Rect(name, 110, 0, 176, 52);
+                    name.style.unityTextAlign = TextAnchor.MiddleRight;
                     var side = El.Box(null, row);
-                    El.Rect(side, Loc.En ? 196 : 10, 4, 96, 46);
+                    El.Rect(side, 10, 4, 96, 46);
                     side.style.flexDirection = FlexDirection.Row;
                     side.style.alignItems = Align.Center;
                     side.style.justifyContent = Justify.Center;
@@ -1281,12 +1246,12 @@ namespace Alhaq.Game.UI.Screens
                     }
                     else if (ready)
                     {
-                        El.Button(Loc.T("خذها"), () =>
+                        El.Button("خذها", () =>
                         {
                             if (!Alhaq.Core.Kashta.Claim(p, rung, out var reward, out bool look)) return;
                             app.Save();
                             Sound.I?.Play("coins_burst");
-                            if (look) ui.Toast(Loc.T("لوك الكشتة صار لك!"));
+                            if (look) ui.Toast("لوك الكشتة صار لك!");
                             else if (reward.kind == RewardKind.Coins && reward.amount > 0) ui.Toast("+" + Ar.Num(reward.amount));
                             app.RefreshMap();
                             Draw();
@@ -1311,9 +1276,9 @@ namespace Alhaq.Game.UI.Screens
             Alhaq.Core.League.Roll(p, DateTime.Now);
             VisualElement card = null;
             bool prize = Alhaq.Core.League.PrizeReady(p);
-            card = El.Card(ui, Loc.T("دوري الحواري"), 340, prize ? 560 : 500, () => ui.Pop(card));
-            El.Text(Loc.T("كل مرحلة تكسبها تعطي حارتنا نقاط"), "muted", card, 13).style.marginTop = 2;
-            var cap = El.Text(Loc.T("اليوم: ") + Ar.Digits(p.leagueToday) + " / " + Ar.Digits(Alhaq.Core.League.DayCap), "muted", card, 13);
+            card = El.Card(ui, "دوري الحواري", 340, prize ? 560 : 500, () => ui.Pop(card));
+            El.Text("كل مرحلة تكسبها تعطي حارتنا نقاط", "muted", card, 13).style.marginTop = 2;
+            var cap = El.Text("اليوم: " + Ar.Digits(p.leagueToday) + " / " + Ar.Digits(Alhaq.Core.League.DayCap), "muted", card, 13);
             cap.style.marginTop = 2;
 
             var list = El.Box(null, card);
@@ -1330,24 +1295,24 @@ namespace Alhaq.Game.UI.Screens
                 row.style.borderBottomColor = r.ours ? new Color(1f, 0.79f, 0.24f) : new Color(0.92f, 0.86f, 0.78f);
                 Round(row, 12);
                 var place = El.Text(Ar.Digits(i + 1), "num", row, 17);
-                El.Rect(place, Loc.En ? 10 : 262, 0, 30, 42);
+                El.Rect(place, 262, 0, 30, 42);
                 place.style.unityTextAlign = TextAnchor.MiddleCenter;
                 place.style.color = i == 0 ? new Color(0.85f, 0.6f, 0.1f) : new Color(0.55f, 0.48f, 0.4f);
-                var name = El.Text(Loc.T(r.name), "h3", row, 16);
-                El.Rect(name, Loc.En ? 46 : 70, 0, 186, 42);
-                name.style.unityTextAlign = Loc.En ? TextAnchor.MiddleLeft : TextAnchor.MiddleRight;
+                var name = El.Text(r.name, "h3", row, 16);
+                El.Rect(name, 70, 0, 186, 42);
+                name.style.unityTextAlign = TextAnchor.MiddleRight;
                 var pts = El.Text(Ar.Digits(r.points), "num", row, 17);
-                El.Rect(pts, Loc.En ? 240 : 12, 0, 50, 42);
+                El.Rect(pts, 12, 0, 50, 42);
                 pts.style.unityTextAlign = TextAnchor.MiddleCenter;
             }
             if (prize)
             {
-                var b = El.Button(Loc.T("خذ جائزة الأسبوع الماضي"), () =>
+                var b = El.Button("خذ جائزة الأسبوع الماضي", () =>
                 {
                     if (!Alhaq.Core.League.TakePrize(p, out int place, out int coins)) return;
                     app.Save();
                     Sound.I?.Play("coins_burst");
-                    ui.Toast(Loc.T("المركز ") + Ar.Digits(place) + "  +" + Ar.Num(coins));
+                    ui.Toast("المركز " + Ar.Digits(place) + "  +" + Ar.Num(coins));
                     app.RefreshMap();
                     ui.Pop(card);
                 }, "btn-gold", card);
@@ -1364,8 +1329,8 @@ namespace Alhaq.Game.UI.Screens
             var ui = app.Ui;
             var p = app.Profile;
             VisualElement card = null;
-            card = El.Card(ui, Loc.T("رقصة الفوز"), 340, 520, () => ui.Pop(card));
-            El.Text(Loc.T("تنفتح الرقصات مع النجوم"), "muted", card, 13).style.marginTop = 2;
+            card = El.Card(ui, "رقصة الفوز", 340, 520, () => ui.Pop(card));
+            El.Text("تنفتح الرقصات مع النجوم", "muted", card, 13).style.marginTop = 2;
             var list = El.Box(null, card);
             list.style.marginTop = 10;
             void Draw()
@@ -1382,12 +1347,12 @@ namespace Alhaq.Game.UI.Screens
                     row.style.borderBottomWidth = 4;
                     row.style.borderBottomColor = on ? new Color(1f, 0.79f, 0.24f) : new Color(0.92f, 0.86f, 0.78f);
                     Round(row, 16);
-                    var name = El.Text(Loc.T(d.name), "h3", row, 18);
-                    El.Rect(name, Loc.En ? 14 : 120, 0, 166, 60);
-                    name.style.unityTextAlign = Loc.En ? TextAnchor.MiddleLeft : TextAnchor.MiddleRight;
+                    var name = El.Text(d.name, "h3", row, 18);
+                    El.Rect(name, 120, 0, 166, 60);
+                    name.style.unityTextAlign = TextAnchor.MiddleRight;
                     if (!open) name.style.opacity = 0.55f;
                     var side = El.Box(null, row);
-                    El.Rect(side, Loc.En ? 190 : 10, 6, 100, 48);
+                    El.Rect(side, 10, 6, 100, 48);
                     side.style.flexDirection = FlexDirection.Row;
                     side.style.alignItems = Align.Center;
                     side.style.justifyContent = Justify.Center;
@@ -1400,7 +1365,7 @@ namespace Alhaq.Game.UI.Screens
                     else if (open)
                     {
                         int id = d.id;
-                        El.Button(Loc.T("اختر"), () =>
+                        El.Button("اختر", () =>
                         {
                             if (!Alhaq.Core.Dances.Pick(p, id)) return;
                             app.Save();
@@ -1433,26 +1398,25 @@ namespace Alhaq.Game.UI.Screens
             row.style.borderBottomColor = new Color(0.92f, 0.86f, 0.78f);
             Round(row, 18);
             // the line, top right (the card reads right to left)
-            var text = El.Text(Loc.T(m.Text).Replace("{0}", Ar.Digits(m.target)), "body", row, 15);
+            var text = El.Text(m.Text.Replace("{0}", Ar.Digits(m.target)), "body", row, 15);
             El.Rect(text, 104, 10, 186, 26);
-            text.style.unityTextAlign = Loc.En ? TextAnchor.MiddleLeft : TextAnchor.MiddleRight;
-            if (Loc.En) El.Rect(text, 12, 10, 186, 26);
+            text.style.unityTextAlign = TextAnchor.MiddleRight;
             // the progress bar under it, with the count
-            float bx = Loc.En ? 12 : 104, bw = 186;
+            float bx = 104, bw = 186;
             var track = El.Box(null, row);
             El.Rect(track, bx, 46, bw, 14);
             track.style.backgroundColor = new Color(0.94f, 0.9f, 0.84f);
             Round(track, 7);
             var fill = El.Box(null, track);
             float k = Mathf.Clamp01(m.progress / (float)m.target);
-            El.Rect(fill, Loc.En ? 0 : bw * (1 - k), 0, bw * k, 14);
+            El.Rect(fill, bw * (1 - k), 0, bw * k, 14);
             fill.style.backgroundColor = m.Done ? new Color(0.24f, 0.72f, 0.45f) : new Color(1f, 0.79f, 0.24f);
             Round(fill, 7);
             var count = El.Text(Ar.Digits(m.progress) + "/" + Ar.Digits(m.target), "muted", row, 12);
             El.Rect(count, bx, 62, bw, 20);
             // the prize and the button, on the left
             var side = El.Box(null, row);
-            El.Rect(side, Loc.En ? 206 : 8, 8, 88, 76);
+            El.Rect(side, 8, 8, 88, 76);
             side.style.alignItems = Align.Center;
             side.style.justifyContent = Justify.Center;
             var prize = El.Box(null, side);
@@ -1468,7 +1432,7 @@ namespace Alhaq.Game.UI.Screens
             }
             else if (m.Done)
             {
-                var take = El.Button(Loc.T("خذها"), () =>
+                var take = El.Button("خذها", () =>
                 {
                     if (!Alhaq.Core.Missions.Claim(app.Profile, slot, out _)) return;
                     app.Save();
@@ -1481,7 +1445,7 @@ namespace Alhaq.Game.UI.Screens
             }
             else
             {
-                var go = El.Text(Loc.T("ما خلصت"), "muted", side, 12);
+                var go = El.Text("ما خلصت", "muted", side, 12);
                 go.style.marginTop = 8;
             }
         }
@@ -1497,19 +1461,19 @@ namespace Alhaq.Game.UI.Screens
             line.style.flexDirection = FlexDirection.RowReverse;
             line.style.alignItems = Align.Center;
             El.Img("map/date_basket", line, 40, 36);
-            var t = El.Text(got ? Loc.T("أخذت جائزة اليوم كلها! ارجع بكرة")
-                                : Loc.T("خلّص الثلاث وخذ جائزة زيادة"), "body", line, 14);
+            var t = El.Text(got ? "أخذت جائزة اليوم كلها! ارجع بكرة"
+                                : "خلّص الثلاث وخذ جائزة زيادة", "body", line, 14);
             t.style.marginRight = 8;
             if (Alhaq.Core.Missions.BonusReady(p))
             {
-                var b = El.Button(Loc.T("افتح الجائزة"), () =>
+                var b = El.Button("افتح الجائزة", () =>
                 {
                     if (!Alhaq.Core.Missions.ClaimBonus(p, out var rewards)) return;
                     app.Save();
                     Sound.I?.Play("chest_open");
                     redraw();
                     app.RefreshMap();
-                    Rewards(app, Loc.T("جائزة المهمات"), rewards);
+                    Rewards(app, "جائزة المهمات", rewards);
                 }, "btn-gold", box);
                 b.style.marginTop = 10;
                 Anim.Pulse(b, 0.06f, 0.8f);
@@ -1528,7 +1492,7 @@ namespace Alhaq.Game.UI.Screens
             row.style.marginTop = 18;
             int i = 0;
             foreach (var r in got) { var t = El.RewardTile(r, row, 58); Anim.Stamp(t, 0.1f + 0.15f * i++); }
-            El.Button(Loc.T("حلو!"), () => ui.Pop(card), "", card).style.marginTop = 20;
+            El.Button("حلو!", () => ui.Pop(card), "", card).style.marginTop = 20;
             Sound.I?.Play("coins_burst");
             ui.Push(card);
         }
@@ -1543,19 +1507,19 @@ namespace Alhaq.Game.UI.Screens
             var ui = app.Ui;
             var p = app.Profile;
             VisualElement card = null;
-            card = El.Card(ui, Loc.T("افتح كل المراحل"), 320, 372, () => ui.Pop(card));
+            card = El.Card(ui, "افتح كل المراحل", 320, 372, () => ui.Pop(card));
             var pic = El.Img("map/tray_current", card, 84);
             pic.style.marginTop = 6;
             bool chapterDone = Progress.HighestBeaten(p) >= Chapters.FirstLength;     // he beat the first boss: this is the gate
-            var body = El.Text(p.allLevels ? Loc.T("كل المراحل مفتوحة لك. كمّل مرحلة ورا مرحلة واستمتع!")
-                : chapterDone ? Loc.T("خلّصت الأحساء! كمّل باقي الشابترات مرحلة ورا مرحلة")
-                : Loc.T("أول شابتر ببلاش. اشتري اللعبة وتكمّل بعده مرحلة ورا مرحلة"), "body", card, 15);
+            var body = El.Text(p.allLevels ? "كل المراحل مفتوحة لك. كمّل مرحلة ورا مرحلة واستمتع!"
+                : chapterDone ? "خلّصت الأحساء! كمّل باقي الشابترات مرحلة ورا مرحلة"
+                : "أول شابتر ببلاش. اشتري اللعبة وتكمّل بعده مرحلة ورا مرحلة", "body", card, 15);
             body.style.whiteSpace = WhiteSpace.Normal;
             body.style.unityTextAlign = TextAnchor.MiddleCenter;
             body.style.marginTop = 10;
             if (!p.allLevels)
             {
-                var next = El.Text(chapterDone ? "" : Loc.T("أو خلّص ") + Ar.Level(Progress.Current(p)) + Loc.T(" أول"), "muted", card, 13);
+                var next = El.Text(chapterDone ? "" : "أو خلّص " + Ar.Level(Progress.Current(p)) + " أول", "muted", card, 13);
                 next.style.marginTop = 6;
                 void Opened()
                 {
@@ -1563,22 +1527,22 @@ namespace Alhaq.Game.UI.Screens
                     app.Save();
                     app.RefreshMap();
                     ui.Pop(card);
-                    ui.Toast(Loc.T("كل المراحل مفتوحة لك. استمتع!"));
+                    ui.Toast("كل المراحل مفتوحة لك. استمتع!");
                 }
                 string price = Purchases.Available ? Purchases.Price(Purchases.UnlockAllId) : null;
                 bool free = !Purchases.Available && Purchases.FreeUntilTheStoreOpens;
-                var buy = El.Button(price ?? (free ? Loc.T("افتحها مجانًا") : Loc.T("قريبًا")), () =>
+                var buy = El.Button(price ?? (free ? "افتحها مجانًا" : "قريبًا"), () =>
                 {
                     if (free) { Opened(); return; }
-                    if (!Purchases.Available) { ui.Toast(Loc.T("الشراء يجي في تحديث قادم")); return; }
+                    if (!Purchases.Available) { ui.Toast("الشراء يجي في تحديث قادم"); return; }
                     Purchases.Buy(Purchases.UnlockAllId, ok => { if (ok) Opened(); });
                 }, Purchases.Available || free ? "btn-gold" : "btn-disabled", card);
                 buy.style.marginTop = 14;
-                var restore = El.Text(Loc.T("استرجاع الشراء"), "muted", card, 13);
+                var restore = El.Text("استرجاع الشراء", "muted", card, 13);
                 restore.style.marginTop = 10;
                 El.Tap(restore, () =>
                 {
-                    if (!Purchases.Available) { ui.Toast(Loc.T("الشراء يجي في تحديث قادم")); return; }
+                    if (!Purchases.Available) { ui.Toast("الشراء يجي في تحديث قادم"); return; }
                     Purchases.Restore(ok => { if (ok) Opened(); });
                 });
             }
@@ -1591,9 +1555,9 @@ namespace Alhaq.Game.UI.Screens
             var p = app.Profile;
             var today = DateTime.Now;
             VisualElement card = null;
-            card = El.Card(ui, Loc.T("الهدية"), 340, 484, () => ui.Pop(card));
+            card = El.Card(ui, "الهدية", 340, 484, () => ui.Pop(card));
             bool ready = Progress.GiftReady(p, Progress.DayKey(today));
-            var hint = El.Text(ready ? Loc.T("اختر صندوق واحد") : Loc.T("ارجع بكرة لهدية جديدة"), "body", card, 16);
+            var hint = El.Text(ready ? "اختر صندوق واحد" : "ارجع بكرة لهدية جديدة", "body", card, 16);
             var grid = El.Box(null, card);
             grid.style.flexDirection = FlexDirection.RowReverse;
             grid.style.flexWrap = Wrap.Wrap;
@@ -1601,7 +1565,7 @@ namespace Alhaq.Game.UI.Screens
             grid.style.width = 300;
             grid.style.marginTop = 10;
             // seven days in a row: a dot per day, the seventh a date coin (it pays a bonus)
-            El.Text(Loc.T("افتح الهدية سبعة أيام ورا بعض"), "muted", card, 12).style.marginTop = 8;
+            El.Text("افتح الهدية سبعة أيام ورا بعض", "muted", card, 12).style.marginTop = 8;
             var streak = El.Box(null, card);
             streak.style.flexDirection = FlexDirection.RowReverse;
             streak.style.alignItems = Align.Center;
@@ -1659,9 +1623,9 @@ namespace Alhaq.Game.UI.Screens
                         tiles[j].style.opacity = j == k ? 1f : 0.45f;
                         if (j == k) { tiles[j].style.backgroundColor = new Color(1f, 0.93f, 0.7f); Anim.Stamp(tile, 0.05f); }
                     }
-                    hint.text = Loc.T("مبروك!");
+                    hint.text = "مبروك!";
                     ShowStreak();
-                    if (p.giftStreak == 7) ui.Toast(Loc.T("سبعة أيام ورا بعض! ") + Ar.Num(Progress.GiftStreakBonus) + "+");
+                    if (p.giftStreak == 7) ui.Toast("سبعة أيام ورا بعض! " + Ar.Num(Progress.GiftStreakBonus) + "+");
                     app.RefreshMap();
                 });
             }
@@ -1680,7 +1644,7 @@ namespace Alhaq.Game.UI.Screens
             El.Text(Progress.ItemHelp(item), "body", card, 15).style.marginTop = 8;
             BuyButton(card, price, p.coins >= price, () =>
             {
-                if (!Progress.Buy(p, item)) { ui.Toast(Loc.T("ما عندك تمر كافي")); return; }
+                if (!Progress.Buy(p, item)) { ui.Toast("ما عندك تمر كافي"); return; }
                 app.Save();
                 Sound.I?.Play("coin");
                 ui.Pop(card);
@@ -1701,7 +1665,7 @@ namespace Alhaq.Game.UI.Screens
             El.Text(Progress.BoostHelp(boost, w), "body", card, 15).style.marginTop = 8;
             BuyButton(card, price, p.coins >= price, () =>
             {
-                if (!Progress.Buy(p, boost)) { ui.Toast(Loc.T("ما عندك تمر كافي")); return; }
+                if (!Progress.Buy(p, boost)) { ui.Toast("ما عندك تمر كافي"); return; }
                 app.Save();
                 Sound.I?.Play("coin");
                 ui.Pop(card);
@@ -1720,10 +1684,10 @@ namespace Alhaq.Game.UI.Screens
             card = El.Card(ui, Progress.GearName(g, w), 300, 390, () => ui.Pop(card));
             El.Img(El.ShotSprite(g, w, p), card, 70).style.marginTop = 10;
             El.Text(Progress.GearHelp(g), "body", card, 15).style.marginTop = 8;
-            El.Text(Loc.T("خلصت. كل مستوى تلعبه فيها ياخذ وحدة"), "muted", card, 13).style.marginTop = 6;
+            El.Text("خلصت. كل مستوى تلعبه فيها ياخذ وحدة", "muted", card, 13).style.marginTop = 6;
             BuyButton(card, price, p.coins >= price, () =>
             {
-                if (!Progress.Buy(p, g)) { ui.Toast(Loc.T("ما عندك تمر كافي")); return; }
+                if (!Progress.Buy(p, g)) { ui.Toast("ما عندك تمر كافي"); return; }
                 app.Save();
                 Sound.I?.Play("coin");
                 ui.Pop(card);
@@ -1738,7 +1702,7 @@ namespace Alhaq.Game.UI.Screens
             b.Clear();
             b.style.marginTop = 18;
             b.style.width = 200;
-            El.Text(Loc.T("اشترِ"), "btn-label", b, 20);
+            El.Text("اشترِ", "btn-label", b, 20);
             var pr = El.Box(null, b);
             pr.style.flexDirection = FlexDirection.Row;
             pr.style.alignItems = Align.Center;
@@ -1756,14 +1720,14 @@ namespace Alhaq.Game.UI.Screens
             var p = app.Profile;
             string name = item ? Progress.ItemNames[r.index] : special ? Progress.GearName((Gear)r.index, p.weapon)
                         : Progress.BoostName((Boost)r.index, p);
-            card = El.Card(ui, Loc.T("جديد!"), 300, 400, () => { ui.Pop(card); closed?.Invoke(); });
+            card = El.Card(ui, "جديد!", 300, 400, () => { ui.Pop(card); closed?.Invoke(); });
             var icon = El.Img(El.RewardIcon(r), card, 90);
             icon.style.marginTop = 6;
             Anim.Stamp(icon, 0.15f);
             El.Text(name, "h2", card, 24).style.marginTop = 4;
             El.Text(item ? Progress.ItemHelp((Item)r.index) : special ? Progress.GearHelp((Gear)r.index) : Progress.BoostHelp((Boost)r.index, p), "body", card, 15).style.marginTop = 6;
-            El.Text(Loc.T("هدية: ") + Ar.Times(r.amount), "muted", card, 14).style.marginTop = 6;
-            El.Button(Loc.T("يلا"), () => { ui.Pop(card); closed?.Invoke(); }, "", card).style.marginTop = 14;
+            El.Text("هدية: " + Ar.Times(r.amount), "muted", card, 14).style.marginTop = 6;
+            El.Button("يلا", () => { ui.Pop(card); closed?.Invoke(); }, "", card).style.marginTop = 14;
             Sound.I?.Play("unlock");
             ui.Push(card);
         }
@@ -1773,15 +1737,15 @@ namespace Alhaq.Game.UI.Screens
             var ui = app.Ui;
             VisualElement card = null;
             var p = app.Profile;
-            card = El.Card(ui, Loc.T("ذخيرة جديدة!"), 300, 400, () => ui.Pop(card));
+            card = El.Card(ui, "ذخيرة جديدة!", 300, 400, () => ui.Pop(card));
             var icon = El.Img(El.ShotSprite(g, p.weapon, p), card, 100);
             icon.style.marginTop = 6;
             Anim.Stamp(icon, 0.2f);
             El.Text(Progress.GearName(g, p.weapon), "h2", card, 24).style.marginTop = 4;
             El.Text(Progress.GearHelp(g), "body", card, 15).style.marginTop = 6;
-            if (Progress.IsSpecial(g)) El.Text(Loc.T("هدية: ") + Ar.Times(Progress.StarterSupply), "h3", card, 15).style.marginTop = 6;
-            El.Text(Loc.T(Progress.IsSpecial(g) ? "اختارها من بطاقة المستوى، كل مستوى ياخذ وحدة" : "اختارها من بطاقة المستوى"), "muted", card, 13).style.marginTop = 6;
-            El.Button(Loc.T("يلا"), () => ui.Pop(card), "", card).style.marginTop = 14;
+            if (Progress.IsSpecial(g)) El.Text("هدية: " + Ar.Times(Progress.StarterSupply), "h3", card, 15).style.marginTop = 6;
+            El.Text((Progress.IsSpecial(g) ? "اختارها من بطاقة المستوى، كل مستوى ياخذ وحدة" : "اختارها من بطاقة المستوى"), "muted", card, 13).style.marginTop = 6;
+            El.Button("يلا", () => ui.Pop(card), "", card).style.marginTop = 14;
             Sound.I?.Play("unlock");
             ui.Push(card);
         }

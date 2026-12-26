@@ -47,23 +47,11 @@ namespace Alhaq.Game.UI.Screens
             El.Rect(_hangR, 220.75f, 392f, 161.75f, 115f);
             // the hanging blocks' numbers, centred on the white plates in the art: each plate's centre and size were
             // measured from hang_left.png and hang_right.png (drawn at a quarter of their pixel size)
-            Num(_hangL, Loc.T("٤٨"), 54f, 64.5f, 33f, 20f, 14);
-            Num(_hangL, Loc.T("٢٤"), 127.4f, 65.6f, 28f, 17f, 14);
-            Num(_hangR, Loc.T("٣"), 87.4f, 73.5f, 39f, 23.8f, 16);
+            Num(_hangL, "٤٨", 54f, 64.5f, 33f, 20f, 14);
+            Num(_hangL, "٢٤", 127.4f, 65.6f, 28f, 17f, 14);
+            Num(_hangR, "٣", 87.4f, 73.5f, 39f, 23.8f, 16);
             _logo = El.Img("title/logo", _frame, 331, 226);
             El.Rect(_logo, 32.75f, 142, 331, 226);
-            if (Loc.En)
-            {
-                // the game's name in English over the Arabic logo: white on a dark copy of itself, so it reads on the sky
-                for (int i = 0; i < 2; i++)
-                {
-                    var en = El.Text("Save the Dates!", "white", _frame, 31);
-                    El.Rect(en, 20, i == 0 ? 99.5f : 96, 350, 44);
-                    en.style.unityTextAlign = TextAnchor.MiddleCenter;
-                    en.style.unityFontDefinition = FontDefinition.FromFont(UiRoot.Extra);
-                    if (i == 0) en.style.color = new Color(0.33f, 0.16f, 0.07f);
-                }
-            }
             _goat = El.Img("title/goat", _frame, 125.75f, 124.25f);
             El.Rect(_goat, 286.25f, 569.75f, 125.75f, 124.25f);
             _kid = El.Img("title/kid", _frame, 161.25f, 225.75f);
@@ -87,7 +75,7 @@ namespace Alhaq.Game.UI.Screens
             El.Rect(bubble, 0, 0, 128, 36);
             bubble.style.backgroundColor = Color.white;
             bubble.style.borderTopLeftRadius = bubble.style.borderTopRightRadius = bubble.style.borderBottomLeftRadius = bubble.style.borderBottomRightRadius = 18;
-            var hello = _helloText = El.Text(Loc.T("أنا حمودي!"), "h3", bubble, 18);
+            var hello = _helloText = El.Text("أنا حمودي!", "h3", bubble, 18);
             El.Rect(hello, 0, 0, 128, 34);
             hello.style.unityTextAlign = TextAnchor.MiddleCenter;
             hello.style.marginLeft = 0; hello.style.marginRight = 0; hello.style.marginTop = 0; hello.style.marginBottom = 0;
@@ -104,9 +92,8 @@ namespace Alhaq.Game.UI.Screens
             playRow.pickingMode = PickingMode.Ignore;
             var tri = new Glyph(Glyph.Kind.Play, Color.white);
             tri.style.width = 26; tri.style.height = 26; tri.style.marginLeft = 10;
-            if (Loc.En) tri.style.scale = new Scale(new Vector3(-1f, 1f, 1f));      // the arrow points the way the language reads
             playRow.Add(tri);
-            var label = El.Text(Loc.T("العب"), "white", playRow, 30);
+            var label = El.Text("العب", "white", playRow, 30);
             El.Tap(_play, () => app.FromTitle());
 
             var settings = El.Img("title/settings_button", _frame, 58, 63);
@@ -150,7 +137,7 @@ namespace Alhaq.Game.UI.Screens
             _kid.style.display = roya ? DisplayStyle.None : DisplayStyle.Flex;
             _roya.style.display = _royaBall.style.display = roya ? DisplayStyle.Flex : DisplayStyle.None;
             if (roya) _roya.Dress(p, true);
-            _helloText.text = Loc.T(roya ? "أنا رؤيا!" : "أنا حمودي!");
+            _helloText.text = (roya ? "أنا رؤيا!" : "أنا حمودي!");
             Anim.Pulse(_play, 0.04f, 1.2f);
             Anim.PopIn(_logo, 0.1f);
             Anim.PopIn(_hello, 0.5f);

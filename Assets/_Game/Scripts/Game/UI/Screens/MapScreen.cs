@@ -160,7 +160,7 @@ namespace Alhaq.Game.UI.Screens
             _dailyDay.style.color = new Color(0.24f, 0.24f, 0.33f);
             var plate = El.Img("map/daily_label_plate", _daily, 80, 26);
             El.Rect(plate, -4, 62, 80, 26);
-            var pl = El.Text(Loc.Pick("تحدي اليوم", "Daily"), "white", plate, 13);       // the plate is small: one word in English
+            var pl = El.Text("تحدي اليوم", "white", plate, 13);       // the plate is small: one word in English
             El.Rect(pl, 0, 0, 80, 25);
             _dailyLock = El.Box(null, _daily);
             El.Rect(_dailyLock, 24, 18, 24, 24);
@@ -179,7 +179,7 @@ namespace Alhaq.Game.UI.Screens
             El.Tap(_missions, () => app.OpenMissions());
             var mplate = El.Img("map/daily_label_plate", _missions, 80, 26);
             El.Rect(mplate, -4, 62, 80, 26);
-            var mpl = El.Text(Loc.Pick("المهمات", "Missions"), "white", mplate, 13);
+            var mpl = El.Text("المهمات", "white", mplate, 13);
             El.Rect(mpl, 0, 0, 80, 25);
             _missionsBadge = El.Img("play/badge", _missions, 20, 20);
             El.Rect(_missionsBadge, 54, -4, 20, 20);
@@ -211,10 +211,10 @@ namespace Alhaq.Game.UI.Screens
             // four buttons: المتجر, الإنجازات, الخريطة (lit: the page you are on), الهدية
             var hl = El.Img("map/nav_highlight", navCol, 96, 62);
             El.Rect(hl, 244 - 48, 8, 96, 62);
-            NavButton(navCol, "map/nav_icon_shop", Loc.T("المتجر"), 49, () => app.OpenShop(0), 30.5f, 35.25f);
-            _trophy = NavButton(navCol, "map/nav_icon_trophy", Loc.T("الإنجازات"), 146, () => app.OpenAchievements(), 36, 37);
-            NavButton(navCol, "map/nav_icon_map", Loc.T("الخريطة"), 244, () => ScrollToCurrent(true), 26, 34);
-            var gift = NavButton(navCol, "map/nav_icon_gift", Loc.T("الهدية"), 341, () => app.OpenGift(), 34, 35);
+            NavButton(navCol, "map/nav_icon_shop", "المتجر", 49, () => app.OpenShop(0), 30.5f, 35.25f);
+            _trophy = NavButton(navCol, "map/nav_icon_trophy", "الإنجازات", 146, () => app.OpenAchievements(), 36, 37);
+            NavButton(navCol, "map/nav_icon_map", "الخريطة", 244, () => ScrollToCurrent(true), 26, 34);
+            var gift = NavButton(navCol, "map/nav_icon_gift", "الهدية", 341, () => app.OpenGift(), 34, 35);
             _giftDot = gift;
 
             // ---- تحدي الأسبوع, on the right like تحدي اليوم on the left
@@ -226,7 +226,7 @@ namespace Alhaq.Game.UI.Screens
             El.Tap(_weekly, () => app.PlayWeekly());
             var wplate = El.Img("map/daily_label_plate", _weekly, 88, 26);
             El.Rect(wplate, -8, 62, 88, 26);
-            var wpl = El.Text(Loc.Pick("تحدي الأسبوع", "Weekly"), "white", wplate, 13);
+            var wpl = El.Text("تحدي الأسبوع", "white", wplate, 13);
             El.Rect(wpl, 0, 0, 88, 25);
             _weeklyLock = El.Box(null, _weekly);
             El.Rect(_weeklyLock, 24, 18, 24, 24);
@@ -244,7 +244,7 @@ namespace Alhaq.Game.UI.Screens
             El.Tap(_endless, () => app.PlayEndless());
             var eplate = El.Img("map/daily_label_plate", _endless, 88, 26);
             El.Rect(eplate, -8, 62, 88, 26);
-            var epl = El.Text(Loc.Pick("بلا نهاية", "Endless"), "white", eplate, 13);
+            var epl = El.Text("بلا نهاية", "white", eplate, 13);
             El.Rect(epl, 0, 0, 88, 25);
             _endlessLock = El.Box(null, _endless);
             El.Rect(_endlessLock, 24, 18, 24, 24);
@@ -263,7 +263,7 @@ namespace Alhaq.Game.UI.Screens
             El.Tap(_league, () => app.OpenLeague());
             var lgplate = El.Img("map/daily_label_plate", _league, 88, 26);
             El.Rect(lgplate, -8, 62, 88, 26);
-            var lgpl = El.Text(Loc.Pick("الدوري", "League"), "white", lgplate, 13);
+            var lgpl = El.Text("الدوري", "white", lgplate, 13);
             El.Rect(lgpl, 0, 0, 88, 25);
             _leagueBadge = El.Img("play/badge", _league, 20, 20);
             El.Rect(_leagueBadge, 54, -4, 20, 20);
@@ -279,7 +279,7 @@ namespace Alhaq.Game.UI.Screens
             El.Tap(_moment, () => app.OpenMoment());
             var momplate = El.Img("map/daily_label_plate", _moment, 84, 26);
             El.Rect(momplate, -10, 76, 84, 26);
-            var mompl = El.Text(Loc.Pick("الحارة", "The alley"), "white", momplate, 12);
+            var mompl = El.Text("الحارة", "white", momplate, 12);
             El.Rect(mompl, 0, 0, 84, 25);
             _momentBadge = El.Img("play/badge", _moment, 20, 20);
             El.Rect(_momentBadge, 48, -4, 20, 20);
@@ -431,7 +431,7 @@ namespace Alhaq.Game.UI.Screens
             plate.style.borderTopColor = plate.style.borderBottomColor = plate.style.borderLeftColor = plate.style.borderRightColor = Color.white;
             var name = El.Text(Generator.WorldNames[w - 1], "white", plate, w == 5 ? 19 : 22);
             El.Rect(name, 0, 2, r.width - 6, 30);
-            var sub = El.Text(Loc.T("المستويات ") + Ar.RegionLevels(w), "white", plate, 12);
+            var sub = El.Text("المستويات " + Ar.RegionLevels(w), "white", plate, 12);
             El.Rect(sub, 0, 29, r.width - 6, 17);
             sub.style.color = (Color)new Color32(0xCF, 0xF2, 0xDE, 0xFF);
             return root;
@@ -988,12 +988,12 @@ namespace Alhaq.Game.UI.Screens
             plate.style.borderTopLeftRadius = plate.style.borderTopRightRadius = plate.style.borderBottomLeftRadius = plate.style.borderBottomRightRadius = 14;
             plate.style.borderTopWidth = plate.style.borderBottomWidth = plate.style.borderLeftWidth = plate.style.borderRightWidth = 4;
             plate.style.borderTopColor = plate.style.borderBottomColor = plate.style.borderLeftColor = plate.style.borderRightColor = Color.white;
-            var hello = El.Text(Loc.T("أهلًا بك في"), "white", plate, 17);
+            var hello = El.Text("أهلًا بك في", "white", plate, 17);
             El.Rect(hello, 0, 10, w - 8, 24);
             hello.style.color = (Color)new Color32(0xCF, 0xF2, 0xDE, 0xFF);
             var name = El.Text(Generator.WorldNames[world - 1], "white", plate, world == 5 ? 34 : 40);
             El.Rect(name, 0, 34, w - 8, 52);
-            var sub = El.Text(Loc.T("المستويات ") + Ar.RegionLevels(world), "white", plate, 15);
+            var sub = El.Text("المستويات " + Ar.RegionLevels(world), "white", plate, 15);
             El.Rect(sub, 0, 90, w - 8, 24);
             sub.style.color = (Color)new Color32(0xCF, 0xF2, 0xDE, 0xFF);
             sign.style.translate = new Translate(0, -420f);            // off screen until the drop starts
@@ -1093,7 +1093,7 @@ namespace Alhaq.Game.UI.Screens
             if (_goals.Count == 0) { _goal.style.display = DisplayStyle.None; return; }
             _goal.style.display = DisplayStyle.Flex;
             var g = _goals[_goalIndex % _goals.Count];
-            _goalText.text = Loc.T(g.text).Replace("{0}", Ar.Digits(g.number)).Replace("{1}", g.name != null ? Loc.T(g.name) : "");
+            _goalText.text = g.text.Replace("{0}", Ar.Digits(g.number)).Replace("{1}", g.name != null ? g.name : "");
             float k = g.need > 0 ? Mathf.Clamp01(g.have / (float)g.need) : 0f;
             _goalFill.style.width = 180 * k;
             Anim.Stamp(_goal, 0f);

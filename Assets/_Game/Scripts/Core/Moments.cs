@@ -12,7 +12,7 @@ namespace Alhaq.Core
         public sealed class Moment
         {
             public string folk;        // whose moment it is (Folk.id)
-            public string title;       // Arabic; Loc.T gives the English
+            public string title;       
             public string line;        // what is said
         }
 

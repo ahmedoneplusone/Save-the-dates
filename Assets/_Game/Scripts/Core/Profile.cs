@@ -58,7 +58,6 @@ namespace Alhaq.Core
         public bool tutorialDone;                         // the first aim hint has been shown and used
         public List<string> tips = new List<string>();    // the tips already read (Tips), by id
         public int lastLevel = 1;                         // the tray the map scrolls to
-        public bool english;                              // the language: Arabic (the default) unless English was chosen in the settings
         public string missionDay = "";                    // the day today's missions were drawn (Missions)
         public List<string> missions = new List<string>(); // "Kind:target:coins", one per mission
         public int[] missionProgress = new int[Missions.Count];
@@ -205,7 +204,6 @@ namespace Alhaq.Core
                 ["tutorialDone"] = tutorialDone,
                 ["tips"] = new List<object>(tips),
                 ["lastLevel"] = lastLevel,
-                ["english"] = english,
                 ["missionDay"] = missionDay,
                 ["missions"] = new List<object>(missions),
                 ["missionProgress"] = IntList(missionProgress),
@@ -375,7 +373,6 @@ namespace Alhaq.Core
             else Tips.ReadUpTo(p, Progress.HighestBeaten(p));    // a save from before the tips: what was met counts as read
             p.lastLevel = Math.Max(1, Math.Min(MaxLevel, o.Int("lastLevel", 1)));
             if (p.version < 2) { p.lastLevel = Math.Max(1, Chapters.FromOld(o.Int("lastLevel", 1))); p.version = CurrentVersion; }
-            p.english = o.Bool("english");
             Progress.IntroduceSpecials(p);                    // saves from before the special shots were a stock: a starter supply each
             return p;
         }
