@@ -66,7 +66,7 @@ namespace Alhaq.Core
         }
 
         /// <summary>Coins for finishing a level: grows with the level number and never shrinks (Port Plan complaints table).</summary>
-        public static int LevelReward(int levelId, int stars) => 20 + 2 * levelId + 10 * stars;
+        public static int LevelReward(int levelId, int stars) => 15 + levelId + 5 * stars;
 
         /// <summary>One coin per caught date.</summary>
         public static int CoinsForDates(int dates) => dates;

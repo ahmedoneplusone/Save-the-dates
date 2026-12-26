@@ -36,7 +36,7 @@ namespace Alhaq.Core
     {
         public const int Count = 3;
         public const int OpenAfter = Tips.HowToLastLevel;   // open once this level is beaten
-        public const int BonusCoins = 100;
+        public const int BonusCoins = 60;
         public const int BonusBit = 1 << Count;             // Profile.missionClaimed: one bit per mission, then the bonus
 
         public static bool Open(Profile p) => Progress.HighestBeaten(p) >= OpenAfter;

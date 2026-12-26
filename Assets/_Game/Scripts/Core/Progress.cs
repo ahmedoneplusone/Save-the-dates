@@ -44,11 +44,11 @@ namespace Alhaq.Core
         // ------------------------------------------------------------------ prices (coins earned in play only)
         public const int ReviveCost = 120;
         public const int ChestEvery = 20;
-        public const int ChestCoins = 100;
+        public const int ChestCoins = 60;
         public const int StarterSupply = 3;
         public const int DailyChallengeLevel = 20;
-        public const int DailyChallengeCoins = 150;
-        public const int FirstWinCoins = 50;
+        public const int DailyChallengeCoins = 100;
+        public const int FirstWinCoins = 30;
 
         public static int Price(Item i) => i == Item.Slipper ? 120 : i == Item.Shake ? 150 : i == Item.Faz3a ? 200 : 250;
         public static int Price(Boost b) => b == Boost.Sunglasses ? 150 : b == Boost.Sack ? 200 : 250;
@@ -466,7 +466,7 @@ namespace Alhaq.Core
         public static List<Reward> ChestContents(int chestIndex, List<Gear> openSpecials = null)
         {
             var rng = new SeededRandom(1000 + chestIndex * 31);
-            var l = new List<Reward> { Reward.Coins(ChestCoins + 25 * Math.Min(chestIndex, 8)) };
+            var l = new List<Reward> { Reward.Coins(ChestCoins + 15 * Math.Min(chestIndex, 8)) };
             for (int k = 0; k < 2; k++)
             {
                 if (rng.Chance(0.6)) l.Add(Reward.OfItem((Item)rng.Next(4)));
@@ -535,7 +535,7 @@ namespace Alhaq.Core
             return r;
         }
 
-        public const int GiftStreakBonus = 300;          // dates for the seventh daily gift in a row
+        public const int GiftStreakBonus = 200;          // dates for the seventh daily gift in a row
 
         /// <summary>Days of the current streak to show (0 to 7): today's count once the gift is opened, yesterday's while it waits.</summary>
         public static int GiftStreakDays(Profile p, DateTime localDate)
@@ -549,7 +549,7 @@ namespace Alhaq.Core
 
         public const int WeeklyChallengeLevel = Chapters.FirstLength;      // opens once the first world's harvest day is beaten
         public const int WeeklyBoard = 5;                // the best five winning scores of the week are kept
-        public const int WeeklyCoins = 200;
+        public const int WeeklyCoins = 150;
 
         /// <summary>Weeks start on Sunday, as in Saudi Arabia; week 0 starts on Sunday 4 January 2026.</summary>
         static readonly DateTime WeekEpoch = new DateTime(2026, 1, 4);
