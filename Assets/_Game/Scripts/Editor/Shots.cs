@@ -154,7 +154,7 @@ namespace Alhaq.EditorTools
             app.Play(LevelLibrary.Get(level), new PlayOptions(Alhaq.Core.Progress.GearFor(app.Profile, level)) { sky = 1 + (int)sky });
         }
 
-        /// <summary>The script in parts, so several machines can share it: -part 1 to 5 on the command line, all of them without.</summary>
+        /// <summary>The script in parts, so several machines can share it: -part 1 to 6 on the command line, all of them without.</summary>
         static IEnumerator<int> Script(App app)
         {
             var args = Environment.GetCommandLineArgs();
@@ -162,7 +162,7 @@ namespace Alhaq.EditorTools
             int part = at >= 0 && at + 1 < args.Length ? int.Parse(args[at + 1]) : 0;
             _n = part * 100;
             foreach (int w in Common(app)) yield return w;
-            var parts = new Func<App, IEnumerable<int>>[] { Pages, Maps, Levels, Kick, Wins };
+            var parts = new Func<App, IEnumerable<int>>[] { Pages, Maps, Levels, Kick, Wins, Shop };
             for (int i = 0; i < parts.Length; i++)
                 if (part == 0 || part == i + 1) foreach (int w in parts[i](app)) yield return w;
         }
@@ -193,6 +193,18 @@ namespace Alhaq.EditorTools
             app.OpenMissions(); yield return 40; Shot("missions"); app.Ui.PopAll(); yield return 15;
             app.OpenLeague(); yield return 40; Shot("league"); app.Ui.PopAll(); yield return 15;
             for (int page = 0; page < 3; page++) { app.OpenShop(page); yield return 45; Shot("shop_" + page); }
+        }
+
+        /// <summary>Each kid's head pieces and ready looks.</summary>
+        static IEnumerable<int> Shop(App app)
+        {
+            foreach (var hero in new[] { Hero.Hamoudi, Hero.Roya })
+            {
+                app.Profile.hero = hero;
+                app.OpenShop(0); yield return 45; Shot("head_" + hero);
+                app.ShopForShots.ShowOutfits(); yield return 20; Shot("ready_" + hero);
+                app.ShowMap(); yield return 30;
+            }
         }
 
         static IEnumerable<int> Maps(App app)

@@ -741,6 +741,7 @@ namespace Alhaq.Game
         }
 
 #if UNITY_EDITOR
+        public ShopScreen ShopForShots => _shop;
         /// <summary>The picture script (Editor/Shots) runs off the game's own frames: in batch mode the editor's update may not tick.</summary>
         public static System.Action EditorTick;
 #endif

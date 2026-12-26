@@ -176,7 +176,7 @@ namespace Alhaq.Core
 
         public static readonly string[] ShelfNames = { "ثياب", "شماغ", "نظارات", "قصّات", "كور", "نبّاطات", "حصى", "أقواس" };
         /// <summary>Her shelves' names where they differ from his.</summary>
-        public static readonly string[] ShelfNamesRoya = { "جلابيات", "طرحة", "نظارات", "قصّات", "كور", "نبّاطات", "حصى", "أقواس" };
+        public static readonly string[] ShelfNamesRoya = { "جلابيات", "زينة", "نظارات", "قصّات", "كور", "نبّاطات", "حصى", "أقواس" };
         public static string ShelfName(Shelf s, Hero h) => (h == Hero.Roya ? ShelfNamesRoya : ShelfNames)[(int)s];
 
         public const string RoyaDress = "rdress_pink", RoyaHead = "rhead_band", RoyaHair = "rhair_braids";

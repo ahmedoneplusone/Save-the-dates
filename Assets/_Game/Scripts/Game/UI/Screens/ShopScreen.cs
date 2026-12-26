@@ -62,12 +62,6 @@ namespace Alhaq.Game.UI.Screens
             return Icon.TryGetValue(look.id, out var ic) ? "shop/" + ic : null;
         }
 
-        static readonly Dictionary<string, string> OutfitArt = new Dictionary<string, string>
-        {
-            { "school", "look_school" }, { "eid", "look_eid" }, { "winter", "look_winter" },
-            { "kashta", "look_kashta" }, { "captain", "look_captain" }, { "national", "look_national_day" },
-        };
-
         public ShopScreen(App app)
         {
             _app = app;
@@ -380,6 +374,11 @@ namespace Alhaq.Game.UI.Screens
             }
         }
 
+#if UNITY_EDITOR
+        /// <summary>The picture script (Editor/Shots): straight to «جاهزة».</summary>
+        public void ShowOutfits() { _outfitsMode = true; _trying = null; Refresh(); }
+#endif
+
         void Refresh()
         {
             var p = _app.Profile;
@@ -521,23 +520,12 @@ namespace Alhaq.Game.UI.Screens
             var t = El.Box("tile", _outfits);
             t.style.width = 110; t.style.height = 150;
             t.EnableInClassList("tile-selected", _tryingOutfit == o);
-            if (o.hero == Hero.Roya)
-            {
-                // her ready look, worn: the same layers as the mirror, so nothing is cut at a picture's edge
-                var kid = new KidPortrait(60f);
-                kid.Dress(o.thobe, o.head, o.glasses, o.hair);
-                kid.style.position = Position.Absolute;
-                kid.style.top = 5; kid.style.left = 25;
-                t.Add(kid);
-            }
-            else if (OutfitArt.TryGetValue(o.id, out var art))
-            {
-                var img = El.Img("shop/" + art, t, 70);
-                img.style.position = Position.Absolute;
-                img.style.top = 6; img.style.left = 20;
-                img.style.width = 70; img.style.height = 100;
-                img.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Contain);
-            }
+            // the ready look, worn: the same layers as the mirror for either kid (his were still pictures of the old, older boy)
+            var kid = new KidPortrait(55f);
+            kid.Dress(o.thobe, o.head, o.glasses, o.hair);
+            kid.style.position = Position.Absolute;
+            kid.style.top = 4; kid.style.left = 27;
+            t.Add(kid);
             El.Text(o.name, "body", t, 14);
             int cost = Looks.MissingPrice(p, o);
             if (cost == 0) El.Text("معك", "owned-chip", t);
