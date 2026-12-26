@@ -39,6 +39,7 @@ namespace Alhaq.EditorTools
             EditorPrefs.SetInt("ApplicationIdleTime", 0);          // no waiting between frames
             EditorPrefs.SetInt("InteractionMode", 1);
             Hook();
+            EditorApplication.LockReloadAssemblies();               // a reload in play mode would wipe the running game
             EditorApplication.EnterPlaymode();
         }
 
@@ -74,8 +75,13 @@ namespace Alhaq.EditorTools
         {
             try
             {
-                if (_ticks++ % 600 == 0) Debug.Log("[Shots] tick " + _ticks + ", frame " + Time.frameCount + ", app " + (App.I != null));
+                if (_ticks++ < 3) Debug.Log("[Shots] tick " + _ticks + ", frame " + Time.frameCount + ", app " + (App.I != null));
                 if (EditorApplication.timeSinceStartup - _started > 2400) { Debug.LogError("[Shots] out of time"); Finish(_n > 0 ? 0 : 1); return; }
+                if (EditorApplication.isPlaying && App.I == null && _ticks == 200)
+                {
+                    Debug.Log("[Shots] starting the scene again");
+                    UnityEngine.SceneManagement.SceneManager.LoadScene(0);
+                }
                 if (!EditorApplication.isPlaying || App.I == null || App.I.Session == null) return;
                 if (_script == null) { Setup(); _script = Script(App.I); }
                 if (Time.frameCount == _seen) return;
