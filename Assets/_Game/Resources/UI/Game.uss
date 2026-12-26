@@ -39,7 +39,7 @@ Label {
 .h2 { font-size: 22px; color: var(--ink); }
 .h3 { font-size: 17px; color: var(--ink); }
 .body { font-size: 14px; color: var(--ink); }
-.muted { color: var(--muted); font-size: 13px; }
+.muted { color: var(--muted); font-size: 14px; }
 .white { color: #FFFFFF; }
 .num { font-size: 18px; color: var(--ink); }
 
@@ -134,7 +134,7 @@ Label {
     border-radius: 11px;
     background-color: var(--red);
     color: #FFFFFF;
-    font-size: 13px;
+    font-size: 14px;
     padding: 0 5px 0 5px;
     border-width: 2px;
     border-color: #FFFFFF;
@@ -146,7 +146,7 @@ Label {
     padding: 0 10px 0 10px;
     background-color: rgba(60, 61, 85, 0.82);
     color: #FFFFFF;
-    font-size: 13px;
+    font-size: 14px;
 }
 
 .toast {
@@ -222,7 +222,7 @@ Label {
     padding: 0 9px 0 9px;
     background-color: #DDF5E6;
     color: #2C9E57;
-    font-size: 12px;
+    font-size: 14px;
 }
 
 .tab {

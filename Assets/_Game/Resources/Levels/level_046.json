@@ -10,8 +10,8 @@
     "count": 31
   },
   "stars": {
-    "two": 13936,
-    "three": 14278
+    "two": 12900,
+    "three": 13580
   },
   "firstRow": -6,
   "rows": [
@@ -19,53 +19,53 @@
       "cells": [
         {
           "shape": "square",
-          "hp": 23
+          "hp": 21
         },
         {
           "shape": "circle",
-          "hp": 26
+          "hp": 24
         },
         {
           "shape": "tri-bl",
-          "hp": 23
+          "hp": 21
         },
         {
           "shape": "tri-br",
-          "hp": 11
+          "hp": 10
         },
         {
           "shape": "circle",
-          "hp": 17
+          "hp": 16
         }, null,
         {
           "shape": "square",
-          "hp": 14
+          "hp": 13
         }]
     },
     {
       "cells": [null, null,
         {
           "shape": "hex",
-          "hp": 12
+          "hp": 11
         },
         {
           "shape": "square",
-          "hp": 18
+          "hp": 17
         },
         {
           "shape": "circle",
-          "hp": 21
+          "hp": 19
         }, null,
         {
           "shape": "square",
-          "hp": 20
+          "hp": 19
         }]
     },
     {
       "cells": [
         {
           "shape": "circle",
-          "hp": 15
+          "hp": 14
         },
         {
           "special": "firecracker",
@@ -74,56 +74,56 @@
         }, null,
         {
           "shape": "hex",
-          "hp": 23
+          "hp": 21
         }, null,
         {
           "shape": "hex",
-          "hp": 11
+          "hp": 10
         }, null]
     },
     {
       "cells": [null,
         {
           "shape": "square",
-          "hp": 11
+          "hp": 10
         }, null, null, null,
         {
           "shape": "circle",
-          "hp": 22
+          "hp": 20
         },
         {
           "shape": "circle",
-          "hp": 32
+          "hp": 30
         }]
     },
     {
       "cells": [
         {
           "shape": "circle",
-          "hp": 15
+          "hp": 14
         }, null, null,
         {
           "shape": "circle",
-          "hp": 21
+          "hp": 19
         }, null, null,
         {
           "shape": "square",
-          "hp": 16
+          "hp": 15
         }]
     },
     {
       "cells": [null, null,
         {
           "shape": "square",
-          "hp": 14
+          "hp": 13
         },
         {
           "shape": "square",
-          "hp": 20
+          "hp": 19
         },
         {
           "shape": "square",
-          "hp": 21
+          "hp": 19
         }, null, null]
     },
     {
@@ -136,68 +136,68 @@
       "cells": [null,
         {
           "shape": "square",
+          "hp": 15
+        },
+        {
+          "shape": "square",
           "hp": 16
         },
         {
-          "shape": "square",
-          "hp": 17
-        },
-        {
           "shape": "circle",
-          "hp": 12
+          "hp": 11
         },
         {
           "shape": "square",
-          "hp": 12
+          "hp": 11
         },
         {
           "shape": "circle",
-          "hp": 8
+          "hp": 7
         },
         {
           "shape": "hex",
-          "hp": 17
+          "hp": 16
         }]
     },
     {
       "cells": [
         {
           "shape": "circle",
-          "hp": 16
+          "hp": 15
         },
         {
           "pickup": "coffee"
         },
         {
           "shape": "tri-bl",
-          "hp": 8
+          "hp": 7
         }, null,
         {
           "shape": "hex",
-          "hp": 23
+          "hp": 21
         }, null,
         {
           "shape": "square",
-          "hp": 12
+          "hp": 11
         }]
     },
     {
       "cells": [null,
         {
           "shape": "circle",
-          "hp": 11
+          "hp": 10
         },
         {
           "shape": "circle",
-          "hp": 11
+          "hp": 10
         },
         {
           "shape": "square",
-          "hp": 10
+          "hp": 9
         }, null,
         {
           "shape": "square",
-          "hp": 17
+          "hp": 16
         }, null]
     }]
 }

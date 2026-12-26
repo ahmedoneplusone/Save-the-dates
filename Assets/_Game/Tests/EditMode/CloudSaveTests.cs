@@ -50,11 +50,10 @@ namespace Alhaq.Tests
         [Test]
         public void EachPhoneKeepsItsOwnSettings()
         {
-            var phone = new Profile { savedAt = 1, music = false, english = true };
-            var cloud = new Profile { savedAt = 9, music = true, english = false };
+            var phone = new Profile { savedAt = 1, music = false };
+            var cloud = new Profile { savedAt = 9, music = true };
             CloudSave.Merge(phone, cloud);
             Assert.IsFalse(phone.music);
-            Assert.IsTrue(phone.english);
         }
 
         [Test]

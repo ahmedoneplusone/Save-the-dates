@@ -33,7 +33,7 @@ namespace Alhaq.Game.UI
             if (sheet != null) root.styleSheets.Add(sheet);
             root.style.unityFontDefinition = FontDefinition.FromFont(UiRoot.Bold);
             root.style.unityTextGenerator = TextGeneratorType.Advanced;
-            root.languageDirection = Loc.En ? LanguageDirection.LTR : LanguageDirection.RTL;
+            root.languageDirection = LanguageDirection.RTL;
             root.style.width = Size; root.style.height = Size;
             var bg = new VisualElement();
             bg.style.position = Position.Absolute;
@@ -61,7 +61,7 @@ namespace Alhaq.Game.UI
             root.Add(frame);
 
             // app name
-            var title = El.Text(Loc.T("الحق التمر"), "h1", frame, 76);
+            var title = El.Text("الحق التمر", "h1", frame, 76);
             title.style.position = Position.Absolute;
             title.style.top = 36; title.style.left = 0; title.style.width = Size - 80;
             title.style.unityTextAlign = TextAnchor.MiddleCenter;
@@ -90,7 +90,7 @@ namespace Alhaq.Game.UI
             frame.Add(strip);
             if (endless)
             {
-                var t = El.Text(Loc.T("صمدت ") + Ar.Digits(loop.Turn - 1) + Loc.T(" دور"), "h1", strip, 64);
+                var t = El.Text("صمدت " + Ar.Digits(loop.Turn - 1) + " دور", "h1", strip, 64);
                 t.style.color = new Color(0.94f, 0.55f, 0.14f);
             }
             else
@@ -105,7 +105,7 @@ namespace Alhaq.Game.UI
 
             // the line under it
             string sub = endless ? ""
-                       : Loc.T("المستوى ") + Ar.Digits(L.id) + "  ·  " + Ar.Num(loop.Score);
+                       : "المستوى " + Ar.Digits(L.id) + "  ·  " + Ar.Num(loop.Score);
             if (sub.Length > 0)
             {
                 var s = El.Text(sub, "h2", frame, 54);
@@ -116,7 +116,7 @@ namespace Alhaq.Game.UI
             }
 
             // a call to play
-            var cta = El.Text(Loc.T("تقدر تكسر رقمي؟"), "h2", frame, 46);
+            var cta = El.Text("تقدر تكسر رقمي؟", "h2", frame, 46);
             cta.style.position = Position.Absolute;
             cta.style.top = 916; cta.style.left = 0; cta.style.width = Size - 80;
             cta.style.unityTextAlign = TextAnchor.MiddleCenter;
@@ -146,8 +146,8 @@ namespace Alhaq.Game.UI
         /// <summary>The text that rides along with the image in the share sheet.</summary>
         public static string Caption(TurnLoop loop, LevelData L)
         {
-            if (L.endless) return Loc.T("صمدت ") + Ar.Digits(loop.Turn - 1) + Loc.T(" دور") + " — " + Loc.T("الحق التمر");
-            return Loc.T("المستوى ") + Ar.Digits(L.id) + " — " + Loc.T("الحق التمر");
+            if (L.endless) return "صمدت " + Ar.Digits(loop.Turn - 1) + " دور" + " — " + "الحق التمر";
+            return "المستوى " + Ar.Digits(L.id) + " — " + "الحق التمر";
         }
     }
 }

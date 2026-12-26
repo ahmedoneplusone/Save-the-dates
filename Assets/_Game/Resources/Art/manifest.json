@@ -3588,98 +3588,6 @@
   "notes": "Goat as she appears in the play screen, peeking in at the bottom-left (excited mood, rotated 16Â°, scale 1.08) with her body shape. Pivot = head group origin. Concept places her so she is cut by the left screen edge."
  },
  {
-  "name": "town/grandpa",
-  "file": "town/grandpa.png",
-  "category": "town",
-  "width": 213,
-  "height": 370,
-  "pxPerUnit": 4,
-  "pivot": {
-   "x": 83,
-   "y": 29
-  },
-  "source": {
-   "page": "AlhaqStyle.dc.html",
-   "index": "91"
-  },
-  "boardRect": [
-   854.25,
-   1374.75,
-   53.25,
-   92.5
-  ],
-  "notes": "Ø§Ù„Ø¬Ø¯: grandpa with cane (scale 1.7 on the page). Pivot = feet centre."
- },
- {
-  "name": "town/umsaad",
-  "file": "town/umsaad.png",
-  "category": "town",
-  "width": 251,
-  "height": 394,
-  "pxPerUnit": 4,
-  "pivot": {
-   "x": 172,
-   "y": 29
-  },
-  "source": {
-   "page": "AlhaqStyle.dc.html",
-   "index": "93"
-  },
-  "boardRect": [
-   682,
-   1368.75,
-   62.75,
-   98.5
-  ],
-  "notes": "Ø£Ù… Ø³Ø¹Ø¯: Um Saad with a basket of dates (scale 1.7)."
- },
- {
-  "name": "town/bike",
-  "file": "town/bike.png",
-  "category": "town",
-  "width": 242,
-  "height": 297,
-  "pxPerUnit": 4,
-  "pivot": {
-   "x": 118,
-   "y": 26
-  },
-  "source": {
-   "page": "AlhaqStyle.dc.html",
-   "index": "95"
-  },
-  "boardRect": [
-   545.5,
-   1392.25,
-   60.5,
-   74.25
-  ],
-  "notes": "Ø¹Ù„Ù‰ Ø§Ù„Ø³ÙŠÙƒÙ„: boy on a bike (scale 1.5)."
- },
- {
-  "name": "town/coffee",
-  "file": "town/coffee.png",
-  "category": "town",
-  "width": 348,
-  "height": 303,
-  "pxPerUnit": 4,
-  "pivot": {
-   "x": 149,
-   "y": 21
-  },
-  "source": {
-   "page": "AlhaqStyle.dc.html",
-   "index": "97"
-  },
-  "boardRect": [
-   387.75,
-   1389.5,
-   87,
-   75.75
-  ],
-  "notes": "Ù‚Ù‡ÙˆØ© Ø§Ù„Ø¹ØµØ±: man having afternoon coffee on a rug, dallah beside him (scale 1.6)."
- },
- {
   "name": "town/cat1",
   "file": "town/cat1.png",
   "category": "town",
@@ -4577,29 +4485,6 @@
   "notes": "Layer 5: right big palm (trunk + crown). full-canvas layer (390x844 board units) rendered at 3 px/unit; stack layers at the same position."
  },
  {
-  "name": "title/logo",
-  "file": "title/logo.png",
-  "category": "title",
-  "width": 1324,
-  "height": 904,
-  "pxPerUnit": 4,
-  "pivot": {
-   "x": 662,
-   "y": 452
-  },
-  "source": {
-   "page": "AlhaqTitle.dc.html",
-   "index": "410"
-  },
-  "boardRect": [
-   32.75,
-   142,
-   331,
-   226
-  ],
-  "notes": "Full logo Â«Ø§Ù„Ø­Ù‚ Ø§Ù„ØªÙ…Ø±!Â» with the tagline ribbon Â«Ù‚Ø¨Ù„ Ù„Ø§ ØªØ§ÙƒÙ„Ù‡ Ø§Ù„Ø¹Ù†Ø²!Â». The wordmark and tagline are live <text> in the web font Baloo Bhaijaan 2 (weight 800) on the page; rendered here with that font (OFL, Google Fonts) embedded, so it matches the concept. logo_notext has only the vector parts."
- },
- {
   "name": "title/logo_notext",
   "file": "title/logo_notext.png",
   "category": "title",
@@ -4621,52 +4506,6 @@
    226
   ],
   "notes": "Logo without any text: sparkles, the green \"!\" bar with the date as its dot, and the blank tagline ribbon. Use if the wordmark is typeset in-engine."
- },
- {
-  "name": "title/logo_ribbon",
-  "file": "title/logo_ribbon.png",
-  "category": "title",
-  "width": 968,
-  "height": 168,
-  "pxPerUnit": 4,
-  "pivot": {
-   "x": 484,
-   "y": 84
-  },
-  "source": {
-   "page": "AlhaqTitle.dc.html",
-   "index": "410/8,410/9,410/10"
-  },
-  "boardRect": [
-   74,
-   326,
-   242,
-   42
-  ],
-  "notes": "Tagline ribbon without text."
- },
- {
-  "name": "title/logo_exclaim",
-  "file": "title/logo_exclaim.png",
-  "category": "title",
-  "width": 180,
-  "height": 498,
-  "pxPerUnit": 4,
-  "pivot": {
-   "x": 90,
-   "y": 249
-  },
-  "source": {
-   "page": "AlhaqTitle.dc.html",
-   "index": "410/7"
-  },
-  "boardRect": [
-   65.25,
-   200.75,
-   45,
-   124.5
-  ],
-  "notes": "The \"!\" of the logo: green bar + date dot."
  },
  {
   "name": "title/play_button",
@@ -4805,52 +4644,6 @@
    115
   ],
   "notes": "Decorative frond with the gold circle block; plate blank."
- },
- {
-  "name": "title/goat",
-  "file": "title/goat.png",
-  "category": "title",
-  "width": 503,
-  "height": 497,
-  "pxPerUnit": 4,
-  "pivot": {
-   "x": 335,
-   "y": 72
-  },
-  "source": {
-   "page": "AlhaqTitle.dc.html",
-   "index": "423-424"
-  },
-  "boardRect": [
-   286.25,
-   569.75,
-   125.75,
-   124.25
-  ],
-  "notes": "Goat peeking in from the right (dizzy-star eyes); the concept rocks her around (370,676) = pivot."
- },
- {
-  "name": "title/kid",
-  "file": "title/kid.png",
-  "category": "title",
-  "width": 645,
-  "height": 903,
-  "pxPerUnit": 4,
-  "pivot": {
-   "x": 260,
-   "y": 49
-  },
-  "source": {
-   "page": "AlhaqTitle.dc.html",
-   "index": "425"
-  },
-  "boardRect": [
-   63,
-   528.5,
-   161.25,
-   225.75
-  ],
-  "notes": "The little kid of 1.1, restored after 1.2's teen (Tools/teen/restore_kid11.py)."
  },
  {
   "name": "map/background",
@@ -10616,19 +10409,6 @@
   "notes": "Boost icon with a bow: a quiver of arrows (Ø¬Ø¹Ø¨Ø© Ø§Ù„Ø³Ù‡Ø§Ù…, +3 shots)"
  },
  {
-  "name": "boss/climber_a_head",
-  "file": "boss/climber_a_head.png",
-  "category": "boss",
-  "width": 156,
-  "height": 156,
-  "pxPerUnit": 6,
-  "pivot": {
-   "x": 79.8,
-   "y": 15.6
-  },
-  "notes": "Harvest-day climber (update 1.6): head in profile facing his palm, turban and its tail; pivot at the neck base (Climber.cs, Tools/boss/climbers.py); Ø£Ø¨Ùˆ ØµØ§Ù„Ø­ (left palm, red Ø´Ù…Ø§Øº)"
- },
- {
   "name": "boss/climber_a_torso",
   "file": "boss/climber_a_torso.png",
   "category": "boss",
@@ -10705,19 +10485,6 @@
    "y": 36.6
   },
   "notes": "Harvest-day climber: bare foot, toes left, pivot at the ankle; the sole is 4.6 units below it (turned 90 degrees to stand on the trunk); Ø£Ø¨Ùˆ ØµØ§Ù„Ø­ (left palm, red Ø´Ù…Ø§Øº)"
- },
- {
-  "name": "boss/climber_b_head",
-  "file": "boss/climber_b_head.png",
-  "category": "boss",
-  "width": 156,
-  "height": 156,
-  "pxPerUnit": 6,
-  "pivot": {
-   "x": 79.8,
-   "y": 15.6
-  },
-  "notes": "Harvest-day climber (update 1.6): head in profile facing his palm, turban and its tail; pivot at the neck base (Climber.cs, Tools/boss/climbers.py); Ø£Ø¨Ùˆ ÙÙ‡Ø¯ (right palm, white ØºØªØ±Ø©)"
  },
  {
   "name": "boss/climber_b_torso",
@@ -12322,5 +12089,707 @@
   },
   "svg": "gear/top_arrow.svg",
   "notes": "Ø§Ù„Ø¯ÙˆÙ‘Ø§Ù…Ø© (update 1.7): as an arrow, pointing right"
+ },
+ {
+  "name": "title/logo",
+  "file": "title/logo.png",
+  "category": "title",
+  "width": 1324,
+  "height": 971,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 662.0,
+   "y": 485.5
+  },
+  "notes": ""
+ },
+ {
+  "name": "title/logo_base",
+  "file": "title/logo_base.png",
+  "category": "title",
+  "width": 1324,
+  "height": 971,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 662.0,
+   "y": 485.5
+  },
+  "notes": ""
+ },
+ {
+  "name": "title/logo_goat",
+  "file": "title/logo_goat.png",
+  "category": "title",
+  "width": 1324,
+  "height": 971,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 662.0,
+   "y": 485.5
+  },
+  "notes": ""
+ },
+ {
+  "name": "title/logo_date_r",
+  "file": "title/logo_date_r.png",
+  "category": "title",
+  "width": 120,
+  "height": 180,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 60.0,
+   "y": 90.0
+  },
+  "notes": ""
+ },
+ {
+  "name": "title/logo_date_y",
+  "file": "title/logo_date_y.png",
+  "category": "title",
+  "width": 120,
+  "height": 180,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 60.0,
+   "y": 90.0
+  },
+  "notes": ""
+ },
+ {
+  "name": "title/logo_date_b",
+  "file": "title/logo_date_b.png",
+  "category": "title",
+  "width": 120,
+  "height": 180,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 60.0,
+   "y": 90.0
+  },
+  "notes": ""
+ },
+ {
+  "name": "map/mark_palace",
+  "file": "map/mark_palace.png",
+  "category": "map",
+  "width": 672,
+  "height": 578,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 336.0,
+   "y": 289.0
+  },
+  "notes": "Region landmark on the map (December 2026)"
+ },
+ {
+  "name": "map/mark_spring",
+  "file": "map/mark_spring.png",
+  "category": "map",
+  "width": 672,
+  "height": 578,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 336.0,
+   "y": 289.0
+  },
+  "notes": "Region landmark on the map (December 2026)"
+ },
+ {
+  "name": "map/mark_market",
+  "file": "map/mark_market.png",
+  "category": "map",
+  "width": 672,
+  "height": 578,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 336.0,
+   "y": 289.0
+  },
+  "notes": "Region landmark on the map (December 2026)"
+ },
+ {
+  "name": "map/mark_hill",
+  "file": "map/mark_hill.png",
+  "category": "map",
+  "width": 672,
+  "height": 578,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 336.0,
+   "y": 289.0
+  },
+  "notes": "Region landmark on the map (December 2026)"
+ },
+ {
+  "name": "map/mark_rock",
+  "file": "map/mark_rock.png",
+  "category": "map",
+  "width": 672,
+  "height": 578,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 336.0,
+   "y": 289.0
+  },
+  "notes": "Region landmark on the map (December 2026)"
+ },
+ {
+  "name": "gift/box_1",
+  "file": "gift/box_1.png",
+  "category": "gift",
+  "width": 280,
+  "height": 296,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 140.0,
+   "y": 148.0
+  },
+  "notes": "Daily gift box (December 2026)"
+ },
+ {
+  "name": "gift/box_2",
+  "file": "gift/box_2.png",
+  "category": "gift",
+  "width": 280,
+  "height": 296,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 140.0,
+   "y": 148.0
+  },
+  "notes": "Daily gift box (December 2026)"
+ },
+ {
+  "name": "gift/box_3",
+  "file": "gift/box_3.png",
+  "category": "gift",
+  "width": 280,
+  "height": 296,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 140.0,
+   "y": 148.0
+  },
+  "notes": "Daily gift box (December 2026)"
+ },
+ {
+  "name": "gift/box_4",
+  "file": "gift/box_4.png",
+  "category": "gift",
+  "width": 280,
+  "height": 296,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 140.0,
+   "y": 148.0
+  },
+  "notes": "Daily gift box (December 2026)"
+ },
+ {
+  "name": "gift/box_5",
+  "file": "gift/box_5.png",
+  "category": "gift",
+  "width": 280,
+  "height": 296,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 140.0,
+   "y": 148.0
+  },
+  "notes": "Daily gift box (December 2026)"
+ },
+ {
+  "name": "gift/box_6",
+  "file": "gift/box_6.png",
+  "category": "gift",
+  "width": 280,
+  "height": 296,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 140.0,
+   "y": 148.0
+  },
+  "notes": "Daily gift box (December 2026)"
+ },
+ {
+  "name": "gift/box_7",
+  "file": "gift/box_7.png",
+  "category": "gift",
+  "width": 280,
+  "height": 296,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 140.0,
+   "y": 148.0
+  },
+  "notes": "Daily gift box (December 2026)"
+ },
+ {
+  "name": "gift/box_8",
+  "file": "gift/box_8.png",
+  "category": "gift",
+  "width": 280,
+  "height": 296,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 140.0,
+   "y": 148.0
+  },
+  "notes": "Daily gift box (December 2026)"
+ },
+ {
+  "name": "gift/box_9",
+  "file": "gift/box_9.png",
+  "category": "gift",
+  "width": 280,
+  "height": 296,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 140.0,
+   "y": 148.0
+  },
+  "notes": "Daily gift box (December 2026)"
+ },
+ {
+  "name": "blocks/frame/palm_square",
+  "file": "blocks/frame/palm_square.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "notes": "What a date bunch sits in, by region (December 2026)"
+ },
+ {
+  "name": "blocks/frame/crate_square",
+  "file": "blocks/frame/crate_square.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "notes": "What a date bunch sits in, by region (December 2026)"
+ },
+ {
+  "name": "blocks/frame/stone_square",
+  "file": "blocks/frame/stone_square.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "notes": "What a date bunch sits in, by region (December 2026)"
+ },
+ {
+  "name": "blocks/frame/brick_square",
+  "file": "blocks/frame/brick_square.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "notes": "What a date bunch sits in, by region (December 2026)"
+ },
+ {
+  "name": "blocks/frame/palm_circle",
+  "file": "blocks/frame/palm_circle.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "notes": "What a date bunch sits in, by region (December 2026)"
+ },
+ {
+  "name": "blocks/frame/crate_circle",
+  "file": "blocks/frame/crate_circle.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "notes": "What a date bunch sits in, by region (December 2026)"
+ },
+ {
+  "name": "blocks/frame/stone_circle",
+  "file": "blocks/frame/stone_circle.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "notes": "What a date bunch sits in, by region (December 2026)"
+ },
+ {
+  "name": "blocks/frame/brick_circle",
+  "file": "blocks/frame/brick_circle.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "notes": "What a date bunch sits in, by region (December 2026)"
+ },
+ {
+  "name": "blocks/frame/palm_hex",
+  "file": "blocks/frame/palm_hex.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "notes": "What a date bunch sits in, by region (December 2026)"
+ },
+ {
+  "name": "blocks/frame/crate_hex",
+  "file": "blocks/frame/crate_hex.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "notes": "What a date bunch sits in, by region (December 2026)"
+ },
+ {
+  "name": "blocks/frame/stone_hex",
+  "file": "blocks/frame/stone_hex.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "notes": "What a date bunch sits in, by region (December 2026)"
+ },
+ {
+  "name": "blocks/frame/brick_hex",
+  "file": "blocks/frame/brick_hex.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "notes": "What a date bunch sits in, by region (December 2026)"
+ },
+ {
+  "name": "blocks/frame/palm_tri-tl",
+  "file": "blocks/frame/palm_tri-tl.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "notes": "What a date bunch sits in, by region (December 2026)"
+ },
+ {
+  "name": "blocks/frame/crate_tri-tl",
+  "file": "blocks/frame/crate_tri-tl.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "notes": "What a date bunch sits in, by region (December 2026)"
+ },
+ {
+  "name": "blocks/frame/stone_tri-tl",
+  "file": "blocks/frame/stone_tri-tl.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "notes": "What a date bunch sits in, by region (December 2026)"
+ },
+ {
+  "name": "blocks/frame/brick_tri-tl",
+  "file": "blocks/frame/brick_tri-tl.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "notes": "What a date bunch sits in, by region (December 2026)"
+ },
+ {
+  "name": "blocks/frame/palm_tri-tr",
+  "file": "blocks/frame/palm_tri-tr.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "notes": "What a date bunch sits in, by region (December 2026)"
+ },
+ {
+  "name": "blocks/frame/crate_tri-tr",
+  "file": "blocks/frame/crate_tri-tr.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "notes": "What a date bunch sits in, by region (December 2026)"
+ },
+ {
+  "name": "blocks/frame/stone_tri-tr",
+  "file": "blocks/frame/stone_tri-tr.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "notes": "What a date bunch sits in, by region (December 2026)"
+ },
+ {
+  "name": "blocks/frame/brick_tri-tr",
+  "file": "blocks/frame/brick_tri-tr.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "notes": "What a date bunch sits in, by region (December 2026)"
+ },
+ {
+  "name": "blocks/frame/palm_tri-bl",
+  "file": "blocks/frame/palm_tri-bl.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "notes": "What a date bunch sits in, by region (December 2026)"
+ },
+ {
+  "name": "blocks/frame/crate_tri-bl",
+  "file": "blocks/frame/crate_tri-bl.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "notes": "What a date bunch sits in, by region (December 2026)"
+ },
+ {
+  "name": "blocks/frame/stone_tri-bl",
+  "file": "blocks/frame/stone_tri-bl.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "notes": "What a date bunch sits in, by region (December 2026)"
+ },
+ {
+  "name": "blocks/frame/brick_tri-bl",
+  "file": "blocks/frame/brick_tri-bl.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "notes": "What a date bunch sits in, by region (December 2026)"
+ },
+ {
+  "name": "blocks/frame/palm_tri-br",
+  "file": "blocks/frame/palm_tri-br.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "notes": "What a date bunch sits in, by region (December 2026)"
+ },
+ {
+  "name": "blocks/frame/crate_tri-br",
+  "file": "blocks/frame/crate_tri-br.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "notes": "What a date bunch sits in, by region (December 2026)"
+ },
+ {
+  "name": "blocks/frame/stone_tri-br",
+  "file": "blocks/frame/stone_tri-br.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "notes": "What a date bunch sits in, by region (December 2026)"
+ },
+ {
+  "name": "blocks/frame/brick_tri-br",
+  "file": "blocks/frame/brick_tri-br.png",
+  "category": "blocks",
+  "width": 248,
+  "height": 248,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 124,
+   "y": 124
+  },
+  "notes": "What a date bunch sits in, by region (December 2026)"
+ },
+ {
+  "name": "town/grandpa",
+  "file": "town/grandpa.png",
+  "category": "town",
+  "width": 230,
+  "height": 370,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 112,
+   "y": 29
+  },
+  "notes": "Redrawn in the kids' chibi style (December 2026)"
+ },
+ {
+  "name": "town/umsaad",
+  "file": "town/umsaad.png",
+  "category": "town",
+  "width": 251,
+  "height": 394,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 158,
+   "y": 29
+  },
+  "notes": "Redrawn in the kids' chibi style (December 2026)"
+ },
+ {
+  "name": "town/coffee",
+  "file": "town/coffee.png",
+  "category": "town",
+  "width": 348,
+  "height": 303,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 150,
+   "y": 21
+  },
+  "notes": "Redrawn in the kids' chibi style (December 2026)"
+ },
+ {
+  "name": "town/bike",
+  "file": "town/bike.png",
+  "category": "town",
+  "width": 242,
+  "height": 297,
+  "pxPerUnit": 4,
+  "pivot": {
+   "x": 118,
+   "y": 26
+  },
+  "notes": "Redrawn in the kids' chibi style (December 2026)"
+ },
+ {
+  "name": "boss/climber_a_head",
+  "file": "boss/climber_a_head.png",
+  "category": "boss",
+  "width": 220,
+  "height": 210,
+  "pxPerUnit": 6,
+  "pivot": {
+   "x": 110,
+   "y": 42
+  },
+  "notes": "Redrawn in the kids' chibi style (December 2026)"
+ },
+ {
+  "name": "boss/climber_b_head",
+  "file": "boss/climber_b_head.png",
+  "category": "boss",
+  "width": 220,
+  "height": 210,
+  "pxPerUnit": 6,
+  "pivot": {
+   "x": 110,
+   "y": 42
+  },
+  "notes": "Redrawn in the kids' chibi style (December 2026)"
  }
 ]

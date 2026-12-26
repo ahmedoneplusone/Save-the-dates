@@ -27,8 +27,8 @@ namespace Alhaq.Game.UI.Screens
         readonly App _app;
         readonly VisualElement _root, _content, _top, _bottom;
         readonly ScrollView _scroll;
-        readonly Label _coins, _starText, _dailyDay;
-        readonly VisualElement _starFill, _basket, _basketBadge, _daily, _dailyLock, _giftDot;
+        readonly Label _coins, _starText;
+        readonly VisualElement _starFill, _basket, _basketBadge, _giftDot;
         readonly List<VisualElement> _trays = new List<VisualElement>();
         readonly KidPortrait _kid;
         float _contentH;
@@ -86,7 +86,7 @@ namespace Alhaq.Game.UI.Screens
             _goal.style.borderTopLeftRadius = _goal.style.borderTopRightRadius = _goal.style.borderBottomLeftRadius = _goal.style.borderBottomRightRadius = 19;
             _goal.style.borderBottomWidth = 3;
             _goal.style.borderBottomColor = new Color(0.92f, 0.82f, 0.62f);
-            _goalText = El.Text("", "body", _goal, 13);
+            _goalText = El.Text("", "body", _goal, 14);
             El.Rect(_goalText, 10, 3, 280, 22);
             _goalText.style.unityTextAlign = TextAnchor.MiddleCenter;
             var gtrack = El.Box(null, _goal);
@@ -135,7 +135,7 @@ namespace Alhaq.Game.UI.Screens
             El.Rect(icon, 3.5f, 6, 25, 24);
             _prog = prog;
             _starIcon = icon;
-            _starText = El.Text("", "muted", prog, 12);
+            _starText = El.Text("", "muted", prog, 13);
             El.Rect(_starText, 103, 0.5f, 40, 38);
             _basket = El.Img("map/date_basket", _top, 36, 32.5f);
             El.Rect(_basket, 272, 41.5f, 36, 32.5f);
@@ -147,44 +147,6 @@ namespace Alhaq.Game.UI.Screens
             var settings = El.Img("map/settings_button", _top, 48, 52);
             El.Rect(settings, 326, 36, 48, 52);
             El.Tap(settings, () => app.OpenSettings());
-
-            // ---- تحدي اليوم
-            _daily = El.Img("map/daily_challenge", _root, 72, 64);
-            _daily.style.position = Position.Absolute;
-            _daily.style.left = new Length(50, LengthUnit.Percent);
-            _daily.style.marginLeft = -UiRoot.W / 2f + 18;
-            _daily.style.bottom = 844 - 638;
-            El.Tap(_daily, () => app.PlayDaily());
-            _dailyDay = El.Text("", "h3", _daily, 17);
-            El.Rect(_dailyDay, 14, 22, 44, 26);
-            _dailyDay.style.color = new Color(0.24f, 0.24f, 0.33f);
-            var plate = El.Img("map/daily_label_plate", _daily, 80, 26);
-            El.Rect(plate, -4, 62, 80, 26);
-            var pl = El.Text(Loc.Pick("تحدي اليوم", "Daily"), "white", plate, 13);       // the plate is small: one word in English
-            El.Rect(pl, 0, 0, 80, 25);
-            _dailyLock = El.Box(null, _daily);
-            El.Rect(_dailyLock, 24, 18, 24, 24);
-            _dailyLock.style.backgroundColor = new Color(0.24f, 0.24f, 0.33f, 0.8f);
-            _dailyLock.style.borderTopLeftRadius = _dailyLock.style.borderTopRightRadius = _dailyLock.style.borderBottomLeftRadius = _dailyLock.style.borderBottomRightRadius = 12;
-            var lg = new Glyph(Glyph.Kind.Lock, Color.white);
-            El.Rect(lg, 4, 4, 16, 16);
-            _dailyLock.Add(lg);
-
-            // ---- مهمات اليوم, above تحدي اليوم
-            _missions = El.Img("map/missions_button", _root, 72, 64);
-            _missions.style.position = Position.Absolute;
-            _missions.style.left = new Length(50, LengthUnit.Percent);
-            _missions.style.marginLeft = -UiRoot.W / 2f + 18;
-            _missions.style.bottom = 844 - 638 + 100;
-            El.Tap(_missions, () => app.OpenMissions());
-            var mplate = El.Img("map/daily_label_plate", _missions, 80, 26);
-            El.Rect(mplate, -4, 62, 80, 26);
-            var mpl = El.Text(Loc.Pick("المهمات", "Missions"), "white", mplate, 13);
-            El.Rect(mpl, 0, 0, 80, 25);
-            _missionsBadge = El.Img("play/badge", _missions, 20, 20);
-            El.Rect(_missionsBadge, 54, -4, 20, 20);
-            _missionsBadgeText = El.Text("", "white", _missionsBadge, 12);
-            El.Rect(_missionsBadgeText, 0, -1, 20, 20);
 
             // ---- bottom navigation
             _bottom = new VisualElement();
@@ -208,88 +170,21 @@ namespace Alhaq.Game.UI.Screens
             navCol.style.left = new Length(50, LengthUnit.Percent);
             navCol.style.marginLeft = -UiRoot.W / 2f;
             _bottom.Add(navCol);
-            // four buttons: المتجر, الإنجازات, الخريطة (lit: the page you are on), الهدية
+            // five buttons: المتجر, الإنجازات, الخريطة (lit: the page you are on), التحديات (everything that used to stand
+            // over the road: today's and the week's challenge, the missions, the endless mode, the league, the حارة), الهدية
             var hl = El.Img("map/nav_highlight", navCol, 96, 62);
-            El.Rect(hl, 244 - 48, 8, 96, 62);
-            NavButton(navCol, "map/nav_icon_shop", Loc.T("المتجر"), 49, () => app.OpenShop(0), 30.5f, 35.25f);
-            _trophy = NavButton(navCol, "map/nav_icon_trophy", Loc.T("الإنجازات"), 146, () => app.OpenAchievements(), 36, 37);
-            NavButton(navCol, "map/nav_icon_map", Loc.T("الخريطة"), 244, () => ScrollToCurrent(true), 26, 34);
-            var gift = NavButton(navCol, "map/nav_icon_gift", Loc.T("الهدية"), 341, () => app.OpenGift(), 34, 35);
+            El.Rect(hl, 195 - 42, 8, 84, 62);
+            NavButton(navCol, "map/nav_icon_shop", "المتجر", 41, () => app.OpenShop(0), 30.5f, 35.25f);
+            _trophy = NavButton(navCol, "map/nav_icon_trophy", "الإنجازات", 118, () => app.OpenAchievements(), 36, 37);
+            NavButton(navCol, "map/nav_icon_map", "الخريطة", 195, () => ScrollToCurrent(true), 26, 34);
+            var gift = NavButton(navCol, "map/nav_icon_gift", "الهدية", 349, () => app.OpenGift(), 34, 35);
             _giftDot = gift;
-
-            // ---- تحدي الأسبوع, on the right like تحدي اليوم on the left
-            _weekly = El.Img("map/weekly_challenge", _root, 72, 64);
-            _weekly.style.position = Position.Absolute;
-            _weekly.style.left = new Length(50, LengthUnit.Percent);
-            _weekly.style.marginLeft = UiRoot.W / 2f - 18 - 72;
-            _weekly.style.bottom = 844 - 638;
-            El.Tap(_weekly, () => app.PlayWeekly());
-            var wplate = El.Img("map/daily_label_plate", _weekly, 88, 26);
-            El.Rect(wplate, -8, 62, 88, 26);
-            var wpl = El.Text(Loc.Pick("تحدي الأسبوع", "Weekly"), "white", wplate, 13);
-            El.Rect(wpl, 0, 0, 88, 25);
-            _weeklyLock = El.Box(null, _weekly);
-            El.Rect(_weeklyLock, 24, 18, 24, 24);
-            _weeklyLock.style.backgroundColor = new Color(0.24f, 0.24f, 0.33f, 0.8f);
-            _weeklyLock.style.borderTopLeftRadius = _weeklyLock.style.borderTopRightRadius = _weeklyLock.style.borderBottomLeftRadius = _weeklyLock.style.borderBottomRightRadius = 12;
-            var wlg = new Glyph(Glyph.Kind.Lock, Color.white);
-            El.Rect(wlg, 4, 4, 16, 16);
-            _weeklyLock.Add(wlg);
-            // ---- «بلا نهاية», above تحدي الأسبوع (update 1.7)
-            _endless = El.Img("map/endless_button", _root, 72, 64);
-            _endless.style.position = Position.Absolute;
-            _endless.style.left = new Length(50, LengthUnit.Percent);
-            _endless.style.marginLeft = UiRoot.W / 2f - 18 - 72;
-            _endless.style.bottom = 844 - 638 + 100;
-            El.Tap(_endless, () => app.PlayEndless());
-            var eplate = El.Img("map/daily_label_plate", _endless, 88, 26);
-            El.Rect(eplate, -8, 62, 88, 26);
-            var epl = El.Text(Loc.Pick("بلا نهاية", "Endless"), "white", eplate, 13);
-            El.Rect(epl, 0, 0, 88, 25);
-            _endlessLock = El.Box(null, _endless);
-            El.Rect(_endlessLock, 24, 18, 24, 24);
-            _endlessLock.style.backgroundColor = new Color(0.24f, 0.24f, 0.33f, 0.8f);
-            _endlessLock.style.borderTopLeftRadius = _endlessLock.style.borderTopRightRadius = _endlessLock.style.borderBottomLeftRadius = _endlessLock.style.borderBottomRightRadius = 12;
-            var elg = new Glyph(Glyph.Kind.Lock, Color.white);
-            El.Rect(elg, 4, 4, 16, 16);
-            _endlessLock.Add(elg);
-
-            // ---- «دوري الحواري», under the missions button on the left (update 1.7)
-            _league = El.Img("map/league_button", _root, 72, 64);
-            _league.style.position = Position.Absolute;
-            _league.style.left = new Length(50, LengthUnit.Percent);
-            _league.style.marginLeft = -UiRoot.W / 2f + 18;
-            _league.style.bottom = 844 - 638 + 200;
-            El.Tap(_league, () => app.OpenLeague());
-            var lgplate = El.Img("map/daily_label_plate", _league, 88, 26);
-            El.Rect(lgplate, -8, 62, 88, 26);
-            var lgpl = El.Text(Loc.Pick("الدوري", "League"), "white", lgplate, 13);
-            El.Rect(lgpl, 0, 0, 88, 25);
-            _leagueBadge = El.Img("play/badge", _league, 20, 20);
-            El.Rect(_leagueBadge, 54, -4, 20, 20);
-            var lgb = El.Text("!", "white", _leagueBadge, 12);
-            El.Rect(lgb, 0, -1, 20, 20);
-
-            // ---- «لقطة الأسبوع»: the featured حارة person, centre-bottom, with a «!» when this week's gift waits (update 1.7)
-            _moment = El.Img("town/umsaad", _root, 64, 78);
-            _moment.style.position = Position.Absolute;
-            _moment.style.left = new Length(50, LengthUnit.Percent);
-            _moment.style.marginLeft = -32;
-            _moment.style.bottom = 844 - 638 + 2;
-            El.Tap(_moment, () => app.OpenMoment());
-            var momplate = El.Img("map/daily_label_plate", _moment, 84, 26);
-            El.Rect(momplate, -10, 76, 84, 26);
-            var mompl = El.Text(Loc.Pick("الحارة", "The alley"), "white", momplate, 12);
-            El.Rect(mompl, 0, 0, 84, 25);
-            _momentBadge = El.Img("play/badge", _moment, 20, 20);
-            El.Rect(_momentBadge, 48, -4, 20, 20);
-            var mbang = El.Text("!", "white", _momentBadge, 12);
-            El.Rect(mbang, 0, -1, 20, 20);
-
-            _weeklyBadge = El.Img("play/badge", _weekly, 20, 20);
-            El.Rect(_weeklyBadge, 54, -4, 20, 20);
-            var wb = El.Text("!", "white", _weeklyBadge, 12);
-            El.Rect(wb, 0, -1, 20, 20);
+            _challenges = NavButton(navCol, "map/missions_button", "التحديات", 272, () => Cards.Challenges(app), 42, 37);
+            _challengesBadge = El.Img("play/badge", _challenges.parent, 21, 21);
+            El.Rect(_challengesBadge, 50, 0, 21, 21);
+            _challengesCount = El.Text("", "white", _challengesBadge, 14);
+            El.Rect(_challengesCount, 0, -1, 21, 21);
+            _challengesBadge.pickingMode = PickingMode.Ignore;
 
             // ---- the season's greeting and bunting under the top bar (رمضان, the Eids, the national days)
             _seasonBand = new SeasonBand();
@@ -311,22 +206,18 @@ namespace Alhaq.Game.UI.Screens
             Hide();
         }
 
-        readonly VisualElement _endless, _endlessLock;
-        readonly VisualElement _league, _leagueBadge;
-        readonly VisualElement _moment, _momentBadge;
-        readonly VisualElement _weekly, _weeklyLock, _weeklyBadge, _trophy, _blocker, _prog, _starIcon;
-        readonly VisualElement _missions, _missionsBadge;
-        readonly Label _missionsBadgeText;
+        readonly VisualElement _trophy, _blocker, _prog, _starIcon, _challenges, _challengesBadge;
+        readonly Label _challengesCount;
         readonly SeasonBand _seasonBand;
 
         VisualElement NavButton(VisualElement parent, string icon, string label, float cx, Action onTap, float w, float h)
         {
             var b = El.Box(null, parent);
-            El.Rect(b, cx - 50, 6, 100, 66);
+            El.Rect(b, cx - 39, 6, 78, 66);
             var i = El.Img(icon, b, w, h);
-            El.Rect(i, 50 - w / 2f, 4, w, h);
+            El.Rect(i, 39 - w / 2f, 4, w, h);
             var l = El.Text(label, "body", b, 14);
-            El.Rect(l, 0, 42, 100, 22);
+            El.Rect(l, -4, 42, 86, 22);
             El.Tap(b, onTap);
             return i;
         }
@@ -339,7 +230,7 @@ namespace Alhaq.Game.UI.Screens
 
         public static float TrayX(int id) => PathX(id);
 
-        /// <summary>A winding path: a slow sine with a little wobble, kept clear of the side buttons.</summary>
+        /// <summary>A winding path: a slow sine with a little wobble, kept inside the screen.</summary>
         public static float PathX(float id)
         {
             float t = (id - 1) * 0.55f;
@@ -387,6 +278,16 @@ namespace Alhaq.Game.UI.Screens
             var taken = new List<Rect>(trays);
             taken.AddRange(gates);
             taken.AddRange(ribbons);
+            // one big landmark per region, where the road leaves the most room beside it
+            for (int w = 1; w <= 5; w++)
+            {
+                var at = LandmarkRect(w, taken);
+                if (at.width <= 0f) continue;
+                taken.Add(at);
+                var mark = El.Img(Landmarks[Regions.Look(w)], column, at.width, at.height);
+                El.Rect(mark, at.x, at.y, at.width, at.height);
+                mark.pickingMode = PickingMode.Ignore;
+            }
             PlaceScenery(column, taken);
             foreach (var g in gates)
             {
@@ -431,7 +332,7 @@ namespace Alhaq.Game.UI.Screens
             plate.style.borderTopColor = plate.style.borderBottomColor = plate.style.borderLeftColor = plate.style.borderRightColor = Color.white;
             var name = El.Text(Generator.WorldNames[w - 1], "white", plate, w == 5 ? 19 : 22);
             El.Rect(name, 0, 2, r.width - 6, 30);
-            var sub = El.Text(Loc.T("المستويات ") + Ar.RegionLevels(w), "white", plate, 12);
+            var sub = El.Text("المستويات " + Ar.RegionLevels(w), "white", plate, 14);
             El.Rect(sub, 0, 29, r.width - 6, 17);
             sub.style.color = (Color)new Color32(0xCF, 0xF2, 0xDE, 0xFF);
             return root;
@@ -453,6 +354,26 @@ namespace Alhaq.Game.UI.Screens
                 if (!trays.Exists(t => t.Overlaps(r)) && !gates.Exists(g => g.Overlaps(r))) return r;
             }
             return new Rect(PathXAt(by - 94, _contentH) > 195 ? 0 : 390 - rw, by - 112, rw, rh);
+        }
+
+        /// <summary>By art set (Regions.Look): the old mud palace, the spring, the date market, the cave hill, the elephant rock.</summary>
+        static readonly string[] Landmarks = { null, "map/mark_palace", "map/mark_spring", "map/mark_market", "map/mark_hill", "map/mark_rock" };
+
+        /// <summary>The place for a region's landmark: from its 6th level on, the first stretch with room for all of it beside the road.</summary>
+        Rect LandmarkRect(int w, List<Rect> taken)
+        {
+            foreach (float size in new[] { 168f, 150f, 134f })
+                for (int id = Regions.FirstLevel(w) + 5; id < Regions.LastLevel(w) - 1; id++)
+                {
+                    float h = size * 0.86f, y = TrayY(id, _contentH) - h * 0.5f;
+                    // the road over the landmark's whole height
+                    float lo = 390f, hi = 0f;
+                    for (float yy = y - 10f; yy <= y + h + 10f; yy += 12f) { float px = PathXAt(yy, _contentH); lo = Mathf.Min(lo, px); hi = Mathf.Max(hi, px); }
+                    Rect r = lo > 390f - hi ? new Rect(lo - 26f - size, y, size, h) : new Rect(hi + 26f, y, size, h);
+                    if (r.x < -14f || r.xMax > 404f) continue;
+                    if (!taken.Exists(t => t.Overlaps(r))) return r;
+                }
+            return default;
         }
 
         // townsfolk and animals from the town art, at their size on the concept map
@@ -758,55 +679,20 @@ namespace Alhaq.Game.UI.Screens
             bool ready = _hold == null && Progress.ChestReady(p);
             _basketBadge.style.display = ready ? DisplayStyle.Flex : DisplayStyle.None;
             if (ready) Anim.Pulse(_basket, 0.1f, 0.9f); else { Anim.Stop(_basket); Anim.Scale(_basket, 1f); }
-            bool dailyOpen = Progress.DailyOpen(p);
-            _dailyLock.style.display = dailyOpen ? DisplayStyle.None : DisplayStyle.Flex;
-            _endlessLock.style.display = Endless.IsOpen(_app.Profile) ? DisplayStyle.None : DisplayStyle.Flex;
-            _dailyDay.text = dailyOpen ? (Progress.DailyDone(p, Progress.DayKey(DateTime.Now)) ? "✓" : Ar.Digits(DateTime.Now.Day)) : "";
-            _daily.style.opacity = dailyOpen ? 1f : 0.75f;
             bool gift = Progress.GiftReady(p, Progress.DayKey(DateTime.Now));
             // the icon's red dot means a gift is waiting, so once today's gift is taken the plain box shows instead
             El.SetImg(_giftDot, gift ? "map/nav_icon_gift" : "map/nav_icon_gift_plain", 34, 35);
             _giftDot.style.unityBackgroundImageTintColor = Color.white;
             if (gift) Anim.Bob(_giftDot, 2.5f, 0.8f); else Anim.Stop(_giftDot);
-            bool weeklyOpen = Progress.WeeklyOpen(p);
-            _weeklyLock.style.display = weeklyOpen ? DisplayStyle.None : DisplayStyle.Flex;
-            _weekly.style.opacity = weeklyOpen ? 1f : 0.75f;
-            bool prize = weeklyOpen && p.weeklyWinWeek != Progress.WeekKey(DateTime.Now);
-            _weeklyBadge.style.display = prize ? DisplayStyle.Flex : DisplayStyle.None;
             _goals = Goals.For(p);
             _goalIndex = 0; _goalT = 0f;
             ShowGoal();
-            // مهمات اليوم: hidden until they open; a red count of the prizes waiting to be taken
-            bool missionsOpen = _hold == null && Missions.Open(p);
-            _missions.style.display = Missions.Open(p) ? DisplayStyle.Flex : DisplayStyle.None;
-            int waiting = missionsOpen ? Missions.Waiting(p) : 0;
-            _missionsBadge.style.display = waiting > 0 ? DisplayStyle.Flex : DisplayStyle.None;
-            _missionsBadgeText.text = Ar.Digits(waiting);
-            if (waiting > 0) Anim.Pulse(_missions, 0.08f, 0.9f); else { Anim.Stop(_missions); Anim.Scale(_missions, 1f); }
-            RefreshEvents(p);
+            int waiting = _hold == null ? Challenges.Waiting(p, DateTime.Now) : 0;
+            _challengesBadge.style.display = waiting > 0 ? DisplayStyle.Flex : DisplayStyle.None;
+            _challengesCount.text = Ar.Digits(waiting);
+            if (waiting > 0) Anim.Pulse(_challengesBadge, 0.12f, 0.9f); else { Anim.Stop(_challengesBadge); Anim.Scale(_challengesBadge, 1f); }
             _seasonBand.Refresh();
             _builtFor = current;
-        }
-
-        /// <summary>The weekly events: دوري الحواري when it is open and لقطة الأسبوع, each with its red badge.</summary>
-        void RefreshEvents(Profile p)
-        {
-            bool league = _hold == null && Alhaq.Core.League.Open(p);
-            _league.style.display = league ? DisplayStyle.Flex : DisplayStyle.None;
-            bool prize = league && Alhaq.Core.League.PrizeReady(p);
-            _leagueBadge.style.display = prize ? DisplayStyle.Flex : DisplayStyle.None;
-            if (prize) Anim.Pulse(_league, 0.07f, 0.9f); else { Anim.Stop(_league); Anim.Scale(_league, 1f); }
-
-            bool moment = _hold == null && Alhaq.Core.Moments.Open(p);
-            _moment.style.display = moment ? DisplayStyle.Flex : DisplayStyle.None;
-            if (moment)
-            {
-                var m = Alhaq.Core.Moments.ThisWeek(DateTime.Now);
-                _moment.style.backgroundImage = new StyleBackground(Sprites.Get(Alhaq.Core.Folk.Find(m.folk).sprite));
-                bool g = Alhaq.Core.Moments.GiftReady(p, DateTime.Now);
-                _momentBadge.style.display = g ? DisplayStyle.Flex : DisplayStyle.None;
-                if (g) Anim.Pulse(_moment, 0.07f, 0.9f); else { Anim.Stop(_moment); Anim.Scale(_moment, 1f); }
-            }
         }
 
         void DrawTray(VisualElement tray, int id, int stars, int current, bool allBeaten)
@@ -823,7 +709,7 @@ namespace Alhaq.Game.UI.Screens
                 tray.style.opacity = open ? 1f : 0.7f;
                 var label = El.Img("map/tray_boss_label", tray, 38.25f, 24.25f);
                 El.Rect(label, 18, 60, 38.25f, 24.25f);
-                var n = El.Text(Ar.Digits(id), "white", label, 13);
+                var n = El.Text(Ar.Digits(id), "white", label, 14);
                 El.Rect(n, 0, 0, 38, 23);
             }
             else if (id == current && !allBeaten)
@@ -844,6 +730,13 @@ namespace Alhaq.Game.UI.Screens
                 var n = El.Text(Ar.Digits(id), "h3", tray, 19);
                 El.Rect(n, 0, 6, 52, 36);
                 n.style.color = done ? new Color(0.47f, 0.26f, 0.06f) : new Color(0.62f, 0.58f, 0.52f);
+            }
+            if (LevelData.IsHard(id) && !done)
+            {
+                var hard = Cards.HardChip(tray);
+                float tw = id == current && !allBeaten ? 70f : 52f;
+                El.Rect(hard, tw / 2f - 24f, tw - 4f, 48, 22);
+                hard.style.paddingLeft = hard.style.paddingRight = 0;
             }
             if (done && !boss)
             {
@@ -988,12 +881,12 @@ namespace Alhaq.Game.UI.Screens
             plate.style.borderTopLeftRadius = plate.style.borderTopRightRadius = plate.style.borderBottomLeftRadius = plate.style.borderBottomRightRadius = 14;
             plate.style.borderTopWidth = plate.style.borderBottomWidth = plate.style.borderLeftWidth = plate.style.borderRightWidth = 4;
             plate.style.borderTopColor = plate.style.borderBottomColor = plate.style.borderLeftColor = plate.style.borderRightColor = Color.white;
-            var hello = El.Text(Loc.T("أهلًا بك في"), "white", plate, 17);
+            var hello = El.Text("أهلًا بك في", "white", plate, 17);
             El.Rect(hello, 0, 10, w - 8, 24);
             hello.style.color = (Color)new Color32(0xCF, 0xF2, 0xDE, 0xFF);
             var name = El.Text(Generator.WorldNames[world - 1], "white", plate, world == 5 ? 34 : 40);
             El.Rect(name, 0, 34, w - 8, 52);
-            var sub = El.Text(Loc.T("المستويات ") + Ar.RegionLevels(world), "white", plate, 15);
+            var sub = El.Text("المستويات " + Ar.RegionLevels(world), "white", plate, 15);
             El.Rect(sub, 0, 90, w - 8, 24);
             sub.style.color = (Color)new Color32(0xCF, 0xF2, 0xDE, 0xFF);
             sign.style.translate = new Translate(0, -420f);            // off screen until the drop starts
@@ -1093,7 +986,7 @@ namespace Alhaq.Game.UI.Screens
             if (_goals.Count == 0) { _goal.style.display = DisplayStyle.None; return; }
             _goal.style.display = DisplayStyle.Flex;
             var g = _goals[_goalIndex % _goals.Count];
-            _goalText.text = Loc.T(g.text).Replace("{0}", Ar.Digits(g.number)).Replace("{1}", g.name != null ? Loc.T(g.name) : "");
+            _goalText.text = g.text.Replace("{0}", Ar.Digits(g.number)).Replace("{1}", g.name != null ? g.name : "");
             float k = g.need > 0 ? Mathf.Clamp01(g.have / (float)g.need) : 0f;
             _goalFill.style.width = 180 * k;
             Anim.Stamp(_goal, 0f);
@@ -1294,6 +1187,64 @@ namespace Alhaq.Game.UI.Screens
             generateVisualContent += Draw;
         }
 
+        /// <summary>
+        /// The land beside the road: planted plots with their crop rows in the green regions, ploughed ones in القصيم, and
+        /// long wind lines in the sand of العلا and نجد. One about every 190 units, on the side with more room.
+        /// </summary>
+        void Fields(Painter2D p)
+        {
+            var rng = new SeededRandom(411);
+            for (float y = 120f; y < _h - 140f; y += 190f)
+            {
+                float py = y + (float)rng.Range(-30, 30);
+                int w = WorldAt(py), look = Regions.Look(w);
+                float px = MapScreen.PathXAt(py, _h);
+                bool left = px > 195f;
+                float width = (float)rng.Range(120, 170), height = (float)rng.Range(86, 126);
+                float x = left ? (float)rng.Range(-30, 6) : 390f - width + (float)rng.Range(-6, 30);
+                Color ground = MapScreen.GroundOf(w);
+                float slant = left ? 10f : -10f;
+                if (look == Regions.Ula || look == Regions.Hara)
+                {
+                    p.strokeColor = Darker(ground, 1.3f);
+                    p.lineWidth = 3f;
+                    for (int i = 0; i < 4; i++)
+                    {
+                        float ly = py + i * 17f, l0 = x + i * 9f;
+                        p.BeginPath();
+                        p.MoveTo(new Vector2(l0, ly));
+                        p.BezierCurveTo(new Vector2(l0 + width * 0.3f, ly - 12f), new Vector2(l0 + width * 0.55f, ly + 12f), new Vector2(l0 + width * 0.85f, ly));
+                        p.Stroke();
+                    }
+                    continue;
+                }
+                Color soil = look == Regions.Market ? Darker(ground, 1.5f) : Color.Lerp(ground, new Color(0.52f, 0.76f, 0.34f), 0.45f);
+                p.fillColor = soil;
+                Plot(p, x, py, width, height, slant);
+                p.Fill();
+                p.strokeColor = look == Regions.Market ? Darker(soil, 1.6f) : Color.Lerp(soil, new Color(0.34f, 0.58f, 0.24f), 0.5f);
+                p.lineWidth = 3.5f;
+                p.lineCap = LineCap.Round;
+                for (float r = 14f; r < height - 8f; r += 15f)
+                {
+                    float off = slant * (r / height);
+                    p.BeginPath(); p.MoveTo(new Vector2(x + 12f + off, py + r)); p.LineTo(new Vector2(x + width - 12f + off, py + r)); p.Stroke();
+                }
+                p.lineCap = LineCap.Butt;
+            }
+        }
+
+        /// <summary>A plot of land: a slanted rectangle with soft corners.</summary>
+        static void Plot(Painter2D p, float x, float y, float w, float h, float slant)
+        {
+            const float r = 14f;
+            Vector2 a = new Vector2(x, y), b = new Vector2(x + w, y), c = new Vector2(x + w + slant, y + h), d = new Vector2(x + slant, y + h);
+            p.BeginPath();
+            p.MoveTo(a + new Vector2(r, 0));
+            p.ArcTo(b, c, r); p.ArcTo(c, d, r); p.ArcTo(d, a, r); p.ArcTo(a, b, r);
+            p.ClosePath();
+        }
+
         static Color Darker(Color c, float k) => new Color(c.r * (1f - 0.025f * k), c.g * (1f - 0.06f * k), c.b * (1f - 0.12f * k), 1f);
 
         static float Wave(float x, float phase) => 6f * Mathf.Sin(x / 58f + phase) + 3.5f * Mathf.Sin(x / 21f + phase * 2.3f);
@@ -1326,6 +1277,7 @@ namespace Alhaq.Game.UI.Screens
                 p.Stroke();
             }
 
+            Fields(p);
             var rng = new SeededRandom(905);
             // soft patches beside the path, about one every 60 units
             for (float y = 40f; y < _h - 20f; y += 60f)

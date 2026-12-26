@@ -31,7 +31,7 @@ namespace Alhaq.Core
     /// so breaking the last block always wins. Also runs the items, the one save per level, score, stars,
     /// dates and shot praise. Pure logic; the view drives it with Tick(seconds) and reads its state.
     /// </summary>
-    public sealed class TurnLoop
+    public sealed partial class TurnLoop
     {
         public readonly GameRules R;
         public readonly LevelData Level;

@@ -71,6 +71,10 @@ namespace Alhaq.Game.Play
             foreach (var p in _parts) Give(p.sr);
             _parts.Clear();
             _jobs.Clear();
+            // sparks on their way when a level is left: back to the pool with the rest
+            foreach (var sr in _sparkArt) if (sr.gameObject.activeSelf) Give(sr);
+            _sparkArt.Clear();
+            _sparks = 0;
             foreach (var f in _floats) if (f != null) UnityEngine.Object.Destroy(f);
             _floats.Clear();
         }
@@ -90,7 +94,7 @@ namespace Alhaq.Game.Play
                 if (gold) sr.color = new Color(1f, 0.85f, 0.35f);
                 _parts.Add(new Particle
                 {
-                    sr = sr, pos = new Vector2((float)from.X, (float)from.Y), vel = new Vector2(UnityEngine.Random.Range(-70f, 70f), UnityEngine.Random.Range(-170f, -70f)),
+                    sr = sr, pos = new Vector2((float)from.X, (float)from.Y), vel = new Vector2(UnityEngine.Random.Range(-70f, 70f), UnityEngine.Random.Range(-240f, -120f)),
                     life = 99f, gravity = DateGravity, spin = UnityEngine.Random.Range(-300f, 300f), size = 0.68f, endSize = 0.68f, date = 1, gold = gold, color = sr.color,
                 });
             }
@@ -209,6 +213,49 @@ namespace Alhaq.Game.Play
             Sparkle(new Vec2(p.pos.x, p.pos.y), p.gold ? 6 : 2);
             return false;
         }
+
+        /// <summary>A spark from a broken bunch up to the goal box, along a curve, with a glint behind it; landed when it gets there.</summary>
+        public void Spark(Vec2 from, Vector2 to, bool gold, Action landed)
+        {
+            if (_sparks >= 14) { landed?.Invoke(); return; }          // a big chain: the box still counts them all
+            _sparks++;
+            var sr = Take(Sprites.Get("town/star"), 95);
+            var glow = Take(Art.SoftDisc(), 94);
+            Color c = gold ? new Color(1f, 0.86f, 0.32f) : new Color(1f, 0.96f, 0.72f);
+            var a = new Vector2((float)from.X, (float)from.Y);
+            Vector2 mid = (a + to) / 2f + new Vector2(UnityEngine.Random.Range(-60f, 60f), 30f);
+            float t = 0f, life = 0.38f + Vector2.Distance(a, to) / 1500f, trail = 0f;
+            float k0 = (gold ? 26f : 19f) / Mathf.Max(0.01f, Sprites.Size(sr.sprite).x);
+            _jobs.Add(dt =>
+            {
+                t += dt;
+                float k = Mathf.Clamp01(t / life), e = k * k * (3f - 2f * k);
+                Vector2 p = Vector2.Lerp(Vector2.Lerp(a, mid, e), Vector2.Lerp(mid, to, e), e);
+                float s = k0 * (0.7f + 0.5f * Mathf.Sin(k * Mathf.PI));
+                sr.transform.localPosition = BoardSpace.ToWorld(p.x, p.y, -0.75f);
+                sr.transform.localRotation = Quaternion.Euler(0, 0, t * 420f);
+                sr.transform.localScale = new Vector3(s, s, 1);
+                sr.color = c;
+                glow.transform.localPosition = BoardSpace.ToWorld(p.x, p.y, -0.74f);
+                glow.transform.localScale = new Vector3(0.9f, 0.9f, 1);
+                glow.color = new Color(c.r, c.g, c.b, 0.55f);
+                trail += dt;
+                if (trail > 0.05f)
+                {
+                    trail = 0f;
+                    _parts.Add(new Particle { sr = Take(Art.SoftDisc(), 93), pos = p, vel = Vector2.zero, life = 0.25f, size = 0.28f, endSize = 0.05f, color = new Color(c.r, c.g, c.b, 0.8f) });
+                }
+                if (k < 1f) return true;
+                _sparkArt.Remove(sr); _sparkArt.Remove(glow);
+                Give(sr); Give(glow);
+                _sparks--;
+                landed?.Invoke();
+                return false;
+            });
+            _sparkArt.Add(sr); _sparkArt.Add(glow);
+        }
+        int _sparks;
+        readonly HashSet<SpriteRenderer> _sparkArt = new HashSet<SpriteRenderer>();
 
         /// <summary>A short rising number (the dates caught this turn).</summary>
         public void Float(Vector2 at, string text, Color color)

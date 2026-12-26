@@ -53,8 +53,8 @@ namespace Alhaq.Game.UI
             Root.style.unityFontDefinition = FontDefinition.FromFont(Bold);
             Root.style.unityTextGenerator = TextGeneratorType.Advanced;
             // Arabic is laid out right to left: without this every label ran left to right, and a closing «!», «؟» or
-            // «:» showed at the start of its sentence (the right) instead of the end (the left). English runs left to right
-            ApplyLanguage();
+            // «:» showed at the start of its sentence (the right) instead of the end (the left).
+            Root.languageDirection = LanguageDirection.RTL;
             Root.pickingMode = PickingMode.Ignore;
 
             Screens = Layer("screens");
@@ -78,9 +78,6 @@ namespace Alhaq.Game.UI
             Fade.style.backgroundColor = new Color(1f, 0.965f, 0.91f, 0f);
             Root.RegisterCallback<GeometryChangedEvent>(_ => Layout());
         }
-
-        /// <summary>The text's direction for the game's language (the screens keep their places in both).</summary>
-        public void ApplyLanguage() => Root.languageDirection = Alhaq.Core.Loc.En ? LanguageDirection.LTR : LanguageDirection.RTL;
 
         VisualElement Layer(string name)
         {
@@ -149,7 +146,7 @@ namespace Alhaq.Game.UI
         /// <summary>A short message that slides in at the top and leaves by itself.</summary>
         public void Toast(string text, float seconds = 2.2f)
         {
-            var t = new Label(Alhaq.Core.Loc.T(text));
+            var t = new Label(text);
             t.AddToClassList("toast");
             Toasts.Add(t);
             Anim.Toast(t, seconds);

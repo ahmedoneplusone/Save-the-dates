@@ -6,12 +6,12 @@
   "seed": 875,
   "launchX": 195,
   "goal": {
-    "type": "break",
-    "count": 14
+    "type": "gold",
+    "count": 3
   },
   "stars": {
-    "two": 10228,
-    "three": 10806
+    "two": 10930,
+    "three": 11950
   },
   "firstRow": -5,
   "rows": [
@@ -19,11 +19,11 @@
       "cells": [
         {
           "shape": "hex",
-          "hp": 35
+          "hp": 40
         }, null, null, null, null, null,
         {
           "shape": "hex",
-          "hp": 35
+          "hp": 40
         }]
     },
     {
@@ -31,16 +31,16 @@
         {
           "special": "firecracker",
           "shape": "square",
-          "hp": 9
+          "hp": 10
         }, null,
         {
           "shape": "circle",
-          "hp": 32
+          "hp": 37
         }, null,
         {
           "special": "firecracker",
           "shape": "square",
-          "hp": 9
+          "hp": 10
         }, null]
     },
     {
@@ -53,7 +53,7 @@
         },
         {
           "shape": "circle",
-          "hp": 37
+          "hp": 43
         },
         {
           "pickup": "coffee"
@@ -63,11 +63,12 @@
       "cells": [
         {
           "shape": "circle",
-          "hp": 26
+          "hp": 30,
+          "gold": true
         },
         {
           "shape": "square",
-          "hp": 15
+          "hp": 17
         },
         {
           "pickup": "ball"
@@ -77,11 +78,11 @@
         },
         {
           "shape": "square",
-          "hp": 15
+          "hp": 17
         },
         {
           "shape": "circle",
-          "hp": 26
+          "hp": 30
         }]
     },
     {
@@ -91,16 +92,17 @@
         }, null,
         {
           "shape": "tri-bl",
-          "hp": 41
+          "hp": 47,
+          "gold": true
         },
         {
           "special": "firecracker",
           "shape": "square",
-          "hp": 9
+          "hp": 10
         },
         {
           "shape": "tri-br",
-          "hp": 41
+          "hp": 47
         }, null,
         {
           "pickup": "ball"
@@ -110,11 +112,12 @@
       "cells": [null,
         {
           "shape": "square",
-          "hp": 25
+          "hp": 29,
+          "gold": true
         }, null, null, null,
         {
           "shape": "square",
-          "hp": 25
+          "hp": 29
         }, null]
     },
     {
@@ -124,15 +127,15 @@
       "cells": [null, null,
         {
           "shape": "hex",
-          "hp": 25
+          "hp": 29
         },
         {
           "shape": "square",
-          "hp": 16
+          "hp": 19
         },
         {
           "shape": "hex",
-          "hp": 25
+          "hp": 29
         }, null, null]
     },
     {

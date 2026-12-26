@@ -6,12 +6,12 @@
   "seed": 1154,
   "launchX": 195,
   "goal": {
-    "type": "break",
-    "count": 24
+    "type": "survive",
+    "count": 7
   },
   "stars": {
-    "two": 10623,
-    "three": 11166
+    "two": 7430,
+    "three": 9640
   },
   "firstRow": -5,
   "rows": [

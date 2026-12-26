@@ -46,8 +46,30 @@ namespace Alhaq.Game.Meta
             catch (Exception e) { Debug.LogWarning("[Alhaq] could not save: " + e.Message); }
         }
 
+        static string RunPath => Path.Combine(Dir, "run.json");
+
+        /// <summary>The level in progress (SavedRun), next to the save; null text removes it.</summary>
+        public static void SaveRun(string json)
+        {
+            try
+            {
+                if (json == null) { if (File.Exists(RunPath)) File.Delete(RunPath); return; }
+                File.WriteAllText(RunPath + ".tmp", json);
+                if (File.Exists(RunPath)) File.Delete(RunPath);
+                File.Move(RunPath + ".tmp", RunPath);
+            }
+            catch (Exception e) { Debug.LogWarning("[Alhaq] could not keep the level in progress: " + e.Message); }
+        }
+
+        public static SavedRun LoadRun(GameRules rules)
+        {
+            try { return File.Exists(RunPath) ? SavedRun.Read(rules, File.ReadAllText(RunPath)) : null; }
+            catch (Exception e) { Debug.LogWarning("[Alhaq] could not read the level in progress: " + e.Message); return null; }
+        }
+
         public static void Wipe()
         {
+            SaveRun(null);
             foreach (var path in new[] { MainPath, TempPath, BackupPath })
                 try { if (File.Exists(path)) File.Delete(path); } catch { }
         }

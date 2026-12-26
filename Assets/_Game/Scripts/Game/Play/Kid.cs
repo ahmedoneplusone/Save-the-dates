@@ -197,6 +197,7 @@ namespace Alhaq.Game.Play
             _pullKnob = Art.SpriteObj("Pull knob", _root, Art.Disc(), Color.white, 38);
             _pullKnob.gameObject.SetActive(false);
             Dress(new Profile());
+            Light();
         }
 
         // ------------------------------------------------------------------ looks
@@ -214,9 +215,11 @@ namespace Alhaq.Game.Play
             { "navy", new Color32(72, 88, 130, 255) }, { "brown", new Color32(163, 125, 94, 255) }, { "green", new Color32(48, 166, 109, 255) },
         };
 
-        public void Dress(Profile p)
+        public void Dress(Profile p) => Dress(p, p.hero);
+
+        public void Dress(Profile p, Hero who)
         {
-            var w = p.Wearing();
+            var w = p.Wearing(who);
             Dance = Dances.Current(p);
             Dress(w.thobe, w.head, w.glasses, w.hair);
         }
@@ -360,6 +363,15 @@ namespace Alhaq.Game.Play
             foreach (var d in _pouchDates) d.sprite = dateSprite;
             SnapTo(launchX);
             HideGuide();
+            Light();
+            _bubble.gameObject.SetActive(!Guest);
+        }
+
+        /// <summary>Behind the kid who is playing (the other one, running in to cheer).</summary>
+        public void Behind(int order)
+        {
+            var g = _root.gameObject.AddComponent<UnityEngine.Rendering.SortingGroup>();
+            g.sortingOrder = order;
         }
 
         public void Hide()
@@ -467,7 +479,7 @@ namespace Alhaq.Game.Play
         public void Idle() { _cheerT = _shockT = _exciteT = -1f; }
         public float X => _x;
         /// <summary>The middle of his body (board units), where he stands.</summary>
-        public float BodyX => Mathf.Clamp(_x - _footDX, 36, 354);
+        public float BodyX => Middle;
         /// <summary>The mouth of the مخباة or جعبة he wears (world), or zero with the football.</summary>
         public Vector3 BagWorld => _rig.BagWorld;
         /// <summary>A حصاة or arrow went back into his bag.</summary>
@@ -481,7 +493,7 @@ namespace Alhaq.Game.Play
         // ------------------------------------------------------------------ catching dates
 
         /// <summary>The middle of the thobe pouch (board units), wherever he is.</summary>
-        public float PouchX => Mathf.Clamp(_x - _footDX, 36, 354) + PouchDX;
+        public float PouchX => Middle + PouchDX;
         public bool Catching => _catching;
         public bool Running => !float.IsNaN(_chaseX);
 
@@ -733,7 +745,7 @@ namespace Alhaq.Game.Play
             Vector2 want = Vector2.zero;
             if (_lookAt.HasValue)
             {
-                var eyes = new Vector2(Mathf.Clamp(_x - _footDX, 36, 354), 610f);   // board units
+                var eyes = new Vector2(Middle, 610f);   // board units
                 Vector2 d = _lookAt.Value - eyes;
                 d.y = -d.y;                                                      // board y grows downwards
                 if (d.sqrMagnitude > 1f) want = d.normalized;
@@ -755,10 +767,25 @@ namespace Alhaq.Game.Play
 
         Color _pouchTint = Color.white;
 
+        /// <summary>The other kid, who only runs in to cheer: no ball count, and he may come from outside the frame.</summary>
+        public bool Guest;
+        float Middle => Guest ? _x - _footDX : Mathf.Clamp(_x - _footDX, 36, 354);
+
+        /// <summary>The light of the hour on the kid (Lit): every part takes its colour, the outer ones its lit edge too.</summary>
+        void Light()
+        {
+            foreach (var sr in _kid.GetComponentsInChildren<SpriteRenderer>(true))
+            {
+                string n = sr.name;
+                bool flat = n == "face" || n == "glasses" || n == "bandaid" || n == "shadow" || n == "Hem hand" || n.StartsWith("Pouch date");
+                if (sr.sharedMaterial == Art.Unlit) sr.sharedMaterial = flat ? Lit.Plain : Lit.Edge;
+            }
+        }
+
         void Place(float lift)
         {
             // the ball waits at his right foot; near the walls he stays fully on screen
-            float body = Mathf.Clamp(_x - _footDX, 36, 354);
+            float body = Middle;
             _kid.localPosition = BoardSpace.ToWorld(body, 722 - lift, -0.2f);
             // the ball count by the ball at his foot; with a نبّاطة or bow on his left, by the مخباة at his hip (clear of the
             // جعبة on his back; on his other side near the wall)

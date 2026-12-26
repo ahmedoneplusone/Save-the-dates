@@ -6,7 +6,7 @@ namespace Alhaq.Core
     /// The 7-column date board. Rows above 0 are waiting off the top and come in one row per turn.
     /// Also runs the between-turn moves of the special pieces, in a fixed order so replays match.
     /// </summary>
-    public sealed class Board
+    public sealed partial class Board
     {
         public readonly GameRules Rules;
         public readonly List<Block> Blocks = new List<Block>();
@@ -85,6 +85,20 @@ namespace Alhaq.Core
             foreach (var b in Blocks)
                 if (b.Alive && b.Solid && b.Row >= 0 && System.Math.Abs(b.Row - row) <= radius && System.Math.Abs(b.Col - col) <= radius) list.Add(b);
             return list;
+        }
+
+        /// <summary>Turns left until the dates reach the goat if nothing more breaks (a rock comes down twice as fast); 0 with nothing to come.</summary>
+        public int TurnsToGoat()
+        {
+            int best = int.MaxValue;
+            foreach (var b in Blocks)
+            {
+                if (!b.Alive || !b.Solid) continue;
+                int left = Rules.GoatRow - b.Row;
+                if (b.Kind == PieceKind.Rock && b.Row >= 0) left = (left + 1) / 2;
+                if (left < best) best = left;
+            }
+            return best == int.MaxValue ? 0 : System.Math.Max(1, best);
         }
 
         /// <summary>Link two doors into a pair.</summary>

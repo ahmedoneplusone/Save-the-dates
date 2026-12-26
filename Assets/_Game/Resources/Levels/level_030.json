@@ -10,8 +10,8 @@
     "count": 23
   },
   "stars": {
-    "two": 11270,
-    "three": 11723
+    "two": 10670,
+    "three": 11490
   },
   "firstRow": -4,
   "rows": [
@@ -19,7 +19,7 @@
       "cells": [
         {
           "shape": "hex",
-          "hp": 39
+          "hp": 38
         },
         {
           "shape": "circle",
@@ -31,34 +31,34 @@
         },
         {
           "shape": "hex",
-          "hp": 39
+          "hp": 38
         }]
     },
     {
       "cells": [
         {
           "shape": "tri-bl",
-          "hp": 21
+          "hp": 20
         },
         {
           "shape": "square",
-          "hp": 21
+          "hp": 20
         },
         {
           "shape": "hex",
-          "hp": 17
+          "hp": 16
         }, null,
         {
           "shape": "hex",
-          "hp": 17
+          "hp": 16
         },
         {
           "shape": "square",
-          "hp": 21
+          "hp": 20
         },
         {
           "shape": "tri-br",
-          "hp": 21
+          "hp": 20
         }]
     },
     {
@@ -71,7 +71,7 @@
         },
         {
           "shape": "circle",
-          "hp": 20
+          "hp": 19
         },
         {
           "pickup": "ball"
@@ -86,7 +86,7 @@
         },
         {
           "shape": "hex",
-          "hp": 15
+          "hp": 14
         },
         {
           "shape": "circle",
@@ -98,7 +98,7 @@
         },
         {
           "shape": "hex",
-          "hp": 15
+          "hp": 14
         },
         {
           "special": "firecracker",
@@ -120,7 +120,7 @@
         },
         {
           "shape": "hex",
-          "hp": 18
+          "hp": 17
         },
         {
           "pickup": "coffee"
@@ -137,15 +137,7 @@
       "cells": [null,
         {
           "shape": "circle",
-          "hp": 15
-        },
-        {
-          "shape": "circle",
-          "hp": 11
-        },
-        {
-          "shape": "circle",
-          "hp": 16
+          "hp": 14
         },
         {
           "shape": "circle",
@@ -154,17 +146,25 @@
         {
           "shape": "circle",
           "hp": 15
+        },
+        {
+          "shape": "circle",
+          "hp": 11
+        },
+        {
+          "shape": "circle",
+          "hp": 14
         }, null]
     },
     {
       "cells": [
         {
           "shape": "tri-bl",
-          "hp": 25
+          "hp": 24
         }, null, null, null, null, null,
         {
           "shape": "tri-br",
-          "hp": 25
+          "hp": 24
         }]
     },
     {
@@ -175,7 +175,7 @@
         },
         {
           "shape": "circle",
-          "hp": 18
+          "hp": 17
         },
         {
           "shape": "circle",
@@ -183,7 +183,7 @@
         },
         {
           "shape": "circle",
-          "hp": 18
+          "hp": 17
         },
         {
           "shape": "square",

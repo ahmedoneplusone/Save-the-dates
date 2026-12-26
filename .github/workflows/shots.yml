@@ -1,0 +1,56 @@
+name: Pictures of the running game
+
+# A push whose message has [shots] (or a manual run): Unity plays the game on GitHub, walks through its screens and saves
+# a picture of each (Assets/_Game/Scripts/Editor/Shots.cs), so they can be looked at without a PC.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/game", "claude/game-*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: shots-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  shots:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[shots]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the licence secrets are there
+        env:
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          if [ -z "$UNITY_EMAIL" ] || [ -z "$UNITY_PASSWORD" ]; then
+            echo "::error::No Unity licence: add the UNITY_EMAIL and UNITY_PASSWORD repository secrets."
+            exit 1
+          fi
+      - uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-iOS-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: Library-iOS-
+      - name: Play the game and take the pictures
+        continue-on-error: true      # no build comes out of this on purpose; the next step decides
+        uses: game-ci/unity-builder@v6
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          targetPlatform: iOS
+          buildMethod: Alhaq.EditorTools.Shots.Run
+          manualExit: true
+          allowDirtyBuild: true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shots
+          path: Logs/Shots
+          if-no-files-found: error
+          retention-days: 7

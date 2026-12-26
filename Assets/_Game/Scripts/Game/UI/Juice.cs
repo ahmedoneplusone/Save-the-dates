@@ -123,7 +123,7 @@ namespace Alhaq.Game.UI
             var words = El.Box(null, box);
             words.style.flexGrow = 1;
             words.style.alignItems = Align.FlexEnd;
-            var top = El.Text(Loc.T("إنجاز جديد!"), "muted", words, 12);
+            var top = El.Text("إنجاز جديد!", "muted", words, 14);
             top.style.color = new Color(0.94f, 0.52f, 0.1f);
             El.Text(a.title, "h3", words, 19).style.color = new Color(0.24f, 0.24f, 0.33f);
             var prize = El.Box(null, box);

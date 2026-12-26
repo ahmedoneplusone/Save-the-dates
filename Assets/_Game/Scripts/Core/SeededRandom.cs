@@ -16,6 +16,11 @@ namespace Alhaq.Core
         /// <summary>An independent copy that continues the same sequence (for the bot's look-ahead).</summary>
         public SeededRandom Clone() => new SeededRandom { _state = _state };
 
+        /// <summary>Where the sequence is, as text (a saved level goes on with the same numbers).</summary>
+        public string State => _state.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        public static SeededRandom FromState(string s) =>
+            new SeededRandom { _state = ulong.Parse(s, System.Globalization.CultureInfo.InvariantCulture) };
+
         public ulong NextULong()
         {
             unchecked

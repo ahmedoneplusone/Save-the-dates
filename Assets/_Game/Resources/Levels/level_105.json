@@ -10,8 +10,8 @@
     "count": 40
   },
   "stars": {
-    "two": 15048,
-    "three": 15574
+    "two": 14910,
+    "three": 15700
   },
   "firstRow": -8,
   "rows": [
@@ -19,7 +19,7 @@
       "cells": [
         {
           "shape": "square",
-          "hp": 22
+          "hp": 21
         },
         {
           "shape": "circle",
@@ -39,7 +39,7 @@
         },
         {
           "shape": "square",
-          "hp": 22
+          "hp": 21
         }]
     },
     {
@@ -55,12 +55,12 @@
         {
           "special": "offshoot",
           "shape": "square",
-          "hp": 21
+          "hp": 20
         }, null, null, null,
         {
           "special": "offshoot",
           "shape": "square",
-          "hp": 21
+          "hp": 20
         },
         {
           "special": "rock",
@@ -72,11 +72,11 @@
       "cells": [
         {
           "shape": "square",
-          "hp": 28
+          "hp": 27
         }, null, null, null, null, null,
         {
           "shape": "square",
-          "hp": 28
+          "hp": 27
         }]
     },
     {
@@ -87,15 +87,15 @@
         },
         {
           "shape": "tri-bl",
-          "hp": 21
+          "hp": 20
         },
         {
           "shape": "circle",
-          "hp": 23
+          "hp": 22
         },
         {
           "shape": "tri-br",
-          "hp": 21
+          "hp": 20
         },
         {
           "shape": "tri-br",
@@ -110,11 +110,11 @@
         }, null,
         {
           "shape": "square",
-          "hp": 20
+          "hp": 19
         }, null,
         {
           "shape": "square",
-          "hp": 20
+          "hp": 19
         }, null,
         {
           "shape": "tri-br",
@@ -156,11 +156,11 @@
         },
         {
           "shape": "square",
-          "hp": 18
+          "hp": 17
         }, null,
         {
           "shape": "square",
-          "hp": 18
+          "hp": 17
         },
         {
           "shape": "circle",

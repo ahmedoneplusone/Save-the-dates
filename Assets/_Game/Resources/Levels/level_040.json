@@ -6,12 +6,12 @@
   "seed": 1247,
   "launchX": 195,
   "goal": {
-    "type": "break",
-    "count": 22
+    "type": "gold",
+    "count": 3
   },
   "stars": {
-    "two": 9572,
-    "three": 9972
+    "two": 10970,
+    "three": 12010
   },
   "firstRow": -5,
   "rows": [
@@ -19,19 +19,19 @@
       "cells": [null, null,
         {
           "shape": "circle",
-          "hp": 10
-        },
-        {
-          "shape": "circle",
           "hp": 19
         },
         {
+          "shape": "circle",
+          "hp": 35
+        },
+        {
           "shape": "square",
-          "hp": 11
+          "hp": 20
         }, null,
         {
           "shape": "circle",
-          "hp": 15
+          "hp": 28
         }]
     },
     {
@@ -41,23 +41,23 @@
       "cells": [
         {
           "shape": "circle",
-          "hp": 34
+          "hp": 63
         }, null,
         {
           "shape": "square",
-          "hp": 12
+          "hp": 22
         },
         {
           "shape": "square",
-          "hp": 16
+          "hp": 30
         },
         {
           "shape": "square",
-          "hp": 18
+          "hp": 33
         }, null,
         {
           "shape": "tri-tr",
-          "hp": 13
+          "hp": 24
         }]
     },
     {
@@ -73,97 +73,100 @@
       "cells": [
         {
           "shape": "tri-bl",
-          "hp": 10
+          "hp": 19
         },
         {
           "shape": "circle",
-          "hp": 13
+          "hp": 24
         }, null, null,
         {
           "pickup": "coffee"
         },
         {
           "shape": "circle",
-          "hp": 11
+          "hp": 20,
+          "gold": true
         },
         {
           "shape": "square",
+          "hp": 24
+        }]
+    },
+    {
+      "cells": [
+        {
+          "special": "firecracker",
+          "shape": "square",
+          "hp": 9
+        },
+        {
+          "shape": "hex",
+          "hp": 13
+        },
+        {
+          "special": "firecracker",
+          "shape": "square",
+          "hp": 9
+        }, null,
+        {
+          "shape": "square",
+          "hp": 32
+        },
+        {
+          "shape": "circle",
+          "hp": 33
+        },
+        {
+          "shape": "circle",
+          "hp": 13,
+          "gold": true
+        }]
+    },
+    {
+      "cells": [
+        {
+          "shape": "circle",
+          "hp": 26
+        }, null,
+        {
+          "shape": "tri-tl",
+          "hp": 33
+        },
+        {
+          "shape": "square",
+          "hp": 15
+        },
+        {
+          "shape": "circle",
+          "hp": 26,
+          "gold": true
+        }, null,
+        {
+          "shape": "hex",
           "hp": 13
         }]
     },
     {
       "cells": [
         {
-          "special": "firecracker",
           "shape": "square",
-          "hp": 5
-        },
-        {
-          "shape": "hex",
-          "hp": 7
-        },
-        {
-          "special": "firecracker",
-          "shape": "square",
-          "hp": 5
-        }, null,
-        {
-          "shape": "square",
-          "hp": 17
-        },
-        {
-          "shape": "circle",
-          "hp": 18
-        },
-        {
-          "shape": "circle",
-          "hp": 7
-        }]
-    },
-    {
-      "cells": [
-        {
-          "shape": "circle",
-          "hp": 14
-        }, null,
-        {
-          "shape": "tri-tl",
-          "hp": 18
-        },
-        {
-          "shape": "square",
-          "hp": 8
-        },
-        {
-          "shape": "circle",
-          "hp": 14
-        }, null,
-        {
-          "shape": "hex",
-          "hp": 7
-        }]
-    },
-    {
-      "cells": [
-        {
-          "shape": "square",
-          "hp": 16
+          "hp": 30
         },
         {
           "shape": "tri-tl",
-          "hp": 12
+          "hp": 22
         }, null,
         {
           "shape": "square",
-          "hp": 11
+          "hp": 20
         }, null,
         {
           "shape": "square",
-          "hp": 16
+          "hp": 30
         },
         {
           "shape": "square",
-          "hp": 11
+          "hp": 20
         }]
     }]
 }

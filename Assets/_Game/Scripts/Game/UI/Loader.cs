@@ -67,7 +67,7 @@ namespace Alhaq.Game.UI
             caption.style.unityTextAlign = TextAnchor.MiddleCenter;
             caption.style.color = new Color(0.47f, 0.3f, 0.12f);
             var weapon = GearRules.WeaponFor(gear, p.weapon);           // the نبّاطة or the bow, for LoadKind.Sling
-            string words = kind == LoadKind.Eat ? Loc.T("على الخريطة") : kind == LoadKind.Sling ? (weapon == Weapon.Bow ? Loc.T("نجهّز القوس") : Loc.T("نجهّز النبّاطة")) : Loc.T("نسخّن الكورة");
+            string words = kind == LoadKind.Eat ? "على الخريطة" : kind == LoadKind.Sling ? (weapon == Weapon.Bow ? "نجهّز القوس" : "نجهّز النبّاطة") : "نسخّن الكورة";
 
             Anim.Run(In, k =>
             {

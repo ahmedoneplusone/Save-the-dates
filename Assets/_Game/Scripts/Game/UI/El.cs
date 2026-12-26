@@ -39,7 +39,7 @@ namespace Alhaq.Game.UI
 
         public static Label Text(string text, string cls = null, VisualElement parent = null, float size = 0)
         {
-            var l = new Label(Alhaq.Core.Loc.T(text));     // in the game's current language
+            var l = new Label(text);     // in the game's current language
             if (cls != null) foreach (var c in cls.Split(' ')) l.AddToClassList(c);
             if (size > 0) l.style.fontSize = size;
             l.pickingMode = PickingMode.Ignore;
@@ -112,7 +112,7 @@ namespace Alhaq.Game.UI
         public static void SetButtonLabel(VisualElement b, string label)
         {
             var l = b.Q<Label>(className: "btn-label");
-            if (l != null) l.text = Alhaq.Core.Loc.T(label);
+            if (l != null) l.text = label;
         }
 
         /// <summary>The coins pill: red date, the amount in Arabic digits, optional teal plus.</summary>
@@ -202,9 +202,9 @@ namespace Alhaq.Game.UI
         /// Sizes a card to what is in it once it is laid out (and keeps it centred), for cards whose content changes with
         /// the week or the player: a fixed height left a band of empty card under the last row, or cut a long one off.
         /// </summary>
-        public static void FitHeight(VisualElement card, UiRoot ui, float min = 0f)
+        public static void FitHeight(VisualElement card, UiRoot ui, float min = 0f, VisualElement last = null)
         {
-            card.RegisterCallback<GeometryChangedEvent>(_ =>
+            void Fit(GeometryChangedEvent _)
             {
                 float bottom = 0f;
                 foreach (var c in card.Children())
@@ -217,7 +217,9 @@ namespace Alhaq.Game.UI
                 if (Mathf.Abs(h - card.resolvedStyle.height) < 1f) return;
                 card.style.height = h;
                 card.style.top = (ui.ScreenH - h) / 2f;
-            });
+            }
+            card.RegisterCallback<GeometryChangedEvent>(Fit);
+            last?.RegisterCallback<GeometryChangedEvent>(Fit);           // the last thing on the card moves when something above it opens
         }
 
         /// <summary>Stars row (earned gold, the rest grey).</summary>

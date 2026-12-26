@@ -38,13 +38,5 @@ namespace Alhaq.Tests
             Assert.IsFalse(Alley.Buy(p, Alley.Pieces[0]));
             Assert.AreEqual(0, Alley.Built(p));
         }
-
-        [Test]
-        public void EveryPieceNameHasEnglish()
-        {
-            Loc.En = true;
-            try { foreach (var pc in Alley.Pieces) Assert.AreNotEqual(pc.name, Loc.T(pc.name), pc.id); }
-            finally { Loc.En = false; }
-        }
     }
 }

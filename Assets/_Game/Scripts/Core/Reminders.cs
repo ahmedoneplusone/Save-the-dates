@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace Alhaq.Core
 {
-    /// <summary>One reminder to put on the phone: when, and what it says (Arabic; Loc gives the English).</summary>
+    /// <summary>One reminder to put on the phone: when, and what it says.</summary>
     public struct Reminder
     {
         public DateTime at;          // local time
@@ -32,11 +32,11 @@ namespace Alhaq.Core
             DateTime giftToday = now.Date.AddHours(GiftHour).AddMinutes(GiftMinute);
             // the daily gift: today if it is still waiting and the evening has not come yet, otherwise tomorrow
             DateTime gift = p.giftDay != today && now < giftToday.AddMinutes(-30) ? giftToday : giftToday.AddDays(1);
-            l.Add(new Reminder(gift, Loc.T("هديتك اليومية جاهزة"), Loc.T("ومهمات اليوم الجديدة تنتظرك. تعال الحق التمر!")));
+            l.Add(new Reminder(gift, "هديتك اليومية جاهزة", "ومهمات اليوم الجديدة تنتظرك. تعال الحق التمر!"));
             // away for a while: three days, then a week (each on its own day, after the gift's)
             DateTime away3 = now.Date.AddDays(3).AddHours(AwayHour), away7 = now.Date.AddDays(7).AddHours(AwayHour);
-            l.Add(new Reminder(away3, Loc.T("العنز قاعدة تاكل التمر!"), Loc.T("تعال الحقه قبل لا تخلّصه")));
-            l.Add(new Reminder(away7, Loc.T("حمودي ورؤيا يسألون عنك"), Loc.T("التمر استوى والنخل ينتظرك")));
+            l.Add(new Reminder(away3, "العنز قاعدة تاكل التمر!", "تعال الحقه قبل لا تخلّصه"));
+            l.Add(new Reminder(away7, "حمودي ورؤيا يسألون عنك", "التمر استوى والنخل ينتظرك"));
             return l;
         }
     }

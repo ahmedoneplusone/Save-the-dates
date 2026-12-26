@@ -150,20 +150,9 @@ namespace Alhaq.Tests
         }
 
         [Test]
-        public void EveryTipHasEnglish()
+        public void TipIdsAreUnique()
         {
             Assert.AreEqual(Tips.All.Length, new System.Collections.Generic.HashSet<string>(Array.ConvertAll(Tips.All, x => x.id)).Count, "ids are unique");
-            bool was = Loc.En;
-            Loc.En = true;
-            try
-            {
-                foreach (var t in Tips.All)
-                {
-                    Assert.AreNotEqual(t.title, Loc.T(t.title), t.id + " title");
-                    Assert.AreNotEqual(t.text, Loc.T(t.text), t.id + " text");
-                }
-            }
-            finally { Loc.En = was; }
         }
 
         /// <summary>The board tips' levels (which a save from before the tips uses) are where each thing first shows up in the files.</summary>

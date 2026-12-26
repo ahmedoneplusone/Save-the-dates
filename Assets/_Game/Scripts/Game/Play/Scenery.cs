@@ -157,11 +157,17 @@ namespace Alhaq.Game.Play
             _palmTint = look.palms;
             foreach (var p in new[] { _trunkL, _trunkR, _crownL, _crownR }) p.color = _palmTint;
             _actorTint = look.actors;
+            Lit.Set(Theme);
             _skyFill.color = look.skyFill * tint;
             _sandFill.color = Art.Hex("#F2C98E") * look.ground;
             _wash.color = look.wash;
             _sway = Theme == Theme.Winter ? 2.4f : 0.8f;
             _palms.localRotation = Quaternion.identity;
+            // the palms stand a few units further out, clear of the first and last columns (not where men climb them: their
+            // hands and ropes are fitted to the trunks)
+            float apart = _boss && Bosses.MoveFor(level.id) == BossMove.Harvest ? 0f : 5f;
+            _trunkL.transform.localPosition = _crownL.transform.localPosition = BoardSpace.ToWorld(195f - apart, 422, 0.5f);
+            _trunkR.transform.localPosition = _crownR.transform.localPosition = BoardSpace.ToWorld(195f + apart, 422, 0.5f);
 
             BuildSky(w, level.id);
             BuildTown(w, level.id);
@@ -427,16 +433,16 @@ namespace Alhaq.Game.Play
                 case Theme.Night:
                     Moon(318f, 452f);                     // low over the village, clear of most of the board
                     Stars(18);
-                    Bats(2);
+                    Bats(1);
                     break;
                 case Theme.Asr:
                     Sun(108f, 540f, 210f, new Color(1f, 0.78f, 0.55f), 0.35f);
-                    Clouds(2, new Color(1f, 0.84f, 0.8f), 0.9f, 6f);
-                    Kite(78f, 330f);
-                    Flocks(2, new Color(0.36f, 0.27f, 0.38f));
+                    Clouds(2, new Color(1f, 0.84f, 0.8f), 0.9f, 4f);
+                    Kite(78f, 476f);
+                    Flocks(1, new Color(0.36f, 0.27f, 0.38f));
                     break;
                 case Theme.Winter:
-                    Clouds(5, new Color(0.84f, 0.86f, 0.9f), 1.3f, 13f);
+                    Clouds(3, new Color(0.84f, 0.86f, 0.9f), 1.1f, 8f);
                     Flocks(1, new Color(0.35f, 0.38f, 0.46f));
                     if (levelId % 3 != 0) Rain(46);
                     break;
@@ -447,8 +453,8 @@ namespace Alhaq.Game.Play
                     Falcon();
                     break;
                 default:
-                    Clouds(3, Color.white, 0.95f, 6f);
-                    Flocks(2, new Color(0.29f, 0.33f, 0.45f));
+                    Clouds(2, Color.white, 0.95f, 4f);
+                    Flocks(1, new Color(0.29f, 0.33f, 0.45f));
                     Falcon();
                     break;
             }
@@ -510,13 +516,19 @@ namespace Alhaq.Game.Play
             }
         }
 
+        // the sky behind the dates is kept calm (December 2026): clouds, birds, balloons and the kite stay in the band between
+        // the rows a level starts with and the village roofs, a little faded, so nothing moves behind the numbers
+        const float LowSky = 446f, Roofs = 536f;
+        static Color Faded(Color c) { c.a *= 0.75f; return c; }
+
         void Clouds(int n, Color color, float size, float speed)
         {
+            color = Faded(color);
             for (int i = 0; i < n; i++)
             {
                 var c = Make(i % 2 == 0 ? "town/cloud_a" : "town/cloud_b", -95, Random.Range(58f, 92f) * size, color);
                 if (c == null) return;
-                float x = Random.Range(-30f, 420f), y = Random.Range(130f, 420f);
+                float x = Random.Range(-30f, 420f), y = Random.Range(LowSky, Roofs - 14f);
                 float v = speed * Random.Range(0.6f, 1.4f) * (Random.value < 0.5f ? -1f : 1f);
                 Live(dt =>
                 {
@@ -532,13 +544,14 @@ namespace Alhaq.Game.Play
         /// <summary>A flock crossing the sky, wings beating; it comes round again at another height after a while.</summary>
         void Flocks(int n, Color color)
         {
+            color = Faded(color);
             for (int i = 0; i < n; i++)
             {
                 var f = Make("town/flock", -94, Random.Range(44f, 60f), color);
                 if (f == null) return;
                 float k = f.transform.localScale.x;
                 bool left = Random.value < 0.5f;
-                float x = Random.Range(0f, 390f), y = Random.Range(150f, 380f), v = Random.Range(18f, 30f), wait = 0f, phase = Random.value * 6f;
+                float x = Random.Range(0f, 390f), y = Random.Range(LowSky, Roofs - 30f), v = Random.Range(16f, 24f), wait = 0f, phase = Random.value * 6f;
                 Live(dt =>
                 {
                     if (wait > 0f) { wait -= dt; f.enabled = false; return true; }
@@ -548,8 +561,8 @@ namespace Alhaq.Game.Play
                     {
                         left = Random.value < 0.5f;
                         x = left ? 460f : -70f;
-                        y = Random.Range(150f, 380f);
-                        wait = Random.Range(3f, 9f);
+                        y = Random.Range(LowSky, Roofs - 30f);
+                        wait = Random.Range(6f, 14f);
                     }
                     float flap = 0.78f + 0.22f * Mathf.Abs(Mathf.Sin(_t * 5.5f + phase));
                     Face(f, k, left, flap);
@@ -562,13 +575,13 @@ namespace Alhaq.Game.Play
         /// <summary>The falcon circling high over the village, banking into its turns.</summary>
         void Falcon()
         {
-            var f = Make("town/falcon", -94, 62f, _actorTint);
+            var f = Make("town/falcon", -94, 46f, Faded(_actorTint));
             if (f == null) return;
             float k = f.transform.localScale.x, a = Random.value * 6.3f, cx = Random.Range(150f, 240f);
             Live(dt =>
             {
-                a += dt * 0.32f;
-                float x = cx + Mathf.Cos(a) * 150f, y = 240f + Mathf.Sin(a) * 45f;
+                a += dt * 0.2f;
+                float x = cx + Mathf.Cos(a) * 150f, y = 478f + Mathf.Sin(a) * 26f;
                 bool left = Mathf.Sin(a) > 0f;            // moving left on the near half of the loop
                 float glide = 1f - 0.08f * Mathf.Abs(Mathf.Sin(_t * 1.7f));
                 Face(f, k, left, glide);
@@ -584,7 +597,7 @@ namespace Alhaq.Game.Play
             {
                 var b = Make(i == 0 ? "town/balloon1" : "town/balloon2", -95, i == 0 ? 26f : 22f, _actorTint);
                 if (b == null) return;
-                float x = Random.Range(40f, 350f), y = 190f + 90f * i, v = (i == 0 ? 3f : -2.4f);
+                float x = Random.Range(40f, 350f), y = 470f + 34f * i, v = (i == 0 ? 3f : -2.4f);
                 Live(dt =>
                 {
                     x += v * dt;
@@ -602,7 +615,7 @@ namespace Alhaq.Game.Play
             {
                 var b = Make("town/bat", -94, 20f, Color.white);
                 if (b == null) return;
-                float k = b.transform.localScale.x, x = Random.Range(0f, 390f), y = Random.Range(160f, 400f);
+                float k = b.transform.localScale.x, x = Random.Range(0f, 390f), y = Random.Range(LowSky, Roofs - 20f);
                 float vx = Random.Range(26f, 40f) * (Random.value < 0.5f ? -1f : 1f), phase = Random.value * 6f, wait = 0f;
                 Live(dt =>
                 {
@@ -610,7 +623,7 @@ namespace Alhaq.Game.Play
                     b.enabled = true;
                     x += vx * dt;
                     float yy = y + Mathf.Sin(_t * 2.3f + phase) * 18f + Mathf.Sin(_t * 5.1f + phase) * 5f;
-                    if (x < -40f || x > 430f) { vx = -vx; y = Random.Range(160f, 400f); wait = Random.Range(2f, 7f); }
+                    if (x < -40f || x > 430f) { vx = -vx; y = Random.Range(LowSky, Roofs - 20f); wait = Random.Range(2f, 7f); }
                     float flap = 0.45f + 0.55f * Mathf.Abs(Mathf.Sin(_t * 9f + phase));
                     Face(b, k, vx < 0f, flap);
                     Put(b, x, yy, 0.46f);

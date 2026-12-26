@@ -8,7 +8,7 @@ namespace Alhaq.Core
     {
         public string text;
         public int number;           // the level (or count) the text names
-        public string name;          // {1}: what opens (Arabic; Loc gives the English)
+        public string name;          // {1}: what opens
         public int have, need;       // progress, for its little bar
         public int level;            // the level card a tap opens (0: none)
     }

@@ -18,6 +18,10 @@ namespace Alhaq.Game
         readonly List<Effect> _effects = new List<Effect>();
         GameRules _rules;
         Gear _gear;
+        string _frame;
+        // what the bunches sit in, by the region's art set (Regions): mud brick in نجد, palm weave in الأحساء (the farm and the
+        // oasis), a date crate's wood in القصيم, sandstone in العلا
+        static readonly string[] Frames = { null, "brick", "palm", "crate", "palm", "stone" };
 
         public BoardView(Transform parent)
         {
@@ -25,8 +29,9 @@ namespace Alhaq.Game
             _root.SetParent(parent, false);
         }
 
-        public void Build(Board board, Gear gear)
+        public void Build(Board board, Gear gear, int world = 0)
         {
+            _frame = world > 0 ? Frames[Regions.Look(world)] : null;
             foreach (var v in _views.Values) Object.Destroy(v.Root);
             _views.Clear();
             foreach (var e in _effects) Object.Destroy(e.Go);
@@ -45,13 +50,20 @@ namespace Alhaq.Game
                 int key = Mathf.Min(b.Id, b.Link < 0 ? b.Id : b.Link);
                 if (!_doorPairs.TryGetValue(key, out pair)) { pair = _doorPairs.Count; _doorPairs[key] = pair; }
             }
-            _views[b.Id] = new PieceView(b, _root, _rules, _gear, pair, grow);
+            _views[b.Id] = new PieceView(b, _root, _rules, _gear, pair, grow, _frame);
         }
 
         PieceView Get(int id) => _views.TryGetValue(id, out var v) ? v : null;
 
         public void OnHit(int blockId, int hpAfter, Vec2 ballPos) => Get(blockId)?.OnHit(hpAfter, ballPos);
         public void OnBreak(int blockId) => Get(blockId)?.OnBreak();
+
+        /// <summary>A bunch cracks open: its two halves fly apart, turning, over a quick ring. Bigger for a golden one.</summary>
+        void Crack(PieceView v)
+        {
+            if (v.Picture == null) return;
+            _effects.Add(Effect.Crack(_root, v.Root.transform.localPosition, v.Picture, v.Gold));
+        }
         public void OnShield(int blockId, Vec2 ballPos) => Get(blockId)?.OnShield(ballPos);
         public void OnNetHit(int blockId, int netAfter, Vec2 ballPos) => Get(blockId)?.OnNetHit(netAfter, ballPos);
         public void OnNetTorn(int blockId) => Get(blockId)?.OnNetTorn();
@@ -69,11 +81,11 @@ namespace Alhaq.Game
             var v = Get(blockId);
             if (v == null) return;
             v.OnCollect();
-            if (v.Kind == PieceKind.Football) _effects.Add(Effect.Float(_root, v.Root.transform.localPosition, Loc.T("+١"), Art.Hex("#3C3D55")));
+            if (v.Kind == PieceKind.Football) _effects.Add(Effect.Float(_root, v.Root.transform.localPosition, "+١", Art.Hex("#3C3D55")));
             if (v.Kind == PieceKind.Coffee && !v.FloatedThisTurn)
             {
                 v.FloatedThisTurn = true;                     // one "x2" per cup per turn, however many balls go through
-                _effects.Add(Effect.Float(_root, v.Root.transform.localPosition, Loc.T("٢×"), Art.Hex("#8A5A2B")));
+                _effects.Add(Effect.Float(_root, v.Root.transform.localPosition, "٢×", Art.Hex("#8A5A2B")));
             }
         }
 
@@ -144,7 +156,11 @@ namespace Alhaq.Game
                 _root.localPosition = new Vector3(Mathf.Sin(_shakeT * 70f) * a, Mathf.Cos(_shakeT * 53f) * a, 0);
             }
             else _root.localPosition = Vector3.zero;
-            foreach (var v in _views.Values) v.Tick(dt);
+            foreach (var v in _views.Values)
+            {
+                v.Tick(dt);
+                if (v.TakeCrack()) Crack(v);
+            }
             for (int i = _effects.Count - 1; i >= 0; i--)
             {
                 if (_effects[i].Tick(dt)) continue;
@@ -160,6 +176,11 @@ namespace Alhaq.Game
             public readonly GameObject Root;
             public PieceKind Kind => _b.Kind;
             public bool FloatedThisTurn;
+            public bool Gold => _b.Gold;
+            /// <summary>The bunch's own picture (null for the special pieces, which shrink away).</summary>
+            public Sprite Picture { get; private set; }
+            bool _crack;
+            public bool TakeCrack() { bool c = _crack; _crack = false; return c; }
             readonly Block _b;
             readonly GameRules _r;
             readonly Transform _body;
@@ -231,7 +252,7 @@ namespace Alhaq.Game
             public void Shuffled() { _shuffleT = 0f; MoveToModel(); }
             float _shuffleT = 1f;
 
-            public PieceView(Block b, Transform parent, GameRules r, Gear gear, int doorPair, bool grow)
+            public PieceView(Block b, Transform parent, GameRules r, Gear gear, int doorPair, bool grow, string frame)
             {
                 _b = b;
                 _r = r;
@@ -258,6 +279,13 @@ namespace Alhaq.Game
                         var stem = Art.SpriteObj("Stem", Root.transform, UI.Sprites.Get("blocks/stem_short"), Color.white, 9);
                         stem.transform.localPosition = U(StemX(b.Shape), -23f);
                         var dates = Art.SpriteObj("Dates", _body, concept, Color.white, 11);
+                        if (b.Kind == PieceKind.Date) Picture = concept;
+                        var holder = b.Kind == PieceKind.Date && frame != null ? UI.Sprites.Get("blocks/frame/" + frame + "_" + ShapeName(b.Shape)) : null;
+                        if (holder != null)
+                        {
+                            Art.SpriteObj("Frame", _body, holder, Color.white, 10);
+                            dates.transform.localScale = new Vector3(0.88f, 0.88f, 1);
+                        }
                         _thins = b.Kind == PieceKind.Date && b.Hp >= 3;
                         _startHp = b.Hp;
                         if (b.Kind == PieceKind.Basket) dates.transform.localScale = new Vector3(1.32f, 1.32f, 1);
@@ -342,17 +370,29 @@ namespace Alhaq.Game
                             }
                             var tagPlate = Art.SpriteObj("Tag", _body, Art.Pill(20, 13), Art.Hex("#24B47E"), 25);
                             tagPlate.transform.localPosition = U(12, -12);
-                            var tagText = Art.Label("TagText", _body, Loc.T("+١"), 8.5f * BoardSpace.Scale, Color.white, 26);
+                            var tagText = Art.Label("TagText", _body, "+١", 8.5f * BoardSpace.Scale, Color.white, 26);
                             tagText.transform.localPosition = U(12, -11.4f);
                             break;
                         }
                         case PieceKind.Coffee:
+                        {
+                            // the same language as the extra ball, in coffee's own colours: a warm glow, a gold ring on a deep
+                            // green disc behind the white cup, and a red «×٢» tag
+                            _halo = Art.SpriteObj("Glow", _body, Art.SoftDisc(), new Color(1f, 0.86f, 0.3f, 0.7f), 18);
+                            _halo.transform.localScale = new Vector3(1.25f, 1.25f, 1);
+                            var back = Art.SpriteObj("Backing", _body, Art.Disc(), Art.Hex("#14614F"), 19);
+                            back.transform.localScale = new Vector3(0.84f, 0.84f, 1);
+                            _ring = Art.SpriteObj("Ring", _body, Art.Ring(15.5f, 2.6f), Art.Hex("#FFC93C"), 20).transform;
                             var cup = Art.SpriteObj("Cup", _body, Art.Cup(), Color.white, 21);
                             cup.transform.localPosition = U(0, 1);
-                            var coffee = Art.SpriteObj("Coffee", _body, Art.CupCoffee(), Art.Hex("#C8A15A"), 22);
+                            var coffee = Art.SpriteObj("Coffee", _body, Art.CupCoffee(), Art.Hex("#C8913A"), 22);
                             coffee.transform.localPosition = U(0, 1);
-                            Tag(_body, Loc.T("٢×"), Art.Hex("#8A5A2B"), U(11, -11));
+                            var redPlate = Art.SpriteObj("Tag", _body, Art.Pill(20, 13), Art.Hex("#E8384F"), 25);
+                            redPlate.transform.localPosition = U(12, -12);
+                            var redText = Art.Label("TagText", _body, "×٢", 8.5f * BoardSpace.Scale, Color.white, 26);
+                            redText.transform.localPosition = U(12, -11.4f);
                             break;
+                        }
                         case PieceKind.Door:
                         {
                             Color c = Art.DoorColor(doorPair);
@@ -483,14 +523,6 @@ namespace Alhaq.Game
                         }
                         break;
                 }
-            }
-
-            static void Tag(Transform parent, string text, Color ink, Vector3 at)
-            {
-                var pill = Art.SpriteObj("Tag", parent, Art.Pill(17, 11), Color.white, 25);
-                pill.transform.localPosition = at;
-                var label = Art.Label("TagText", parent, text, 7.5f * BoardSpace.Scale, ink, 26);
-                label.transform.localPosition = at;
             }
 
             Vector3 TargetPosition() => BoardSpace.ToWorld(_r.ColX(_b.Col) + 23, _r.RowY(_b.Row) + 23);
@@ -723,7 +755,18 @@ namespace Alhaq.Game
                 // break: swell then shrink away
                 if (_breakT >= 0f)
                 {
+                    float before = _breakT;
                     _breakT += dt;
+                    if (Picture != null && !_bitten)
+                    {
+                        // a bunch gives: squashed flat, stretched up, then it cracks in two (BoardView.Crack draws the halves)
+                        const float Squash = 0.04f, Open = 0.09f;
+                        float q = _breakT < Squash ? _breakT / Squash : 1f - (_breakT - Squash) / (Open - Squash);
+                        bool flat = _breakT < Squash;
+                        Root.transform.localScale = flat ? new Vector3(1f + 0.2f * q, 1f - 0.2f * q, 1f) : new Vector3(0.88f + 0.32f * q, 1.18f - 0.38f * q, 1f);
+                        if (before < Open && _breakT >= Open) { _crack = true; Root.SetActive(false); }
+                        return;
+                    }
                     float k = _breakT < 0.06f ? Mathf.Lerp(1f, 1.28f, _breakT / 0.06f) : Mathf.Lerp(1.28f, 0f, (_breakT - 0.06f) / 0.14f);
                     Root.transform.localScale = new Vector3(k, k, 1);
                     if (_breakT >= 0.2f) Root.SetActive(false);
@@ -858,6 +901,66 @@ namespace Alhaq.Game
                     go.transform.localPosition = at + new Vector3(0, 26f * BoardSpace.Scale * Ease.OutCubic(u), -0.6f);
                     label.color = new Color(ink.r, ink.g, ink.b, 1f - u * u);
                 };
+                return e;
+            }
+
+            static readonly Dictionary<Sprite, Sprite[]> Halves = new Dictionary<Sprite, Sprite[]>();
+
+            /// <summary>A picture cut down its middle: the left half and the right half, each turning about its own centre.</summary>
+            static Sprite[] HalvesOf(Sprite s)
+            {
+                if (Halves.TryGetValue(s, out var got) && got[0] != null) return got;
+                Rect r = s.rect;
+                float w = r.width / 2f;
+                var mid = new Vector2(0.5f, 0.5f);
+                got = new[]
+                {
+                    Sprite.Create(s.texture, new Rect(r.x, r.y, w, r.height), mid, s.pixelsPerUnit, 0, SpriteMeshType.FullRect),
+                    Sprite.Create(s.texture, new Rect(r.x + w, r.y, w, r.height), mid, s.pixelsPerUnit, 0, SpriteMeshType.FullRect),
+                };
+                Halves[s] = got;
+                return got;
+            }
+
+            /// <summary>A bunch cracked open: the halves fly out and up, turn and fall; a ring opens behind them.</summary>
+            public static Effect Crack(Transform parent, Vector3 at, Sprite picture, bool gold)
+            {
+                var go = new GameObject("Crack");
+                go.transform.SetParent(parent, false);
+                go.transform.localPosition = at + new Vector3(0, 0, -0.3f);
+                float big = gold ? 1.45f : 1f;
+                var ring = Art.SpriteObj("Ring", go.transform, Art.Ring(24, gold ? 5 : 3.5f), gold ? Art.Hex("#FFD84A") : Color.white, 27);
+                SpriteRenderer glow = null;
+                if (gold) glow = Art.SpriteObj("Glow", go.transform, Art.SoftDisc(), Art.Hex("#FFE58A"), 26);
+                var pair = HalvesOf(picture);
+                var half = new SpriteRenderer[2];
+                for (int i = 0; i < 2; i++) half[i] = Art.SpriteObj("Half", go.transform, pair[i], Color.white, 28);
+                float quarter = pair[0].bounds.size.x / 2f;
+                var e = new Effect { Go = go, _life = gold ? 0.55f : 0.4f };
+                e._update = u =>
+                {
+                    float rk = Mathf.Lerp(0.55f, 1.55f * big, Ease.OutCubic(u));
+                    ring.transform.localScale = new Vector3(rk, rk, 1);
+                    ring.color = new Color(ring.color.r, ring.color.g, ring.color.b, 0.9f * (1f - u) * (1f - u));
+                    if (glow != null)
+                    {
+                        float gk = Mathf.Lerp(1.6f, 3.4f, Ease.OutCubic(u));
+                        glow.transform.localScale = new Vector3(gk, gk, 1);
+                        glow.color = new Color(1f, 0.9f, 0.54f, 0.85f * (1f - u));
+                    }
+                    for (int i = 0; i < 2; i++)
+                    {
+                        float side = i == 0 ? -1f : 1f;
+                        float x = quarter + 26f * big * BoardSpace.Scale * Ease.OutQuad(u);
+                        float y = (30f * big * u - 62f * u * u) * BoardSpace.Scale;
+                        half[i].transform.localPosition = new Vector3(side * x, y, 0);
+                        half[i].transform.localRotation = Quaternion.Euler(0, 0, side * -75f * u);
+                        float s = Mathf.Lerp(1.04f, 0.72f, u);
+                        half[i].transform.localScale = new Vector3(s, s, 1);
+                        half[i].color = new Color(1f, 1f, 1f, u < 0.55f ? 1f : (1f - u) / 0.45f);
+                    }
+                };
+                e._update(0f);
                 return e;
             }
 

@@ -10,8 +10,8 @@
     "count": 3
   },
   "stars": {
-    "two": 12782,
-    "three": 16622
+    "two": 13120,
+    "three": 15490
   },
   "firstRow": -8,
   "rows": [
@@ -19,15 +19,15 @@
       "cells": [null,
         {
           "shape": "square",
-          "hp": 34
+          "hp": 33
         }, null,
         {
           "shape": "circle",
-          "hp": 44
+          "hp": 42
         }, null,
         {
           "shape": "square",
-          "hp": 34
+          "hp": 33
         }, null]
     },
     {
@@ -39,11 +39,11 @@
         }, null,
         {
           "shape": "square",
-          "hp": 49
+          "hp": 47
         }, null,
         {
           "shape": "square",
-          "hp": 49
+          "hp": 47
         }, null,
         {
           "special": "firecracker",
@@ -58,41 +58,22 @@
       "cells": [null,
         {
           "shape": "circle",
-          "hp": 19
+          "hp": 18
         }, null,
         {
           "shape": "circle",
-          "hp": 44
+          "hp": 42
         }, null,
         {
           "shape": "circle",
-          "hp": 19
+          "hp": 18
         }, null]
     },
     {
       "cells": [null,
         {
           "shape": "circle",
-          "hp": 42
-        }, null,
-        {
-          "shape": "hex",
-          "hp": 39
-        }, null,
-        {
-          "shape": "circle",
-          "hp": 42
-        }, null]
-    },
-    {
-      "cells": [
-        {
-          "pickup": "ball"
-        },
-        {
-          "shape": "circle",
-          "hp": 15,
-          "gold": true
+          "hp": 40
         }, null,
         {
           "shape": "hex",
@@ -100,7 +81,26 @@
         }, null,
         {
           "shape": "circle",
-          "hp": 19
+          "hp": 40
+        }, null]
+    },
+    {
+      "cells": [
+        {
+          "pickup": "ball"
+        },
+        {
+          "shape": "circle",
+          "hp": 14,
+          "gold": true
+        }, null,
+        {
+          "shape": "hex",
+          "hp": 37
+        }, null,
+        {
+          "shape": "circle",
+          "hp": 18
         },
         {
           "pickup": "ball"
@@ -110,39 +110,39 @@
       "cells": [
         {
           "shape": "square",
-          "hp": 18
+          "hp": 17
         },
         {
           "shape": "hex",
-          "hp": 48
+          "hp": 46
         }, null,
         {
           "shape": "square",
-          "hp": 32
+          "hp": 31
         }, null,
         {
           "shape": "hex",
-          "hp": 48
+          "hp": 46
         },
         {
           "shape": "square",
-          "hp": 18
+          "hp": 17
         }]
     },
     {
       "cells": [
         {
           "shape": "circle",
-          "hp": 24
+          "hp": 23
         },
         {
           "shape": "circle",
-          "hp": 15,
+          "hp": 14,
           "gold": true
         },
         {
           "shape": "square",
-          "hp": 29
+          "hp": 28
         },
         {
           "special": "firecracker",
@@ -151,15 +151,15 @@
         },
         {
           "shape": "square",
-          "hp": 29
+          "hp": 28
         },
         {
           "shape": "circle",
-          "hp": 18
+          "hp": 17
         },
         {
           "shape": "circle",
-          "hp": 24
+          "hp": 23
         }]
     },
     {
@@ -169,25 +169,25 @@
       "cells": [
         {
           "shape": "hex",
-          "hp": 27
+          "hp": 26
         }, null,
         {
           "shape": "square",
-          "hp": 18
+          "hp": 17
         },
         {
           "special": "basket",
           "shape": "square",
-          "hp": 17,
+          "hp": 16,
           "dir": -1
         },
         {
           "shape": "square",
-          "hp": 18
+          "hp": 17
         }, null,
         {
           "shape": "hex",
-          "hp": 27
+          "hp": 26
         }]
     },
     {
@@ -200,16 +200,16 @@
       "cells": [
         {
           "shape": "circle",
-          "hp": 30
+          "hp": 29
         }, null, null,
         {
           "shape": "circle",
-          "hp": 24,
+          "hp": 23,
           "gold": true
         }, null, null,
         {
           "shape": "circle",
-          "hp": 30
+          "hp": 29
         }]
     },
     {
@@ -219,7 +219,7 @@
         }, null,
         {
           "shape": "tri-br",
-          "hp": 26
+          "hp": 25
         }, null,
         {
           "pickup": "pinwheel"

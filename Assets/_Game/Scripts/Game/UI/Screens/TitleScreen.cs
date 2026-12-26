@@ -13,8 +13,8 @@ namespace Alhaq.Game.UI.Screens
     public sealed class TitleScreen
     {
         readonly App _app;
-        readonly VisualElement _root, _frame, _logo, _kid, _goat, _play, _hangL, _hangR, _hello, _royaBall;
-        readonly KidPortrait _roya;        // رؤيا, dressed as the player dressed her, when she is the kid being played
+        readonly VisualElement _root, _frame, _logo, _goat, _play, _hangL, _hangR, _hello, _ball;
+        readonly KidPortrait _kid;         // whoever is being played, in the clothes the player picked
         readonly Label _helloText;
         readonly Glyph _soundGlyph;
         float _t;
@@ -47,33 +47,28 @@ namespace Alhaq.Game.UI.Screens
             El.Rect(_hangR, 220.75f, 392f, 161.75f, 115f);
             // the hanging blocks' numbers, centred on the white plates in the art: each plate's centre and size were
             // measured from hang_left.png and hang_right.png (drawn at a quarter of their pixel size)
-            Num(_hangL, Loc.T("٤٨"), 54f, 64.5f, 33f, 20f, 14);
-            Num(_hangL, Loc.T("٢٤"), 127.4f, 65.6f, 28f, 17f, 14);
-            Num(_hangR, Loc.T("٣"), 87.4f, 73.5f, 39f, 23.8f, 16);
-            _logo = El.Img("title/logo", _frame, 331, 226);
-            El.Rect(_logo, 32.75f, 142, 331, 226);
-            if (Loc.En)
+            Num(_hangL, "٤٨", 54f, 64.5f, 33f, 20f, 14);
+            Num(_hangL, "٢٤", 127.4f, 65.6f, 28f, 17f, 14);
+            Num(_hangR, "٣", 87.4f, 73.5f, 39f, 23.8f, 16);
+            // the logo in layers, so it can put itself together: the words, the dates that are their dots, and the goat
+            _logo = El.Img("title/logo_base", _frame, 331, 242.75f);
+            El.Rect(_logo, 24f, 124, 331, 242.75f);
+            _goat = El.Img("title/logo_goat", _frame, 331, 242.75f);
+            El.Rect(_goat, 24f, 124, 331, 242.75f);
+            _goat.style.transformOrigin = new TransformOrigin(new Length(21, LengthUnit.Percent), new Length(50, LengthUnit.Percent));
+            _logo.BringToFront();                                       // she comes at the words from behind
+            for (int i = 0; i < _dots.Length; i++)
             {
-                // the game's name in English over the Arabic logo: white on a dark copy of itself, so it reads on the sky
-                for (int i = 0; i < 2; i++)
-                {
-                    var en = El.Text("Save the Dates!", "white", _frame, 31);
-                    El.Rect(en, 20, i == 0 ? 99.5f : 96, 350, 44);
-                    en.style.unityTextAlign = TextAnchor.MiddleCenter;
-                    en.style.unityFontDefinition = FontDefinition.FromFont(UiRoot.Extra);
-                    if (i == 0) en.style.color = new Color(0.33f, 0.16f, 0.07f);
-                }
+                var (c, x, y, w, _) = Dots[i];
+                _dots[i] = El.Img("title/logo_date_" + c, _logo, w, w * 1.5f);
+                El.Rect(_dots[i], x - w / 2f, y - w * 0.75f, w, w * 1.5f);
             }
-            _goat = El.Img("title/goat", _frame, 125.75f, 124.25f);
-            El.Rect(_goat, 286.25f, 569.75f, 125.75f, 124.25f);
-            _kid = El.Img("title/kid", _frame, 161.25f, 225.75f);
-            El.Rect(_kid, 63, 528.5f, 161.25f, 225.75f);
-            // رؤيا has no title painting: her dress-up portrait stands where he kicks, with the ball at her foot
-            _roya = new KidPortrait(150f);
-            _frame.Add(_roya);
-            _roya.Feet(140f, 742f);
-            _royaBall = El.Img("gear/football", _frame, 36, 36);
-            El.Rect(_royaBall, 196, 708, 36, 36);
+            // the kid being played, in the clothes the player picked, with the ball at the foot
+            _kid = new KidPortrait(150f);
+            _frame.Add(_kid);
+            _kid.Feet(140f, 742f);
+            _ball = El.Img("gear/football", _frame, 36, 36);
+            El.Rect(_ball, 196, 708, 36, 36);
 
             // he says who he is: a little speech bubble over his head, bobbing with him
             _hello = El.Box(null, _frame);
@@ -87,7 +82,7 @@ namespace Alhaq.Game.UI.Screens
             El.Rect(bubble, 0, 0, 128, 36);
             bubble.style.backgroundColor = Color.white;
             bubble.style.borderTopLeftRadius = bubble.style.borderTopRightRadius = bubble.style.borderBottomLeftRadius = bubble.style.borderBottomRightRadius = 18;
-            var hello = _helloText = El.Text(Loc.T("أنا حمودي!"), "h3", bubble, 18);
+            var hello = _helloText = El.Text("أنا حمودي!", "h3", bubble, 18);
             El.Rect(hello, 0, 0, 128, 34);
             hello.style.unityTextAlign = TextAnchor.MiddleCenter;
             hello.style.marginLeft = 0; hello.style.marginRight = 0; hello.style.marginTop = 0; hello.style.marginBottom = 0;
@@ -104,9 +99,8 @@ namespace Alhaq.Game.UI.Screens
             playRow.pickingMode = PickingMode.Ignore;
             var tri = new Glyph(Glyph.Kind.Play, Color.white);
             tri.style.width = 26; tri.style.height = 26; tri.style.marginLeft = 10;
-            if (Loc.En) tri.style.scale = new Scale(new Vector3(-1f, 1f, 1f));      // the arrow points the way the language reads
             playRow.Add(tri);
-            var label = El.Text(Loc.T("العب"), "white", playRow, 30);
+            var label = El.Text("العب", "white", playRow, 30);
             El.Tap(_play, () => app.FromTitle());
 
             var settings = El.Img("title/settings_button", _frame, 58, 63);
@@ -147,17 +141,62 @@ namespace Alhaq.Game.UI.Screens
             // the kid being played says who she or he is
             var p = _app.Profile;
             bool roya = p.IsRoya;
-            _kid.style.display = roya ? DisplayStyle.None : DisplayStyle.Flex;
-            _roya.style.display = _royaBall.style.display = roya ? DisplayStyle.Flex : DisplayStyle.None;
-            if (roya) _roya.Dress(p, true);
-            _helloText.text = Loc.T(roya ? "أنا رؤيا!" : "أنا حمودي!");
+            _kid.Dress(p, true);
+            _helloText.text = (roya ? "أنا رؤيا!" : "أنا حمودي!");
             Anim.Pulse(_play, 0.04f, 1.2f);
-            Anim.PopIn(_logo, 0.1f);
+            _logoT = -0.15f;
+            _snapped = false;
+            for (int i = 0; i < _landed.Length; i++) _landed[i] = false;
+            TickLogo();
             Anim.PopIn(_hello, 0.5f);
         }
 
         public void Hide() => _root.style.display = DisplayStyle.None;
         public bool Visible => _root.style.display == DisplayStyle.Flex;
+
+        // ------------------------------------------------------------------ the logo's entrance
+
+        /// <summary>The four dates that are the dots of ق and ت: picture, centre and width in the logo's units, and their lean.</summary>
+        static readonly (string c, float x, float y, float w, float tilt)[] Dots =
+        {
+            ("r", 145.1f, 29.8f, 21.5f, -14f), ("y", 161.6f, 29.8f, 21.5f, 14f), ("b", 205.2f, 119.2f, 25.6f, -14f), ("r", 225.6f, 119.2f, 25.6f, 14f),
+        };
+        readonly VisualElement[] _dots = new VisualElement[4];
+        readonly bool[] _landed = new bool[4];
+        float _logoT;
+        bool _snapped;
+        const float DotsAt = 0.45f, DotGap = 0.14f, DotFall = 0.38f, GoatIn = 1.3f, SnapEvery = 6f;
+
+        /// <summary>The words pop in, the dates drop one by one and bounce into place as the dots, then the goat leans in and snaps; every few seconds she tries again.</summary>
+        void TickLogo()
+        {
+            _logoT += Time.unscaledDeltaTime;
+            float t = _logoT;
+            float pop = Mathf.Clamp01(t / 0.4f);
+            Anim.Scale(_logo, pop <= 0f ? 0f : Mathf.LerpUnclamped(0.5f, 1f, Anim.OutBack(pop, 2.2f)));
+            for (int i = 0; i < _dots.Length; i++)
+            {
+                float k = Mathf.Clamp01((t - DotsAt - DotGap * i) / DotFall);
+                float e = k * k;                                      // falls faster and faster
+                float after = t - DotsAt - DotGap * i - DotFall;       // then two little bounces
+                float hop = after > 0f && after < 0.5f ? Mathf.Abs(Mathf.Sin(after / 0.25f * Mathf.PI)) * 9f * (1f - after / 0.5f) : 0f;
+                _dots[i].style.opacity = k <= 0f ? 0f : 1f;
+                _dots[i].style.translate = new Translate(0, Mathf.Lerp(-190f, 0f, e) - hop);
+                _dots[i].style.rotate = new Rotate(Dots[i].tilt + (1f - k) * 200f);
+                if (k >= 1f && !_landed[i]) { _landed[i] = true; Sound.I?.Play("pickup_ball", 0.45f, 0.9f + 0.1f * i, 0.02f); }
+            }
+            // the goat: in from the left, a snap, then she rocks and has another go now and then
+            float g = Mathf.Clamp01((t - GoatIn) / 0.45f);
+            float x = Mathf.LerpUnclamped(-190f, 0f, Anim.OutBack(g, 1.6f));
+            float since = t - GoatIn - 0.55f;
+            float bite = since > 0f ? since % SnapEvery : 1f;
+            float lunge = bite < 0.32f ? Mathf.Sin(bite / 0.32f * Mathf.PI) : 0f;
+            if (since > 0f && !_snapped) { _snapped = true; Sound.I?.Play("goat_eat", 0.5f); }
+            _goat.style.opacity = g <= 0f ? 0f : 1f;
+            _goat.style.translate = new Translate(x + 22f * lunge, 5f * lunge);
+            _goat.style.rotate = new Rotate(Mathf.Sin(_t * 2f) * 3f + 9f * lunge);
+            _logo.style.rotate = new Rotate(1.4f * lunge);            // the words shake as she bites
+        }
 
         public void Tick(float dt)
         {
@@ -166,10 +205,9 @@ namespace Alhaq.Game.UI.Screens
             // the concept's idle motion: fronds sway, the goat rocks, the kid bobs
             _hangL.style.rotate = new Rotate(Mathf.Sin(_t * 1.3f) * 2f);
             _hangR.style.rotate = new Rotate(Mathf.Sin(_t * 1.1f + 1f) * 2f);
-            _goat.style.rotate = new Rotate(Mathf.Sin(_t * 2f) * 6f);
+            TickLogo();
             _kid.style.translate = new Translate(0, Mathf.Abs(Mathf.Sin(_t * 2.2f)) * -4f);
-            _roya.style.translate = _kid.style.translate;
-            _royaBall.style.rotate = new Rotate(Mathf.Sin(_t * 2.2f) * 8f);
+            _ball.style.rotate = new Rotate(Mathf.Sin(_t * 2.2f) * 8f);
             _hello.style.translate = _kid.style.translate;
         }
     }

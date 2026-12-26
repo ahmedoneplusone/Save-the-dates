@@ -74,6 +74,9 @@ namespace Alhaq.Game.Play
         public float KidX => _kid.X;
         /// <summary>Where the goat stands along the bottom (board units), for the tip that points at her.</summary>
         public float GoatX => _goat.X;
+        /// <summary>The goal box in the top bar (board units), where the sparks of broken bunches fly; and one arriving.</summary>
+        public Vector2 GoalAt = new Vector2(195f, 40f);
+        public event Action SparkLanded;
         /// <summary>A finger is down for an aim: no tip pops up under it.</summary>
         public bool Pulling => _pulling;
 
@@ -201,6 +204,7 @@ namespace Alhaq.Game.Play
 
         void StartCatchRound()
         {
+            HideFriend();
             _roundT = 0f;
             _roundSpawn = 0.6f;
             _roundCaught = 0;
@@ -238,7 +242,8 @@ namespace Alhaq.Game.Play
                 _kid.StopChase();
                 _kid.Cheer();
                 CatchRound?.Invoke(-1f, _roundCaught);
-                _endDelay = 1.2f;
+                _endDelay = 1.9f;
+                CallFriend();
             }
         }
 
@@ -275,6 +280,7 @@ namespace Alhaq.Game.Play
         public void Dress(Profile p)
         {
             _kid.Dress(p);
+            _dressed = p;
             KidLines.Roya = p.IsRoya;
             Sound.VoicePitch = p.IsRoya ? Sound.RoyaVoice : Sound.KidVoice;
             BallsView.FootballSkin = BallsView.SkinSprite(p.ball);
@@ -300,6 +306,7 @@ namespace Alhaq.Game.Play
             _scenery.Build(new LevelData { id = 1, world = world });
             _board.Build(new Board(_rules), Gear.Football);
             _balls.Prepare(0);
+            HideFriend();
             _kid.Hide();
             _goat.Hide();
             _fx.Clear();
@@ -308,13 +315,22 @@ namespace Alhaq.Game.Play
 
         public void Begin(LevelData level, PlayOptions options)
         {
+            Begin(new TurnLoop(_rules, level, options));
+        }
+
+        /// <summary>Start a level, or go on with one that was kept in the middle (SavedRun).</summary>
+        public void Begin(TurnLoop loop, int itemsUsed = 0)
+        {
             SetVisible(true);
-            Loop = new TurnLoop(_rules, level, options);
+            HideFriend();
+            var level = loop.Level;
+            var options = loop.Options;
+            Loop = loop;
             Loop.RowsMoved += OnRowsMoved;
             Loop.TurnEnded += OnTurnEnded;
             _scenery.Build(level, options.sky > 0 ? (Theme)(options.sky - 1) : (Theme?)null);
             Weapon = GearRules.WeaponFor(Loop.Gear, _chosenWeapon);
-            _board.Build(Loop.Board, Sling ? Gear.Pebbles : Loop.Gear);      // the +1 pickups show what he shoots
+            _board.Build(Loop.Board, Sling ? Gear.Pebbles : Loop.Gear, level.world);      // the +1 pickups show what he shoots
             _board.ShowNets(Loop.Netted);
             _scenery.OnRowsMoved(Loop.Board, true);
             _balls.SetGear(Loop.Gear, Weapon, WeaponLook, _chosenAmmo);
@@ -323,9 +339,9 @@ namespace Alhaq.Game.Play
             _kid.Begin(Loop.LaunchX, Weapon, WeaponLook, _chosenAmmo, Loop.Gear);
             _kid.SetBalls(Loop.Balls);
             _goat.Begin(Loop.Board, _rules, Loop.LaunchX);
-            _goat.SetGolden(options.goldenGoat, true);
+            _goat.SetGolden(loop.GoldenGoat, true);
             _fx.Clear();
-            ItemsUsed = 0;
+            ItemsUsed = itemsUsed;
             _bites.Clear();
             EndFinale();
             _finaleDone = false;
@@ -333,8 +349,6 @@ namespace Alhaq.Game.Play
             _itemLock = 0f;
             _goatQuiet = 0;
             _nearRow.Clear();
-            Speed = 1f;
-            FastOn = false;
             Targeting = null;
             Paused = false;
             _aiming = false;
@@ -349,8 +363,9 @@ namespace Alhaq.Game.Play
             _lastDir = null;
             _kid.HideGhost();
             _rushHome = false;
-            _datesAtKick = 0;
+            _datesAtKick = Loop.Dates;
             SetDanger(false, true);
+            RecheckDanger();
             Sound.I?.Music(level.boss ? "boss" : "play", level.id);   // a new level picks a new track
             Sound.I?.Ambience(_scenery.AmbienceClip);
         }
@@ -374,6 +389,16 @@ namespace Alhaq.Game.Play
             }
             DangerChanged?.Invoke(on);
         }
+
+#if UNITY_EDITOR
+        /// <summary>The picture script (Editor/Shots) moved the rows by hand: draw them and let the goat see them.</summary>
+        public void Debugged()
+        {
+            _board.OnRowsMoved(Loop);
+            _goat.Update(Loop.Board, Loop.LaunchX, false);
+            RecheckDanger();
+        }
+#endif
 
         public void Restart() => Begin(Loop.Level, Loop.Options);
 
@@ -403,8 +428,6 @@ namespace Alhaq.Game.Play
 
         void OnTurnEnded()
         {
-            Speed = 1f;
-            FastOn = false;                                  // تسريع goes off with every turn; switch it on again on the next kick
             _rushHome = false;
             _balls.Gather(Loop.LaunchX, Loop.Balls);
             _kid.SetBalls(Loop.Balls);                       // DriveKid walks him back once the dates are caught
@@ -416,7 +439,8 @@ namespace Alhaq.Game.Play
             {
                 _kid.Cheer();
                 _fx.Confetti();
-                _endDelay = 1.3f;
+                _endDelay = WantsCatchRound ? 1.3f : 2.1f;                            // time for the other kid to run in and jump along
+                CallFriend();
                 Sound.I?.Play("win");
                 Say(KidLines.Pick(KidLines.Win), 0.25f);
             }
@@ -502,6 +526,45 @@ namespace Alhaq.Game.Play
             Sound.I?.Buzz(35);
         }
 
+        // ------------------------------------------------------------------ the win: the other kid runs in and they jump together
+
+        KidView _friend;                 // made the first time a level is won
+        Profile _dressed;
+        bool _friendIn, _friendThere;
+        float _friendX;
+
+        void CallFriend()
+        {
+            if (_dressed == null || WantsCatchRound) return;
+            if (_friend == null)
+            {
+                _friend = new KidView(_root, _rules) { Guest = true };
+                _friend.Behind(38);
+            }
+            float me = _kid.BodyX;
+            float side = _goat.X > 195f ? -1f : 1f;          // away from the goat, if there is room
+            if (me + side * 84f < 34f || me + side * 84f > 356f) side = -side;
+            _friendX = me + side * 84f;
+            _friend.Begin(side < 0f ? -50f : 440f, Weapon.Ball);
+            _friend.Dress(_dressed, _dressed.hero == Hero.Roya ? Hero.Hamoudi : Hero.Roya);
+            _friend.Chase(_friendX + (_friend.X - _friend.BodyX), 420f);
+            _friendIn = true;
+            _friendThere = false;
+        }
+
+        void HideFriend()
+        {
+            _friendIn = false;
+            _friend?.Hide();
+        }
+
+        void TickFriend(float dt)
+        {
+            if (!_friendIn) return;
+            if (!_friendThere && !_friend.Running) { _friendThere = true; _friend.Cheer(); }
+            _friend.Tick(dt, false);
+        }
+
         void EndFinale()
         {
             _finaleT = -1f;
@@ -526,9 +589,9 @@ namespace Alhaq.Game.Play
             _finaleT += dt;
             float t = _finaleT, end = FinaleIn + FinaleHold + FinaleOut + 0.1f;
             float push = t < 0.16f ? Ease.OutCubic(t / 0.16f) : t < FinaleIn + FinaleHold ? 1f : 1f - Ease.InOutQuad(Mathf.Clamp01((t - FinaleIn - FinaleHold) / (FinaleOut + 0.1f)));
-            CameraFit.Zoom = 1f + 0.075f * push;
+            CameraFit.Zoom = 1f + (BoardView.LessMotion ? 0.04f : 0.14f) * push;
             Vector3 w = BoardSpace.ToWorld(_finaleAt.x, _finaleAt.y, 0f);
-            CameraFit.Lean = new Vector2(w.x, w.y) * (0.22f * push);
+            CameraFit.Lean = new Vector2(w.x, w.y) * ((BoardView.LessMotion ? 0.12f : 0.34f) * push);
             if (t >= end) EndFinale();
         }
 
@@ -625,8 +688,6 @@ namespace Alhaq.Game.Play
             if (!Loop.TryFire(dir)) return false;
             _lastDir = BallSim.ClampAim(dir, _rules);
             _kid.HideGhost();
-            FastOn = false;                                  // every kick starts at normal speed
-            Speed = 1f;
             SetDanger(false, true);
             return true;
         }
@@ -643,16 +704,19 @@ namespace Alhaq.Game.Play
         }
 
         /// <summary>
-        /// تسريع, an on/off toggle (x2 or normal) for the kick in the air. It only works while the balls fly, and it
-        /// switches itself off when they are all back, so every kick starts at normal speed.
+        /// تسريع, an on/off toggle (x2 or normal): it stays the way the player leaves it, from kick to kick and level to
+        /// level (Profile.fast), until it is tapped again.
         /// </summary>
         public void ToggleSpeed()
         {
-            if (Loop == null || Loop.Phase != Phase.Flying) return;
-            FastOn = !FastOn;
-            Speed = FastOn ? 2f : 1f;
+            if (Loop == null || Loop.Phase != Phase.Flying && Loop.Phase != Phase.Aim) return;
+            SetFast(!FastOn);
+            FastChanged?.Invoke(FastOn);
             Sound.I?.Play("fast_forward", FastOn ? 0.9f : 0.5f, FastOn ? 1f : 0.85f);
         }
+
+        public event Action<bool> FastChanged;
+        public void SetFast(bool on) { FastOn = on; Speed = on ? 2f : 1f; }
 
         public static bool NeedsTarget(Item i) => i == Item.Slipper || i == Item.Watermelon;
 
@@ -815,6 +879,8 @@ namespace Alhaq.Game.Play
             if (!Paused) TickBites(vdt);
             _kid.LookAt(LookTarget());
             _kid.GoatX = _goat.X;
+            _goat.KidX = _kid.BodyX;
+            TickFriend(vdt);
             _kid.Tick(vdt, Loop.Phase == Phase.Aim && !_aiming && Targeting == null);
             // the حصى hop into his مخباة and the arrows fly back to his جعبة: where he is and where his bag is
             _balls.KidX = _kid.BodyX;
@@ -888,7 +954,14 @@ namespace Alhaq.Game.Play
                     var b = Loop.Board.Find(e.BlockId);
                     _board.OnBreak(e.BlockId);
                     if (Loop.Phase == Phase.Flying) _combo.Break();
-                    if (b != null) _fx.Dates(b.Centre, Scoring.DatesFor(b), b.Gold);
+                    if (b != null)
+                    {
+                        _fx.Dates(b.Centre, Scoring.DatesFor(b), b.Gold);
+                        // what counts toward the goal flies up to its box: every bunch, or only the golden ones
+                        var goal = Loop.Level.goal;
+                        if (!Loop.Level.endless && (goal == GoalType.CollectGold ? b.Gold : goal != GoalType.SurviveTurns))
+                            _fx.Spark(b.Centre, GoalAt, b.Gold, () => SparkLanded?.Invoke());
+                    }
                     Sound.I?.Play(b != null && b.Gold ? "break_gold" : "break", 0.75f, UnityEngine.Random.Range(0.94f, 1.08f), 0.03f);
                     Sound.I?.Buzz(8);
                     // the bunch that wins the level: the world slows right down and the camera leans in
@@ -1015,7 +1088,7 @@ namespace Alhaq.Game.Play
 
                 case Phase.Lost:
                     // the goat has had her bite: a tap goes straight to the card
-                    if (down && _endDelay < 1.3f && _endDelay > 0.15f) _endDelay = 0.15f;
+                    if (down && _endDelay < (Loop.Phase == Phase.Won ? 1.8f : 1.3f) && _endDelay > 0.15f) _endDelay = 0.15f;
                     break;
             }
         }

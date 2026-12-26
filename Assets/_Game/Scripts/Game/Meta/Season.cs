@@ -43,10 +43,10 @@ namespace Alhaq.Game.Meta
         {
             switch (s)
             {
-                case Season.Ramadan: return Loc.T("رمضان كريم");
-                case Season.Eid: return Loc.T("عيدكم مبارك");
-                case Season.NationalDay: return Loc.T("اليوم الوطني ") + UI.Ar.Digits(local.Year - 1930);
-                case Season.FoundingDay: return Loc.T("يوم التأسيس، يوم بدينا");
+                case Season.Ramadan: return "رمضان كريم";
+                case Season.Eid: return "عيدكم مبارك";
+                case Season.NationalDay: return "اليوم الوطني " + UI.Ar.Digits(local.Year - 1930);
+                case Season.FoundingDay: return "يوم التأسيس، يوم بدينا";
                 default: return "";
             }
         }

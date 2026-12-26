@@ -13,7 +13,6 @@ namespace Alhaq.Game.UI.Screens
     /// </summary>
     public sealed class Hud
     {
-        static readonly string[] ItemShortEn = { "Shake", "Backup", "Slipper", "Melon" };   // one word under each item button in English
         readonly App _app;
         readonly VisualElement _root;
         readonly Label _coins, _level, _goal, _praise, _hint;
@@ -40,7 +39,13 @@ namespace Alhaq.Game.UI.Screens
         readonly VisualElement[] _items = new VisualElement[4];
         readonly Label[] _counts = new Label[4];
         readonly VisualElement[] _locks = new VisualElement[4];
-        const float BarX = 124f, BarW = 142f;
+        const float BoxX = 126f, BoxW = 194f;           // the goal box, between the dates and the pause button
+        const float BarX = 134f, BarW = 178f;
+        readonly VisualElement _goalBox, _goalIcon;
+        int _shownLeft = -1;
+        TurnLoop _shownLeftOf;
+        readonly Label _goatSign;
+        int _shownTurns = -1;
         readonly float TopY, BarY;                       // where the top bar and the star bar start (TopBarY)
         int _shownCoins = -1;
         readonly EdgeGlow _danger;
@@ -88,31 +93,52 @@ namespace Alhaq.Game.UI.Screens
             _coins = amount;
             El.Tap(pill, () => app.OpenShop(1));
 
-            var lvl = El.Img("play/level_pill", _root, 130, 42);
-            El.Rect(lvl, 130, TopY, 130, 42);
-            _level = El.Text("", "h3", lvl, 15);
-            El.Rect(_level, 0, 1, 130, 20);
-            _goal = El.Text("", "h3", lvl, 13);              // the goal is what the player plays for: it was the smallest text up here
-            El.Rect(_goal, 0, 19, 130, 19);
-            _goal.style.color = new Color(0.45f, 0.36f, 0.3f);
+            // the goal is what the player plays for: what is left of it, big, counting down, with its picture; the level small under it
+            _goalBox = El.Box(null, _root);
+            El.Rect(_goalBox, BoxX, TopY - 2, BoxW, 47);
+            _goalBox.style.backgroundColor = Color.white;
+            _goalBox.style.borderBottomWidth = 4;
+            _goalBox.style.borderBottomColor = new Color(0.86f, 0.81f, 0.74f);
+            _goalBox.style.borderTopLeftRadius = _goalBox.style.borderTopRightRadius = _goalBox.style.borderBottomLeftRadius = _goalBox.style.borderBottomRightRadius = 18;
+            _goalBox.pickingMode = PickingMode.Ignore;
+            _goalIcon = El.Img("blocks/full/ruby_square", _goalBox, 36, 36);
+            El.Rect(_goalIcon, BoxW - 41, 3, 36, 36);
+            _goal = El.Text("", "h1", _goalBox, 21);
+            El.Rect(_goal, 4, 0, BoxW - 46, 26);
+            _goal.style.color = new Color(0.76f, 0.18f, 0.27f);
+            _goal.style.unityTextAlign = TextAnchor.MiddleCenter;
+            _goal.style.whiteSpace = WhiteSpace.NoWrap;
+            _level = El.Text("", "muted", _goalBox, 14);
+            El.Rect(_level, 4, 23, BoxW - 46, 18);
+            _level.style.unityTextAlign = TextAnchor.MiddleCenter;
 
-            var track = El.Img("play/starbar_bg", _root, 154, 18);
-            El.Rect(track, 118, BarY + 2, 154, 18);
+            // a dark track with a white edge: the gold fill and the stars read on any sky (the old one was white on pale blue)
+            var track = El.Box(null, _root);
+            El.Rect(track, BarX - 4, BarY + 2, BarW + 8, 18);
+            track.style.backgroundColor = new Color(0.17f, 0.11f, 0.22f, 0.88f);
+            track.style.borderTopLeftRadius = track.style.borderTopRightRadius = track.style.borderBottomLeftRadius = track.style.borderBottomRightRadius = 9;
+            track.style.borderTopWidth = track.style.borderBottomWidth = track.style.borderLeftWidth = track.style.borderRightWidth = 2;
+            track.style.borderTopColor = track.style.borderBottomColor = track.style.borderLeftColor = track.style.borderRightColor = Color.white;
+            track.pickingMode = PickingMode.Ignore;
             _track = track;
             // practice replays hide the score: a small «تمرين» chip sits where the star bar was
-            _practice = El.Text(Loc.T("تمرين"), "chip", _root, 13);
-            El.Rect(_practice, 155, BarY + 2, 80, 22);
+            _practice = El.Text("تمرين", "chip", _root, 14);
+            El.Rect(_practice, BoxX + BoxW / 2f - 40, BarY + 2, 80, 22);
             _practice.style.borderTopLeftRadius = _practice.style.borderTopRightRadius = _practice.style.borderBottomLeftRadius = _practice.style.borderBottomRightRadius = 11;
             _practice.style.backgroundColor = new Color(0.18f, 0.72f, 0.6f, 0.95f);
             _practice.pickingMode = PickingMode.Ignore;
             _practice.style.display = DisplayStyle.None;
-            _fill = El.Img("play/starbar_fill", _root, 112, 14);
-            El.Rect(_fill, BarX, BarY + 4, 0, 14);
-            _fill.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Cover);
+            _fill = El.Box(null, _root);
+            El.Rect(_fill, BarX - 1, BarY + 5, 0, 12);
+            _fill.style.backgroundColor = new Color(1f, 0.76f, 0.2f);
+            _fill.style.borderTopLeftRadius = _fill.style.borderTopRightRadius = _fill.style.borderBottomLeftRadius = _fill.style.borderBottomRightRadius = 6;
+            _fill.style.borderTopWidth = 4;
+            _fill.style.borderTopColor = new Color(1f, 0.88f, 0.5f);
+            _fill.pickingMode = PickingMode.Ignore;
             for (int i = 0; i < 3; i++)
             {
-                _stars[i] = El.Img("play/star_off", _root, 22, 21.25f);
-                El.Rect(_stars[i], BarX + BarW * StarAt[i] - 11, BarY, 22, 21.25f);
+                _stars[i] = El.Img("play/star_off", _root, 26, 25);
+                El.Rect(_stars[i], BarX + BarW * StarAt[i] - 13, BarY - 2, 26, 25);
             }
 
             var pause = El.Img("play/pause_button", _root, 52, 56);
@@ -135,18 +161,28 @@ namespace Alhaq.Game.UI.Screens
             _windChip.pickingMode = PickingMode.Ignore;
             _windArrow = new Glyph(Glyph.Kind.Play, new Color(0.45f, 0.28f, 0.12f));
             _windArrow.style.width = 16; _windArrow.style.height = 16;
-            var wl = El.Text(Loc.T("عجاج"), "h3", null, 14);
+            var wl = El.Text("عجاج", "h3", null, 14);
             wl.style.color = new Color(0.45f, 0.28f, 0.12f);
             wl.style.marginLeft = 4; wl.style.marginRight = 4;
             _windChip.Add(wl);
             _windChip.Add(_windArrow);
             _windChip.style.display = DisplayStyle.None;
-            _dangerChip = El.Text(Loc.T("انتبه! العنز قرّبت"), "chip", _root, 15);
+            _dangerChip = El.Text("انتبه! العنز قرّبت", "chip", _root, 15);
             El.Rect(_dangerChip, 110, 470, 170, 30);
             _dangerChip.style.borderTopLeftRadius = _dangerChip.style.borderTopRightRadius = _dangerChip.style.borderBottomLeftRadius = _dangerChip.style.borderBottomRightRadius = 15;
             _dangerChip.style.backgroundColor = new Color(0.86f, 0.18f, 0.2f, 0.95f);
             _dangerChip.style.opacity = 0;
             _dangerChip.pickingMode = PickingMode.Ignore;
+
+            _goatSign = El.Text("", "h3", _root, 14);
+            El.Rect(_goatSign, 0, 697, 92, 25);
+            _goatSign.style.unityTextAlign = TextAnchor.MiddleCenter;
+            _goatSign.style.whiteSpace = WhiteSpace.NoWrap;
+            _goatSign.style.borderTopLeftRadius = _goatSign.style.borderTopRightRadius = _goatSign.style.borderBottomLeftRadius = _goatSign.style.borderBottomRightRadius = 12;
+            _goatSign.style.borderTopWidth = _goatSign.style.borderBottomWidth = _goatSign.style.borderLeftWidth = _goatSign.style.borderRightWidth = 2;
+            _goatSign.style.borderTopColor = _goatSign.style.borderBottomColor = _goatSign.style.borderLeftColor = _goatSign.style.borderRightColor = new Color(0.45f, 0.28f, 0.12f);
+            _goatSign.pickingMode = PickingMode.Ignore;
+            _goatSign.style.display = DisplayStyle.None;
 
             // ---- bottom bar
             var bar = El.Img("play/bottombar_bg", _root, 394, 120);
@@ -161,9 +197,9 @@ namespace Alhaq.Game.UI.Screens
                 El.Tap(b, () => OnItem(item));
                 _items[i] = b;
                 var badge = El.Img("play/badge", b, 23, 23);
-                El.Rect(badge, 36, -6, 23, 23);
-                _counts[i] = El.Text("", "white", badge, 12);
-                El.Rect(_counts[i], 0, 0, 23, 22);
+                El.Rect(badge, 34, -8, 26, 26);
+                _counts[i] = El.Text("", "white", badge, 14);
+                El.Rect(_counts[i], 0, 0, 26, 25);
                 var lockBg = El.Box(null, b);
                 El.Rect(lockBg, 14, 12, 24, 24);
                 lockBg.style.borderTopLeftRadius = lockBg.style.borderTopRightRadius = lockBg.style.borderBottomLeftRadius = lockBg.style.borderBottomRightRadius = 12;
@@ -172,7 +208,7 @@ namespace Alhaq.Game.UI.Screens
                 El.Rect(lockGlyph, 4, 4, 16, 16);
                 lockBg.Add(lockGlyph);
                 _locks[i] = lockBg;
-                var label = El.Text(Loc.En ? ItemShortEn[i] : Progress.ItemNames[i], "body", _root, 12);
+                var label = El.Text(Progress.ItemNames[i], "body", _root, 14);
                 El.Rect(label, xs[i] - 10, 803, 72, 18);
             }
             // تسريع is a plain on/off toggle: when it is on, a glowing ring sits round the button and it stands a bit taller
@@ -188,7 +224,7 @@ namespace Alhaq.Game.UI.Screens
             _speed = El.Img("play/btn_fast_forward", _root, 52, 56);
             El.Rect(_speed, 316, 745, 52, 56);
             El.Tap(_speed, () => app.Session.ToggleSpeed(), null);
-            var sl = El.Text(Loc.T("تسريع"), "body", _root, 12);
+            var sl = El.Text("تسريع", "body", _root, 14);
             El.Rect(sl, 306, 803, 72, 18);
 
             // ---- item hint and praise
@@ -247,7 +283,7 @@ namespace Alhaq.Game.UI.Screens
             _roundBox.style.alignItems = Align.Center;
             _roundBox.style.justifyContent = Justify.Center;
             _roundBox.pickingMode = PickingMode.Ignore;
-            var rt = El.Text(Loc.T("جولة اللقط! اسحب لقّط التمر"), "h3", _roundBox, 16);
+            var rt = El.Text("جولة اللقط! اسحب لقّط التمر", "h3", _roundBox, 16);
             rt.pickingMode = PickingMode.Ignore;
             var rrow = El.Box(null, _roundBox);
             rrow.style.flexDirection = FlexDirection.RowReverse;
@@ -311,7 +347,7 @@ namespace Alhaq.Game.UI.Screens
                 _hintFinger.style.borderTopWidth = _hintFinger.style.borderBottomWidth = _hintFinger.style.borderLeftWidth = _hintFinger.style.borderRightWidth = 3;
                 _hintFinger.style.borderTopColor = _hintFinger.style.borderBottomColor = _hintFinger.style.borderLeftColor = _hintFinger.style.borderRightColor = new Color(0.24f, 0.24f, 0.33f, 0.5f);
                 _hintFinger.pickingMode = PickingMode.Ignore;
-                _hintText = El.Text(Loc.T("اسحب لتحت وصوّب، واترك عشان تشوت"), "chip", _root, 15);
+                _hintText = El.Text("اسحب لتحت وصوّب، واترك عشان تشوت", "chip", _root, 15);
                 El.Rect(_hintText, 45, 470, 300, 32);
                 _hintText.style.borderTopLeftRadius = _hintText.style.borderTopRightRadius = _hintText.style.borderBottomLeftRadius = _hintText.style.borderBottomRightRadius = 16;
             }
@@ -386,8 +422,8 @@ namespace Alhaq.Game.UI.Screens
                     if (at == null) return null;
                     return new Rect((float)at.Centre.X - 31f, (float)at.Centre.Y - 31f, 62f, 62f);
                 case TipTarget.Goat: return new Rect(_app.Session.GoatX - 45f, 623f, 90f, 90f);     // she stands at y 668
-                case TipTarget.LevelPill: return new Rect(124f, TopY - 5f, 142f, 52f);
-                case TipTarget.StarBar: return new Rect(112f, BarY - 4f, 166f, 30f);
+                case TipTarget.LevelPill: return new Rect(BoxX - 4f, TopY - 6f, BoxW + 8f, 54f);
+                case TipTarget.StarBar: return new Rect(BarX - 8f, BarY - 4f, BarW + 16f, 30f);
                 case TipTarget.SpeedButton: return new Rect(306f, 737f, 72f, 72f);
                 default: return null;
             }
@@ -402,7 +438,7 @@ namespace Alhaq.Game.UI.Screens
         /// <summary>The kid says something: a speech bubble pops out above his head.</summary>
         public void ShowBubble(string text, int tier)
         {
-            _bubbleText.text = Loc.T(text);
+            _bubbleText.text = text;
             int size = 18 + 3 * tier;
             _bubbleText.style.fontSize = size;
             float width = 28 + text.Length * size * 0.5f;            // rough Arabic width, so long lines stay on screen
@@ -433,7 +469,7 @@ namespace Alhaq.Game.UI.Screens
             if (secondsLeft < 0f) { Anim.PopOut(_roundBox, () => _roundBox.style.display = DisplayStyle.None); _roundShownSec = -1; return; }
             if (_roundBox.style.display == DisplayStyle.None) { _roundBox.style.display = DisplayStyle.Flex; Anim.PopIn(_roundBox); }
             int sec = Mathf.CeilToInt(secondsLeft);
-            _roundText.text = Ar.Digits(sec) + Loc.T(" ث");
+            _roundText.text = Ar.Digits(sec) + " ث";
             _roundCount.text = Ar.Digits(caught);
             _roundText.style.color = sec <= 3 ? new Color(0.94f, 0.24f, 0.33f) : new Color(0.45f, 0.28f, 0.12f);
             if (sec != _roundShownSec && sec <= 3) Anim.Stamp(_roundText, 0f);
@@ -443,7 +479,7 @@ namespace Alhaq.Game.UI.Screens
         /// <summary>The goat teases (PlaySession.GoatSaid): her bubble over her head for a moment.</summary>
         public void ShowGoatBubble(string text, float goatX)
         {
-            _goatBubbleText.text = Loc.T(text);
+            _goatBubbleText.text = text;
             float width = 24 + text.Length * 8f;
             _goatBubble.style.left = Mathf.Clamp(goatX - width / 2f, 8, Mathf.Max(8, UiRoot.W - 8 - width));
             _goatBubble.style.top = 588;
@@ -462,7 +498,7 @@ namespace Alhaq.Game.UI.Screens
             Anim.Stamp(_comboChip, 0f);
             if (tier >= 3)
             {
-                _praise.text = Loc.T("كومبو أسطوري!");
+                _praise.text = "كومبو أسطوري!";
                 Anim.Run(1.3f, k =>
                 {
                     _praise.style.opacity = k < 0.12f ? k / 0.12f : k > 0.75f ? (1f - k) / 0.25f : 1f;
@@ -482,8 +518,22 @@ namespace Alhaq.Game.UI.Screens
             }, () => _dangerChip.style.opacity = 0, 0.2f, _dangerChip);
         }
 
+        /// <summary>Another one toward the goal: the box jumps and flashes gold.</summary>
+        public void Bump()
+        {
+            Anim.Run(0.28f, k =>
+            {
+                Anim.Scale(_goalBox, 1f + 0.13f * Mathf.Sin(k * Mathf.PI));
+                _goalBox.style.backgroundColor = Color.Lerp(new Color(1f, 0.87f, 0.45f), Color.white, k);
+            }, () => { Anim.Scale(_goalBox, 1f); _goalBox.style.backgroundColor = Color.white; }, 0f, _goalBox);
+        }
+
+        /// <summary>The middle of the goal box in board units: where the sparks of a broken bunch fly to.</summary>
+        public Vector2 GoalAt => new Vector2(BoxX + BoxW - 23f, TopY + 20f);
+
         public void Show()
         {
+            _shownLeftOf = null;
             _root.style.display = DisplayStyle.Flex;
             _shownCoins = -1;
             _dangerK = 0f;
@@ -495,7 +545,7 @@ namespace Alhaq.Game.UI.Screens
             _speedShown = false;
             _speedRing.style.display = DisplayStyle.None;
             Anim.Scale(_speed, 1f);
-            for (int i = 0; i < 3; i++) { _lit[i] = false; El.SetImg(_stars[i], "play/star_off", 22, 21.25f); }
+            for (int i = 0; i < 3; i++) { _lit[i] = false; El.SetImg(_stars[i], "play/star_off", 26, 25); }
             var loop = _app.Session.Loop;
             _practicing = loop != null && loop.Options.practice;
             bool endless = loop != null && loop.Level.endless;       // «بلا نهاية» has no stars: the turn is the score
@@ -515,7 +565,7 @@ namespace Alhaq.Game.UI.Screens
             if (s.Loop == null || s.Loop.Phase != Phase.Aim || s.ItemInAir) return;
             if (!Progress.ItemOpen(p, item))
             {
-                _app.Ui.Toast(Loc.T(Progress.ItemNames[(int)item]) + Loc.T(" يفتح في ") + Ar.Level(Progress.IntroLevel(item)));
+                _app.Ui.Toast(Progress.ItemNames[(int)item] + " يفتح في " + Ar.Level(Progress.IntroLevel(item)));
                 return;
             }
             if (p.items[(int)item] <= 0)
@@ -533,7 +583,7 @@ namespace Alhaq.Game.UI.Screens
                 Progress.UseItem(p, item);
                 _app.Save();
             }
-            else if (item == Item.Faz3a) _app.Ui.Toast(Loc.T("الجيران ماسكين السعف هالدور"));
+            else if (item == Item.Faz3a) _app.Ui.Toast("الجيران ماسكين السعف هالدور");
         }
 
         /// <summary>The session finished using a targeted item: take it from the bag.</summary>
@@ -550,7 +600,7 @@ namespace Alhaq.Game.UI.Screens
         {
             string text = Scoring.PraiseText(p);
             if (string.IsNullOrEmpty(text)) return;
-            _praise.text = Loc.T(text);
+            _praise.text = text;
             Sound.I?.Play("praise", 0.8f);
             Anim.Run(1.2f, k =>
             {
@@ -581,7 +631,36 @@ namespace Alhaq.Game.UI.Screens
             var L = loop.Level;
             _level.text = LevelLibraryName(L);
             var (done, needed) = loop.GoalProgress;
-            _goal.text = L.endless ? Loc.T("الدور ") + Ar.Digits(loop.Turn) : Ar.GoalShort(L, done, needed);
+            _goal.text = L.endless ? "الدور " + Ar.Digits(loop.Turn) : Ar.GoalLeft(L, done, needed);
+            int left = needed - done;
+            if (_shownLeftOf != loop)
+            {
+                _shownLeftOf = loop; _shownLeft = left;
+                El.SetImg(_goalIcon, L.goal == GoalType.CollectGold ? "blocks/full/gold_circle" : L.goal == GoalType.SurviveTurns || L.endless ? "goat/calm" : "blocks/full/ruby_square", 36, 36);
+            }
+            else if (left != _shownLeft)
+            {
+                bool fewer = left < _shownLeft;
+                _shownLeft = left;
+                // bunches send a spark that makes the box jump when it lands (App); a turn survived has none
+                if (fewer && L.goal == GoalType.SurviveTurns && !L.endless) Bump();
+            }
+            // how many turns until the dates reach her, on a sign she wears
+            int turns = loop.Phase == Phase.Aim ? loop.Board.TurnsToGoat() + (loop.HoldingRows ? 1 : 0) : 0;
+            if (turns > 9) turns = 0;
+            _goatSign.style.display = turns > 0 ? DisplayStyle.Flex : DisplayStyle.None;
+            if (turns > 0)
+            {
+                _goatSign.style.left = Mathf.Clamp(s.GoatX - 46f, 6f, UiRoot.W - 98f);
+                if (turns != _shownTurns)
+                {
+                    _goatSign.text = turns == 1 ? "الدور الجاي!" : "بعد " + Ar.Turns(turns);
+                    _goatSign.style.backgroundColor = turns == 1 ? new Color(0.88f, 0.2f, 0.24f) : turns <= 3 ? new Color(1f, 0.86f, 0.5f) : Color.white;
+                    _goatSign.style.color = turns == 1 ? Color.white : new Color(0.24f, 0.24f, 0.33f);
+                    Anim.Stamp(_goatSign, 0f);
+                }
+            }
+            _shownTurns = turns;
 
             // score toward the stars (not in a practice replay): the stars come at half of two stars, two stars and three
             // stars. Their markers sit evenly along the bar and the fill runs piecewise between them, so it reaches each
@@ -592,13 +671,13 @@ namespace Alhaq.Game.UI.Screens
             _fill.style.width = BarW * StarFill(score, marks);
             for (int i = 0; i < 3; i++)
             {
-                float x = BarX + BarW * StarAt[i] - 11;
+                float x = BarX + BarW * StarAt[i] - 13;
                 _stars[i].style.left = x;
                 bool lit = score >= marks[i];
                 if (lit != _lit[i])
                 {
                     _lit[i] = lit;
-                    El.SetImg(_stars[i], lit ? "play/star_on" : "play/star_off", 22, 21.25f);
+                    El.SetImg(_stars[i], lit ? "play/star_on" : "play/star_off", 26, 25);
                     if (lit) { Anim.Stamp(_stars[i], 0f); Sound.I?.Play("star_" + (i + 1), 0.6f); }
                 }
             }
@@ -623,7 +702,7 @@ namespace Alhaq.Game.UI.Screens
             if (showCombo && combo.Hits != _shownHits)
             {
                 _shownHits = combo.Hits;
-                _comboChip.text = Ar.Digits(combo.Hits) + Loc.T(" ضربة!");
+                _comboChip.text = Ar.Digits(combo.Hits) + " ضربة!";
                 _comboChip.style.fontSize = 14 + 2 * combo.Tier;
             }
             float dangerTarget = s.Danger && loop.Phase == Phase.Aim ? 1f : 0f;
@@ -634,8 +713,7 @@ namespace Alhaq.Game.UI.Screens
                 _danger.style.opacity = _dangerK * (0.6f + 0.4f * Mathf.Sin(Time.unscaledTime * 5.5f));
             }
             else if (_danger.style.display != DisplayStyle.None) _danger.style.display = DisplayStyle.None;
-            // the toggle's state: on while the player has this kick at x2 (it switches itself off when the balls are back)
-            bool fast = flying && s.FastOn;
+            bool fast = s.FastOn;                                  // on until the player taps it again
             if (fast != _speedShown)
             {
                 _speedShown = fast;
@@ -644,15 +722,15 @@ namespace Alhaq.Game.UI.Screens
                 Anim.Scale(_speed, fast ? 1.08f : 1f);
             }
             if (fast) _speedRing.style.opacity = 0.75f + 0.25f * Mathf.Sin(Time.unscaledTime * 5f);
-            _speed.style.opacity = flying ? 1f : 0.45f;            // it only works while the balls fly
+            _speed.style.opacity = flying || fast ? 1f : 0.7f;
             if (s.Targeting != null)
             {
                 _hintBox.style.display = DisplayStyle.Flex;
-                _hint.text = s.Targeting == Item.Slipper ? Loc.T("اختر تمرة والنعال يكسرها") : Loc.T("اختر مكان الحبحبة");
+                _hint.text = s.Targeting == Item.Slipper ? "اختر تمرة والنعال يكسرها" : "اختر مكان الحبحبة";
             }
             else _hintBox.style.display = DisplayStyle.None;
         }
 
-        static string LevelLibraryName(LevelData L) => L.endless ? Loc.T("بلا نهاية") : Meta.LevelLibrary.IsWeekly(L) ? Loc.T("تحدي الأسبوع") : Meta.LevelLibrary.IsDaily(L) ? Loc.T("تحدي اليوم") : Ar.Level(L.id);
+        static string LevelLibraryName(LevelData L) => L.endless ? "بلا نهاية" : Meta.LevelLibrary.IsWeekly(L) ? "تحدي الأسبوع" : Meta.LevelLibrary.IsDaily(L) ? "تحدي اليوم" : Ar.Level(L.id);
     }
 }

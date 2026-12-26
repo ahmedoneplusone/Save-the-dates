@@ -54,6 +54,7 @@ namespace Alhaq.Game.Play
             _head = Art.SpriteObj("Head", _rig, Sprites.Get("goat/head_excited"), Color.white, 33);
             _head.transform.localScale = new Vector3(Scale, Scale, 1);
             _rig.gameObject.SetActive(false);
+            foreach (var sr in new[] { _sr, _body, _neck, _head }) sr.sharedMaterial = Lit.Edge;
             _glow = Art.SpriteObj("Golden glow", _goat, Art.SoftDisc(), new Color(1f, 0.85f, 0.3f, 0f), 30);
             _glow.transform.localScale = new Vector3(4.2f, 4.2f, 1);
             _glow.transform.localPosition = new Vector3(0, 0.08f, 0);
@@ -112,8 +113,24 @@ namespace Alhaq.Game.Play
 
         public void Hide() { _hidden = true; _goat.gameObject.SetActive(false); }
 
-        /// <summary>Where she peeks in (board x).</summary>
-        public float X => _x;
+        /// <summary>Where she is (board x), her steps toward the dates counted.</summary>
+        public float X => _x + (_right ? -_creep : _creep);
+
+        // with every row the dates come down she takes another step in (and grows a touch, nearer to us), as far as the kid
+        // leaves her room; her face goes with it: calm, sniffing, excited, then excited and hopping on the last row
+        static readonly float[] Steps = { 0f, 12f, 26f, 42f };
+        const float KidRoom = 66f;
+        int _near;                     // 0 far, 1 sniffing distance ... 3 the next row reaches her
+        float _creep, _grow = 1f, _kidX = 195f;
+        public float KidX { set => _kidX = value; }
+
+        void TickCreep(float dt)
+        {
+            float room = Mathf.Max(0f, Mathf.Abs(_kidX - _x) - KidRoom);
+            float want = _mood == 3 ? _creep : Mathf.Min(Steps[_near], room);
+            _creep = Mathf.MoveTowards(_creep, want, dt * (want < _creep ? 160f : 34f));
+            _grow = Mathf.MoveTowards(_grow, 1f + 0.05f * _near, dt * 0.15f);
+        }
 
         public void Begin(Board board, GameRules r, double kidX)
         {
@@ -129,6 +146,9 @@ namespace Alhaq.Game.Play
             ShowRig(false);
             Choose(board, kidX, true);
             SetMood(board, false);
+            _kidX = (float)kidX;
+            _creep = 0f;
+            _grow = 1f;
         }
 
         public void Update(Board board, double kidX, bool lost)
@@ -179,9 +199,9 @@ namespace Alhaq.Game.Play
             _moveT = 1f;
             _x = _toX;
             // hold still while reaching: fixed lean, no bob
-            _flip.localScale = new Vector3(_right ? -1 : 1, 1, 1);
+            _flip.localScale = new Vector3(_right ? -_grow : _grow, _grow, 1);
             _goat.localRotation = Quaternion.Euler(0, 0, _right ? -6f : 6f);
-            _goat.localPosition = BoardSpace.ToWorld(_x, BaseY - 4f, -0.4f);
+            _goat.localPosition = BoardSpace.ToWorld(X, BaseY - 4f, -0.4f);
             Vector3 world = _goat.parent.TransformPoint(BoardSpace.ToWorld(dates, 0f));
             Vector3 local = _flip.InverseTransformPoint(world);
             local.z = 0;
@@ -218,7 +238,8 @@ namespace Alhaq.Game.Play
         void SetMood(Board board, bool lost)
         {
             int low = board.LowestRow;
-            int mood = lost ? 3 : low >= _r.GoatRow - 1 ? 2 : low >= _r.GoatRow - 2 ? 1 : 0;
+            _near = lost ? _near : Mathf.Clamp(low - (_r.GoatRow - 4), 0, 3);
+            int mood = lost ? 3 : _near >= 2 ? 2 : _near;
             if (mood == 3 && _mood != 3) { _eatT = 0f; ShowRig(true); _biteLocal = Vector3.zero; }   // lost without a target: chew in place
             _mood = mood;
             if (mood != 3) _sr.sprite = Sprites.Get(mood == 0 ? "goat/calm" : mood == 1 ? "goat/sniff" : "goat/excited");
@@ -276,6 +297,7 @@ namespace Alhaq.Game.Play
                 TickEat(dt);
                 return;
             }
+            TickCreep(dt);
             float duck = 0f;
             if (_moveT < 1f)
             {
@@ -283,14 +305,21 @@ namespace Alhaq.Game.Play
                 _moveT = Mathf.Min(1f, _moveT + dt / 0.7f);
                 _x = Mathf.Lerp(_fromX, _toX, Ease.InOutQuad(_moveT));
                 duck = Mathf.Sin(_moveT * Mathf.PI) * 70f;
-                if (_moveT > 0.5f) _right = _toX > 195;
+                if (_moveT > 0.5f && _right != _toX > 195) { _right = _toX > 195; _creep = 0f; }     // she starts again from the edge
             }
             float bob, tilt;
             switch (_mood)
             {
                 case 0: bob = Mathf.Sin(_t * 1.8f) * 2f; tilt = Mathf.Sin(_t * 0.9f) * 3f; break;
                 case 1: bob = Mathf.Sin(_t * 4f) * 2.5f - 6f; tilt = Mathf.Sin(_t * 2.5f) * 6f; break;
-                default: bob = Mathf.Abs(Mathf.Sin(_t * 9f)) * 5f - 12f; tilt = Mathf.Sin(_t * 9f) * 4f; break;
+                default:
+                {
+                    // one row away she cannot stand still; before that she only fidgets
+                    float pace = _near >= 3 ? 9f : 5.5f, high = _near >= 3 ? 8f : 4f;
+                    bob = Mathf.Abs(Mathf.Sin(_t * pace)) * high - 10f;
+                    tilt = Mathf.Sin(_t * pace) * 4f;
+                    break;
+                }
             }
             if (_sulkT < 1f)
             {
@@ -316,9 +345,9 @@ namespace Alhaq.Game.Play
                 bob += 22f * k;
                 tilt += 10f * k + Mathf.Sin(_startleT * 60f) * 3f * k;
             }
-            _flip.localScale = new Vector3(_right ? -1 : 1, 1, 1);
+            _flip.localScale = new Vector3(_right ? -_grow : _grow, _grow, 1);
             _goat.localRotation = Quaternion.Euler(0, 0, (_right ? -1f : 1f) * (12f + tilt));
-            _goat.localPosition = BoardSpace.ToWorld(_x, BaseY - bob + duck, -0.4f);
+            _goat.localPosition = BoardSpace.ToWorld(X, BaseY - bob + duck, -0.4f);
         }
 
         /// <summary>Reach out (ease out with a little overshoot), bite with a shake, pull back, then chew and chew.</summary>
@@ -371,7 +400,7 @@ namespace Alhaq.Game.Play
                 float jaw = Mathf.Abs(Mathf.Sin(c * Mathf.PI * 5.5f));
                 _head.transform.localPosition = new Vector3(0, -jaw * U * 6f, 0);
                 _head.transform.localRotation = Quaternion.Euler(0, 0, Mathf.Sin(c * 5f) * 4f);
-                _goat.localPosition = BoardSpace.ToWorld(_x, BaseY - 4f - Mathf.Abs(Mathf.Sin(c * 11f)) * 2f, -0.4f);
+                _goat.localPosition = BoardSpace.ToWorld(X, BaseY - 4f - Mathf.Abs(Mathf.Sin(c * 11f)) * 2f, -0.4f);
             }
         }
     }

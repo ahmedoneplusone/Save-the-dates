@@ -14,7 +14,7 @@ namespace Alhaq.Core
         {
             public int wood;
             public Reward reward;
-            public string name;       // Arabic; Loc.T gives the English
+            public string name;       
         }
 
         /// <summary>The ladder, in order. The last rung hands over the الكشتة look itself.</summary>
