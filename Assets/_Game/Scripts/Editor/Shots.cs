@@ -103,6 +103,7 @@ namespace Alhaq.EditorTools
             t.SetPixels32(a);
             File.WriteAllBytes("Logs/Shots/" + (_n++).ToString("00") + "_" + name + ".jpg", t.EncodeToJPG(88));
             UnityEngine.Object.DestroyImmediate(t);
+            Debug.Log("[Shots] " + name + " at " + (int)(EditorApplication.timeSinceStartup - _started) + " s, frame " + Time.frameCount);
         }
 
         static void Beaten(Profile p, int upTo)

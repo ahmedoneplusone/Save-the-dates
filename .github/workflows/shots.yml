@@ -37,6 +37,7 @@ jobs:
           key: Library-iOS-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
           restore-keys: Library-iOS-
       - name: Play the game and take the pictures
+        timeout-minutes: 45          # whatever it has by then is uploaded
         continue-on-error: true      # no build comes out of this on purpose; the next step decides
         uses: game-ci/unity-builder@v6
         env:
@@ -49,6 +50,7 @@ jobs:
           manualExit: true
           allowDirtyBuild: true
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: shots
           path: Logs/Shots
