@@ -21,7 +21,7 @@ namespace Alhaq.Game.UI.Screens
         readonly VisualElement[] _stars = new VisualElement[3];
 
         /// <summary>Where the three star markers sit along the bar.</summary>
-        static readonly float[] StarAt = { 0.3f, 0.63f, 0.96f };
+        static readonly float[] StarAt = { 0.3f, 0.63f, 0.95f };
 
         /// <summary>How far along the star bar a score is: straight lines from nothing to the first marker, from marker to
         /// marker, and on to the bar's end at 4% past three stars.</summary>
@@ -40,13 +40,13 @@ namespace Alhaq.Game.UI.Screens
         readonly Label[] _counts = new Label[4];
         readonly VisualElement[] _locks = new VisualElement[4];
         const float BoxX = 126f, BoxW = 194f;           // the goal box, between the dates and the pause button
-        const float BarX = 134f, BarW = 178f;
-        readonly VisualElement _goalBox, _goalIcon;
+        const float BarX = 138f, BarW = 170f;            // the star bar, in the lower half of the goal box
+        readonly VisualElement _goalBox, _goalRow, _goalIcon;
         int _shownLeft = -1;
         TurnLoop _shownLeftOf;
         readonly Label _goatSign;
         int _shownTurns = -1;
-        readonly float TopY, BarY;                       // where the top bar and the star bar start (TopBarY)
+        readonly float TopY, MidY, BarY;                 // where the side buttons, the middle card and its star bar start
         int _shownCoins = -1;
         readonly EdgeGlow _danger;
         readonly Label _dangerChip;
@@ -90,14 +90,32 @@ namespace Alhaq.Game.UI.Screens
         /// that. A notch (iPhone X to 14, inset 44 to 50) or a camera hole is shorter and leaves the bar where it was. Capped at
         /// 54 so the star bar under it stays clear of the balls bouncing off the ceiling.
         /// </summary>
-        static float TopBarY()
+        static float TopBarY() => Mathf.Clamp(Inset() - 7f, 40f, 54f);
+
+        /// <summary>
+        /// Where the middle card starts: under the notch or island, not beside it. The island ends about 11 points above the
+        /// end of the safe area, so starting there leaves 11 to 13 units of air under it. Capped at 61: the card is 56 high
+        /// and the balls bounce off the ceiling at 124.
+        /// </summary>
+        static float MidBarY() => Mathf.Clamp(Inset() + 1.5f, 40f, 61f);
+
+        /// <summary>The top of the safe area in UI units, from the top of the 390 x 844 frame.</summary>
+        static float Inset()
         {
-            if (Screen.width <= 0 || Screen.height <= 0) return 40f;
+#if UNITY_EDITOR
+            if (InsetForShots > 0f) return InsetForShots;
+#endif
+            if (Screen.width <= 0 || Screen.height <= 0) return 0f;
             float scale = Mathf.Min(Screen.width / UiRoot.W, Screen.height / UiRoot.H);   // pixels per UI unit: the whole frame fits
-            float inset = (Screen.height - Screen.safeArea.yMax) / scale;                // the top of the safe area, in UI units
+            float inset = (Screen.height - Screen.safeArea.yMax) / scale;
             float stageTop = (Screen.height / scale - UiRoot.H) / 2f;                    // the frame is centred, so a tall phone has some above it
-            return Mathf.Clamp(inset - 7f - stageTop, 40f, 54f);
+            return inset - stageTop;
         }
+
+#if UNITY_EDITOR
+        /// <summary>The picture script (Editor/Shots) plays as an iPhone with a Dynamic Island.</summary>
+        public static float InsetForShots;
+#endif
 
         public Hud(App app)
         {
@@ -114,58 +132,70 @@ namespace Alhaq.Game.UI.Screens
 
             // ---- top bar
             TopY = TopBarY();
-            BarY = Mathf.Max(84f, TopY + 38f);              // the star bar rests on the level pill's lower edge
+            MidY = MidBarY();
+            BarY = MidY + 27f;
             var (pill, amount) = El.CoinsPill(_root, true);
             El.Rect(pill, 14, TopY, 108, 42);
             _coins = amount;
             El.Tap(pill, () => app.OpenShop(1));
 
-            // the goal is what the player plays for: what is left of it, big, counting down, with its picture; the level small under it
+            // the middle card: what the goal still needs, big, counting down, with its picture; under it the way to the stars.
+            // It hangs below the notch or the Dynamic Island with clear air between them (Ahmed's iPhone, 26 December 2026:
+            // the box used to start right at the island's lower edge); the dates and the pause button stay beside the island
             _goalBox = El.Box(null, _root);
-            El.Rect(_goalBox, BoxX, TopY - 3, BoxW, 50);
+            El.Rect(_goalBox, BoxX, MidY, BoxW, 56);
             _goalBox.style.backgroundColor = Color.white;
             _goalBox.style.borderBottomWidth = 4;
             _goalBox.style.borderBottomColor = new Color(0.86f, 0.81f, 0.74f);
             _goalBox.style.borderTopLeftRadius = _goalBox.style.borderTopRightRadius = _goalBox.style.borderBottomLeftRadius = _goalBox.style.borderBottomRightRadius = 18;
             _goalBox.pickingMode = PickingMode.Ignore;
-            _goalIcon = El.Img("blocks/full/ruby_square", _goalBox, 36, 36);
-            El.Rect(_goalIcon, BoxW - 41, 3, 36, 36);
-            _goal = El.Text("", "h1", _goalBox, 20);
-            El.Rect(_goal, 4, 3, BoxW - 46, 26);
+            _goalRow = El.Box(null, _goalBox);
+            El.Rect(_goalRow, 6, 2, BoxW - 12, 27);
+            _goalRow.style.flexDirection = FlexDirection.RowReverse;
+            _goalRow.style.alignItems = Align.Center;
+            _goalRow.style.justifyContent = Justify.Center;
+            _goalRow.pickingMode = PickingMode.Ignore;
+            _goalIcon = El.Img("blocks/full/ruby_square", _goalRow, 27, 27);
+            _goalIcon.style.marginLeft = 5;
+            _goal = El.Text("", "h1", _goalRow, 19);
             _goal.style.color = new Color(0.76f, 0.18f, 0.27f);
-            _goal.style.unityTextAlign = TextAnchor.MiddleCenter;
             _goal.style.whiteSpace = WhiteSpace.NoWrap;
-            _level = El.Text("", "muted", _goalBox, 14);
-            El.Rect(_level, 4, 25, BoxW - 46, 18);
+            _goal.style.marginTop = _goal.style.marginBottom = 0;
+            // the level's name on a small dark chip under the dates; a windy level shows its wind there instead
+            _level = El.Text("", "body", _root, 14);
+            El.Rect(_level, 18, TopY + 46, 100, 20);
+            _level.style.color = Color.white;
+            _level.style.backgroundColor = new Color(0.17f, 0.11f, 0.22f, 0.72f);
+            _level.style.borderTopLeftRadius = _level.style.borderTopRightRadius = _level.style.borderBottomLeftRadius = _level.style.borderBottomRightRadius = 10;
             _level.style.unityTextAlign = TextAnchor.MiddleCenter;
+            _level.style.whiteSpace = WhiteSpace.NoWrap;
+            _level.pickingMode = PickingMode.Ignore;
 
-            // a dark track with a white edge: the gold fill and the stars read on any sky (the old one was white on pale blue)
+            // the star bar inside the card: a dark track, the gold fill and the stars in it
             var track = El.Box(null, _root);
-            El.Rect(track, BarX - 4, BarY + 2, BarW + 8, 18);
-            track.style.backgroundColor = new Color(0.17f, 0.11f, 0.22f, 0.88f);
-            track.style.borderTopLeftRadius = track.style.borderTopRightRadius = track.style.borderBottomLeftRadius = track.style.borderBottomRightRadius = 9;
-            track.style.borderTopWidth = track.style.borderBottomWidth = track.style.borderLeftWidth = track.style.borderRightWidth = 2;
-            track.style.borderTopColor = track.style.borderBottomColor = track.style.borderLeftColor = track.style.borderRightColor = Color.white;
+            El.Rect(track, BarX - 4, BarY + 2, BarW + 8, 20);
+            track.style.backgroundColor = new Color(0.24f, 0.18f, 0.31f);
+            track.style.borderTopLeftRadius = track.style.borderTopRightRadius = track.style.borderBottomLeftRadius = track.style.borderBottomRightRadius = 10;
             track.pickingMode = PickingMode.Ignore;
             _track = track;
             // practice replays hide the score: a small «تمرين» chip sits where the star bar was
             _practice = El.Text("تمرين", "chip", _root, 14);
-            El.Rect(_practice, BoxX + BoxW / 2f - 40, BarY + 2, 80, 22);
+            El.Rect(_practice, BoxX + BoxW / 2f - 40, BarY + 1, 80, 22);
             _practice.style.borderTopLeftRadius = _practice.style.borderTopRightRadius = _practice.style.borderBottomLeftRadius = _practice.style.borderBottomRightRadius = 11;
             _practice.style.backgroundColor = new Color(0.18f, 0.72f, 0.6f, 0.95f);
             _practice.pickingMode = PickingMode.Ignore;
             _practice.style.display = DisplayStyle.None;
             _fill = El.Box(null, _root);
-            El.Rect(_fill, BarX - 1, BarY + 5, 0, 12);
+            El.Rect(_fill, BarX - 1, BarY + 5, 0, 14);
             _fill.style.backgroundColor = new Color(1f, 0.76f, 0.2f);
-            _fill.style.borderTopLeftRadius = _fill.style.borderTopRightRadius = _fill.style.borderBottomLeftRadius = _fill.style.borderBottomRightRadius = 6;
+            _fill.style.borderTopLeftRadius = _fill.style.borderTopRightRadius = _fill.style.borderBottomLeftRadius = _fill.style.borderBottomRightRadius = 7;
             _fill.style.borderTopWidth = 4;
             _fill.style.borderTopColor = new Color(1f, 0.88f, 0.5f);
             _fill.pickingMode = PickingMode.Ignore;
             for (int i = 0; i < 3; i++)
             {
-                _stars[i] = El.Img("play/star_off", _root, 26, 25);
-                El.Rect(_stars[i], BarX + BarW * StarAt[i] - 13, BarY - 2, 26, 25);
+                _stars[i] = El.Img("play/star_off", _root, 22, 21);
+                El.Rect(_stars[i], BarX + BarW * StarAt[i] - 11, BarY + 1.5f, 22, 21);
             }
 
             var pause = El.Img("play/pause_button", _root, 52, 56);
@@ -179,7 +209,7 @@ namespace Alhaq.Game.UI.Screens
             _danger.style.display = DisplayStyle.None;
             // a windy level (Weather): a sandy chip under the coins, its arrow pointing the way the wind blows
             _windChip = El.Box(null, _root);
-            El.Rect(_windChip, 14, 108, 92, 28);
+            El.Rect(_windChip, 18, TopY + 45, 100, 24);
             _windChip.style.flexDirection = FlexDirection.Row;
             _windChip.style.alignItems = Align.Center;
             _windChip.style.justifyContent = Justify.Center;
@@ -326,7 +356,7 @@ namespace Alhaq.Game.UI.Screens
             _roundCount.style.marginRight = 4;
             _roundBox.style.display = DisplayStyle.None;
             var comboRow = El.Box(null, _root);              // a full-width row that centres the pill, however wide it gets
-            El.Rect(comboRow, 0, BarY + 24, 390, 34);
+            El.Rect(comboRow, 0, MidY + 60, 390, 34);
             comboRow.style.flexDirection = FlexDirection.Row;
             comboRow.style.justifyContent = Justify.Center;
             comboRow.style.alignItems = Align.FlexStart;
@@ -449,8 +479,8 @@ namespace Alhaq.Game.UI.Screens
                     if (at == null) return null;
                     return new Rect((float)at.Centre.X - 31f, (float)at.Centre.Y - 31f, 62f, 62f);
                 case TipTarget.Goat: return new Rect(_app.Session.GoatX - 45f, 623f, 90f, 90f);     // she stands at y 668
-                case TipTarget.LevelPill: return new Rect(BoxX - 4f, TopY - 6f, BoxW + 8f, 54f);
-                case TipTarget.StarBar: return new Rect(BarX - 8f, BarY - 4f, BarW + 16f, 30f);
+                case TipTarget.LevelPill: return new Rect(BoxX - 4f, MidY - 4f, BoxW + 8f, 64f);
+                case TipTarget.StarBar: return new Rect(BarX - 8f, BarY - 2f, BarW + 16f, 28f);
                 case TipTarget.SpeedButton: return new Rect(306f, 737f, 72f, 72f);
                 default: return null;
             }
@@ -550,13 +580,13 @@ namespace Alhaq.Game.UI.Screens
         {
             Anim.Run(0.28f, k =>
             {
-                Anim.Scale(_goalBox, 1f + 0.13f * Mathf.Sin(k * Mathf.PI));
+                Anim.Scale(_goalRow, 1f + 0.13f * Mathf.Sin(k * Mathf.PI));
                 _goalBox.style.backgroundColor = Color.Lerp(new Color(1f, 0.87f, 0.45f), Color.white, k);
-            }, () => { Anim.Scale(_goalBox, 1f); _goalBox.style.backgroundColor = Color.white; }, 0f, _goalBox);
+            }, () => { Anim.Scale(_goalRow, 1f); _goalBox.style.backgroundColor = Color.white; }, 0f, _goalBox);
         }
 
         /// <summary>The middle of the goal box in board units: where the sparks of a broken bunch fly to.</summary>
-        public Vector2 GoalAt => new Vector2(BoxX + BoxW - 23f, TopY + 20f);
+        public Vector2 GoalAt => new Vector2(BoxX + BoxW / 2f + 48f, MidY + 16f);
 
         public void Show()
         {
@@ -572,7 +602,7 @@ namespace Alhaq.Game.UI.Screens
             _speedShown = false;
             _speedRing.style.display = DisplayStyle.None;
             Anim.Scale(_speed, 1f);
-            for (int i = 0; i < 3; i++) { _lit[i] = false; El.SetImg(_stars[i], "play/star_off", 26, 25); }
+            for (int i = 0; i < 3; i++) { _lit[i] = false; El.SetImg(_stars[i], "play/star_off", 22, 21); }
             var loop = _app.Session.Loop;
             _practicing = loop != null && loop.Options.practice;
             bool endless = loop != null && loop.Level.endless;       // «بلا نهاية» has no stars: the turn is the score
@@ -647,6 +677,7 @@ namespace Alhaq.Game.UI.Screens
             if (loop == null) return;
             float wind = s.Wind;
             _windChip.style.display = wind != 0f ? DisplayStyle.Flex : DisplayStyle.None;
+            _level.style.display = wind != 0f ? DisplayStyle.None : DisplayStyle.Flex;
             if (wind != 0f) _windArrow.style.rotate = new Rotate(wind > 0f ? 180f : 0f);     // the Play triangle points left
             int coins = Juice.HeldCoins ?? p.coins;                  // held back while coins fly into the counter
             if (_shownCoins != coins) { El.SetCoins(_coins, coins); _shownCoins = coins; }
@@ -664,7 +695,7 @@ namespace Alhaq.Game.UI.Screens
             if (_shownLeftOf != loop)
             {
                 _shownLeftOf = loop; _shownLeft = left;
-                El.SetImg(_goalIcon, L.goal == GoalType.CollectGold ? "blocks/full/gold_circle" : L.goal == GoalType.SurviveTurns || L.endless ? "goat/calm" : "blocks/full/ruby_square", 36, 36);
+                El.SetImg(_goalIcon, L.goal == GoalType.CollectGold ? "blocks/full/gold_circle" : L.goal == GoalType.SurviveTurns || L.endless ? "goat/calm" : "blocks/full/ruby_square", 27, 27);
             }
             else if (left != _shownLeft)
             {
@@ -699,13 +730,13 @@ namespace Alhaq.Game.UI.Screens
             _fill.style.width = BarW * StarFill(score, marks);
             for (int i = 0; i < 3; i++)
             {
-                float x = BarX + BarW * StarAt[i] - 13;
+                float x = BarX + BarW * StarAt[i] - 11;
                 _stars[i].style.left = x;
                 bool lit = score >= marks[i];
                 if (lit != _lit[i])
                 {
                     _lit[i] = lit;
-                    El.SetImg(_stars[i], lit ? "play/star_on" : "play/star_off", 26, 25);
+                    El.SetImg(_stars[i], lit ? "play/star_on" : "play/star_off", 22, 21);
                     if (lit) { Anim.Stamp(_stars[i], 0f); Sound.I?.Play("star_" + (i + 1), 0.6f); }
                 }
             }

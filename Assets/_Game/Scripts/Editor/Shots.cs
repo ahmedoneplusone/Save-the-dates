@@ -37,6 +37,7 @@ namespace Alhaq.EditorTools
             _started = EditorApplication.timeSinceStartup;
             _script = null;
             SessionState.SetBool(Key, true);
+            Hud.InsetForShots = 58.5f;                             // an iPhone 15 Pro: the island is painted on each picture
             EditorPrefs.SetInt("ApplicationIdleTime", 0);          // no waiting between frames
             EditorPrefs.SetInt("InteractionMode", 1);
             Hook();
@@ -134,6 +135,14 @@ namespace Alhaq.EditorTools
                 int k = 255 - b[i].a;             // the panel's pixels are already multiplied by their alpha
                 a[i] = new Color32((byte)Mathf.Min(255, b[i].r + a[i].r * k / 255), (byte)Mathf.Min(255, b[i].g + a[i].g * k / 255), (byte)Mathf.Min(255, b[i].b + a[i].b * k / 255), 255);
             }
+            // the Dynamic Island: 126 x 37 points, 11 from the top, on a screen 393 points wide
+            float u = W / 393f, cy = 29.5f * u, r = 18.5f * u, half = 63f * u - r;
+            for (int y = (int)(cy - r) - 1; y <= cy + r + 1; y++)
+                for (int x = 0; x < W; x++)
+                {
+                    float dx = Mathf.Max(0f, Mathf.Abs(x - W / 2f) - half), dy = y - cy;
+                    if (dx * dx + dy * dy < r * r) a[(H - 1 - y) * W + x] = new Color32(0, 0, 0, 255);
+                }
             var t = new Texture2D(W, H, TextureFormat.RGB24, false);
             t.SetPixels32(a);
             File.WriteAllBytes("Logs/Shots/" + (_n++).ToString("000") + "_" + name + ".jpg", t.EncodeToJPG(88));
