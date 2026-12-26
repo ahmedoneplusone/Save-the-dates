@@ -39,8 +39,8 @@ namespace Alhaq.Game.UI.Screens
         readonly VisualElement[] _items = new VisualElement[4];
         readonly Label[] _counts = new Label[4];
         readonly VisualElement[] _locks = new VisualElement[4];
-        const float BoxX = 126f, BoxW = 194f;           // the goal box, between the dates and the pause button
-        const float BarX = 138f, BarW = 170f;            // the star bar, in the lower half of the goal box
+        const float BoxX = 111f, BoxW = 204f;           // the goal box, between the dates and the pause button
+        const float BarX = 123f, BarW = 180f;            // the star bar, in the lower half of the goal box
         readonly VisualElement _goalBox, _goalRow, _goalIcon;
         int _shownLeft = -1;
         TurnLoop _shownLeftOf;
@@ -135,7 +135,7 @@ namespace Alhaq.Game.UI.Screens
             MidY = MidBarY();
             BarY = MidY + 27f;
             var (pill, amount) = El.CoinsPill(_root, true);
-            El.Rect(pill, 14, TopY, 108, 42);
+            El.Rect(pill, 14, TopY, 88, 40);
             _coins = amount;
             El.Tap(pill, () => app.OpenShop(1));
 
@@ -163,7 +163,7 @@ namespace Alhaq.Game.UI.Screens
             _goal.style.marginTop = _goal.style.marginBottom = 0;
             // the level's name on a small dark chip under the dates; a windy level shows its wind there instead
             _level = El.Text("", "body", _root, 14);
-            El.Rect(_level, 18, TopY + 46, 100, 20);
+            El.Rect(_level, 14, TopY + 45, 88, 20);
             _level.style.color = Color.white;
             _level.style.backgroundColor = new Color(0.17f, 0.11f, 0.22f, 0.72f);
             _level.style.borderTopLeftRadius = _level.style.borderTopRightRadius = _level.style.borderBottomLeftRadius = _level.style.borderBottomRightRadius = 10;
@@ -209,7 +209,7 @@ namespace Alhaq.Game.UI.Screens
             _danger.style.display = DisplayStyle.None;
             // a windy level (Weather): a sandy chip under the coins, its arrow pointing the way the wind blows
             _windChip = El.Box(null, _root);
-            El.Rect(_windChip, 18, TopY + 45, 100, 24);
+            El.Rect(_windChip, 14, TopY + 44, 88, 24);
             _windChip.style.flexDirection = FlexDirection.Row;
             _windChip.style.alignItems = Align.Center;
             _windChip.style.justifyContent = Justify.Center;

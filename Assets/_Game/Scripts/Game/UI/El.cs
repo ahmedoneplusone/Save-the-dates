@@ -118,19 +118,33 @@ namespace Alhaq.Game.UI
         /// <summary>The coins pill: red date, the amount in Arabic digits, optional teal plus.</summary>
         public static (VisualElement pill, Label amount) CoinsPill(VisualElement parent, bool plus)
         {
+            if (plus) return SlimCoinsPill(parent);
             var pill = Img("play/coins_pill", parent, 108, 42);
             var coin = Img("play/coin", pill, 16.25f, 23f);
             At(coin, 22, 20);
-            var amount = Text("", "num", pill, plus ? 18 : 20);
-            Rect(amount, 34, 0, plus ? 48 : 68, 40);
+            var amount = Text("", "num", pill, 20);
+            Rect(amount, 34, 0, 68, 40);
             amount.style.unityTextAlign = TextAnchor.MiddleCenter;
             amount.style.whiteSpace = WhiteSpace.NoWrap;          // ١٬٢٣٤ never breaks onto a second line
-            amount.userData = plus;
-            if (plus)
-            {
-                var p = Img("play/plus_button", pill, 26, 26);
-                At(p, 92, 20);
-            }
+            return (pill, amount);
+        }
+
+        /// <summary>The narrow one of the play screen (88 wide), with its plus: drawn, so its round ends are not squeezed.</summary>
+        static (VisualElement pill, Label amount) SlimCoinsPill(VisualElement parent)
+        {
+            var pill = Box(null, parent);
+            pill.style.width = 88; pill.style.height = 40;
+            pill.style.backgroundColor = Color.white;
+            pill.style.borderBottomWidth = 4;
+            pill.style.borderBottomColor = new Color(0.85f, 0.87f, 0.92f);
+            pill.style.borderTopLeftRadius = pill.style.borderTopRightRadius = pill.style.borderBottomLeftRadius = pill.style.borderBottomRightRadius = 20;
+            At(Img("play/coin", pill, 14f, 20f), 17, 18);
+            var amount = Text("", "num", pill, 16);
+            Rect(amount, 25, 0, 37, 36);
+            amount.style.unityTextAlign = TextAnchor.MiddleCenter;
+            amount.style.whiteSpace = WhiteSpace.NoWrap;
+            amount.userData = true;
+            At(Img("play/plus_button", pill, 22, 22), 74, 18);
             return (pill, amount);
         }
 
@@ -140,7 +154,7 @@ namespace Alhaq.Game.UI
             bool plus = amount.userData is bool b && b;
             string s = Ar.Num(coins);
             amount.text = s;
-            float size = plus ? (s.Length <= 3 ? 18 : s.Length <= 5 ? 16 : 13) : (s.Length <= 5 ? 20 : s.Length <= 6 ? 17 : 15);
+            float size = plus ? (s.Length <= 3 ? 17 : s.Length <= 5 ? 15 : s.Length <= 6 ? 13 : 11) : (s.Length <= 5 ? 20 : s.Length <= 6 ? 17 : 15);
             amount.style.fontSize = size;
         }
 
