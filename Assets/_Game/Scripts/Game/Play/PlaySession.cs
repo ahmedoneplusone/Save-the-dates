@@ -539,14 +539,14 @@ namespace Alhaq.Game.Play
             if (_friend == null)
             {
                 _friend = new KidView(_root, _rules) { Guest = true };
-                _friend.Behind(38);
+                _friend.Behind(25);
             }
             float me = _kid.BodyX;
             float side = _goat.X > 195f ? -1f : 1f;          // away from the goat, if there is room
             if (me + side * 84f < 34f || me + side * 84f > 356f) side = -side;
             _friendX = me + side * 84f;
-            _friend.Begin(side < 0f ? -50f : 440f, Weapon.Ball);
             _friend.Dress(_dressed, _dressed.hero == Hero.Roya ? Hero.Hamoudi : Hero.Roya);
+            _friend.Begin(side < 0f ? -50f : 440f, Weapon.Ball);
             _friend.Chase(_friendX + (_friend.X - _friend.BodyX), 420f);
             _friendIn = true;
             _friendThere = false;
@@ -591,7 +591,7 @@ namespace Alhaq.Game.Play
             float push = t < 0.16f ? Ease.OutCubic(t / 0.16f) : t < FinaleIn + FinaleHold ? 1f : 1f - Ease.InOutQuad(Mathf.Clamp01((t - FinaleIn - FinaleHold) / (FinaleOut + 0.1f)));
             CameraFit.Zoom = 1f + (BoardView.LessMotion ? 0.04f : 0.14f) * push;
             Vector3 w = BoardSpace.ToWorld(_finaleAt.x, _finaleAt.y, 0f);
-            CameraFit.Lean = new Vector2(w.x, w.y) * ((BoardView.LessMotion ? 0.12f : 0.34f) * push);
+            CameraFit.Lean = new Vector2(w.x, w.y) * ((BoardView.LessMotion ? 0.08f : 0.14f) * push);
             if (t >= end) EndFinale();
         }
 

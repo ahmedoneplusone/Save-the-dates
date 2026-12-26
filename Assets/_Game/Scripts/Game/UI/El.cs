@@ -204,6 +204,8 @@ namespace Alhaq.Game.UI
         /// </summary>
         public static void FitHeight(VisualElement card, UiRoot ui, float min = 0f, VisualElement last = null)
         {
+            // a card that starts shorter than its things must grow, not squeeze them (the win card's green button was half its height)
+            foreach (var c in card.Children()) c.style.flexShrink = 0;
             void Fit(GeometryChangedEvent _)
             {
                 float bottom = 0f;

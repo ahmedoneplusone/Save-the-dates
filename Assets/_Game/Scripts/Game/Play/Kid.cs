@@ -368,10 +368,10 @@ namespace Alhaq.Game.Play
         }
 
         /// <summary>Behind the kid who is playing (the other one, running in to cheer).</summary>
-        public void Behind(int order)
+        public void Behind(int by)
         {
-            var g = _root.gameObject.AddComponent<UnityEngine.Rendering.SortingGroup>();
-            g.sortingOrder = order;
+            // each part moves back by itself: inside a SortingGroup the head and the hair were not drawn (seen in the cloud pictures)
+            foreach (var r in _root.GetComponentsInChildren<Renderer>(true)) r.sortingOrder -= by;
         }
 
         public void Hide()

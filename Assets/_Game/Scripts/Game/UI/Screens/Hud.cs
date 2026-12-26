@@ -146,7 +146,7 @@ namespace Alhaq.Game.UI.Screens
             El.Tap(pause, () => app.Pause());
 
             // ---- danger: a red glow over the bottom rows when the dates are one row above the goat
-            _danger = new EdgeGlow(new Color(0.95f, 0.13f, 0.13f, 0.4f));
+            _danger = new EdgeGlow(new Color(0.95f, 0.13f, 0.13f, 0.3f));
             El.Rect(_danger, 0, 500, UiRoot.W, 230);
             _root.Add(_danger);
             _danger.style.display = DisplayStyle.None;

@@ -274,6 +274,16 @@ namespace Alhaq.EditorTools
                 yield return 60; Shot("win_card");
                 app.Ui.PopAll();
             }
+            // the goat gets the dates
+            Begin(app, 24, Theme.Winter); yield return 60; app.Ui.PopAll(); app.Session.Paused = false; yield return 5;
+            int down = app.Rules.GoatRow - 1 - app.Session.Loop.Board.LowestRow;
+            foreach (var b in app.Session.Loop.Board.Blocks) b.Row += down;
+            app.Session.Debugged(); yield return 20;
+            app.Session.Fire(new Vec2(-1, -0.2));
+            for (int i = 0; i < 700 && app.Session.Loop.Phase == Phase.Flying; i++) yield return Idle;
+            yield return 10; Shot("lose_1");
+            yield return 14; Shot("lose_2");
+            yield return 110; Shot("lose_card");
         }
     }
 }
