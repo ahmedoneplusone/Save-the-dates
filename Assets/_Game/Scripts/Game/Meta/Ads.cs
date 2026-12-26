@@ -11,45 +11,28 @@ namespace Alhaq.Game.Meta
     }
 
     /// <summary>
-    /// The one ad, only between levels (Port Plan "Piffle's complaints, fixed"): none before level 6, at most one every
-    /// 3 minutes, none right after a quick retry, never during play, never as a reward. Without an ad network set up,
-    /// nothing is shown and play simply continues.
+    /// The one ad: after every finished level, once the map has loaded (never at the start of a level: Google Play forbids
+    /// that). None for a player who bought the game (Profile.allLevels), none during play, none on a retry, which never
+    /// passes the map. Without an ad network set up, nothing is shown and play simply continues.
     /// </summary>
     public static class Ads
     {
-        public const int FirstLevel = 6;
-        public const float MinGapSeconds = 180f;
         public static IAdProvider Provider;
-        static float _lastShown = -10000f;
-        static bool _quickRetry;
 
-        /// <summary>Call when the player retries straight from a result card: the next break stays ad-free.</summary>
-        public static void NoteQuickRetry() => _quickRetry = true;
+        /// <summary>True when a finished level would be followed by an ad: the next level then goes by way of the map.</summary>
+        public static bool WouldShow(bool bought) => !bought && Provider != null && Provider.Ready;
 
-        public static bool WouldShow(int levelJustPlayed)
+        /// <summary>The map is up after a finished level: show the ad if there is one, then continue either way.</summary>
+        public static void OnMap(bool bought, Action next)
         {
-            if (levelJustPlayed < FirstLevel) return false;
-            if (_quickRetry) return false;
-            if (Time.realtimeSinceStartup - _lastShown < MinGapSeconds) return false;
-            return Provider != null && Provider.Ready;
-        }
-
-        /// <summary>Between levels: show the ad if the rules allow, then continue either way.</summary>
-        public static void Between(int levelJustPlayed, Action next)
-        {
-            bool show = WouldShow(levelJustPlayed);
-            _quickRetry = false;
-            if (!show) { next?.Invoke(); return; }
-            _lastShown = Time.realtimeSinceStartup;
+            if (!WouldShow(bought)) { next?.Invoke(); return; }
             bool done = false;
-            try
-            {
-                Provider.Show(() => { if (done) return; done = true; next?.Invoke(); });
-            }
+            void Go() { if (done) return; done = true; next?.Invoke(); }
+            try { Provider.Show(Go); }
             catch (Exception e)
             {
                 Debug.LogWarning("[Alhaq] ad failed: " + e.Message);
-                if (!done) { done = true; next?.Invoke(); }
+                Go();
             }
         }
     }

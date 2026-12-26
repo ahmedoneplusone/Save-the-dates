@@ -1632,9 +1632,9 @@ namespace Alhaq.Game.UI.Screens
             var pic = El.Img("map/tray_current", card, 84);
             pic.style.marginTop = 6;
             bool chapterDone = Progress.HighestBeaten(p) >= Chapters.FirstLength;     // he beat the first boss: this is the gate
-            var body = El.Text(p.allLevels ? "كل المراحل مفتوحة لك. كمّل مرحلة ورا مرحلة واستمتع!"
-                : chapterDone ? "خلّصت الأحساء! كمّل باقي الشابترات مرحلة ورا مرحلة"
-                : "أول شابتر ببلاش. اشتري اللعبة وتكمّل بعده مرحلة ورا مرحلة", "body", card, 15);
+            var body = El.Text(p.allLevels ? "كل المراحل مفتوحة لك وبدون إعلانات. كمّل مرحلة ورا مرحلة واستمتع!"
+                : chapterDone ? "خلّصت الأحساء! افتح اللعبة كاملة: كل المدن وبدون إعلانات"
+                : "الأحساء ببلاش. افتح اللعبة كاملة: كل المدن وبدون إعلانات", "body", card, 15);
             body.style.whiteSpace = WhiteSpace.Normal;
             body.style.unityTextAlign = TextAnchor.MiddleCenter;
             body.style.marginTop = 10;

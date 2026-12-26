@@ -163,12 +163,14 @@ namespace Alhaq.Game
             Ui.PopAll();
             Session.Paused = false;
             bool fromPlay = _page == Page.Play;
+            bool finished = fromPlay && Session.Loop != null && (Session.Loop.Phase == Phase.Won || Session.Loop.Phase == Phase.Lost);
             if (fromPlay) { DropRun(); TakeBack(); }             // left on purpose
-            Ads.Between(fromPlay ? _lastPlayedId : 0, () =>
+            if (!fromPlay) { MapPage(); MaybeChestHint(); return; }
+            // from a level: the kid snacks on dates while the map comes in, then (after a finished level) the ad, then the win plays out
+            Loader.Run(Ui, LoadKind.Eat, Profile, Profile.gear, MapPage, () =>
             {
-                if (!fromPlay) { MapPage(); MaybeChestHint(); return; }
-                // from a level: the kid snacks on dates while the map comes in, then the win plays out on it
-                Loader.Run(Ui, LoadKind.Eat, Profile, Profile.gear, MapPage, () => _map.PlayCelebration(MaybeChestHint));
+                void Celebrate() => _map.PlayCelebration(MaybeChestHint);
+                if (finished) Ads.OnMap(Profile.allLevels, Celebrate); else Celebrate();
             });
         }
 
@@ -395,10 +397,9 @@ namespace Alhaq.Game
 
         public void Resume() => Session.Paused = false;
 
-        /// <summary>Play the same level again. quick = straight from the lose card, so no ad follows.</summary>
+        /// <summary>Play the same level again. quick = straight from the lose card, so it never passes the map and its ad.</summary>
         public void Retry(bool quick)
         {
-            if (quick) Ads.NoteQuickRetry();
             Ui.PopAll();
             Session.Paused = false;
             var L = Session.Loop.Level;
@@ -444,28 +445,26 @@ namespace Alhaq.Game
         public void PlayNext()
         {
             int next = Mathf.Min(Profile.MaxLevel, _lastPlayedId + 1);
-            if (!Progress.IsOpen(Profile, next)) { NextLevel(); return; }
+            // with an ad waiting the way goes over the map, where it is shown; a player who bought the game goes straight on
+            if (!Progress.IsOpen(Profile, next) || Ads.WouldShow(Profile.allLevels)) { NextLevel(); return; }
             Profile.lastLevel = next;
             Ui.PopAll();
             Session.Paused = false;
             TakeBack();
             var gear = Progress.GearFor(Profile, next);
-            Ads.Between(_lastPlayedId, () => Play(LevelLibrary.Get(next), new PlayOptions(Progress.IsSpecial(gear) ? Gear.Football : gear)));
+            Play(LevelLibrary.Get(next), new PlayOptions(Progress.IsSpecial(gear) ? Gear.Football : gear));
         }
 
         public void NextLevel()
         {
             int next = Mathf.Min(Profile.MaxLevel, _lastPlayedId + 1);
             Ui.PopAll();
-            Ads.Between(_lastPlayedId, () =>
+            // the kid snacks on the way, the ad (if any) shows on the map, the win plays out, then the next level's card opens
+            Loader.Run(Ui, LoadKind.Eat, Profile, Profile.gear, MapPage, () => Ads.OnMap(Profile.allLevels, () => _map.PlayCelebration(() =>
             {
-                // the kid snacks on the way, the win plays out on the map, then the next level's card opens
-                Loader.Run(Ui, LoadKind.Eat, Profile, Profile.gear, MapPage, () => _map.PlayCelebration(() =>
-                {
-                    MaybeChestHint();
-                    OpenLevelCard(next);
-                }));
-            });
+                MaybeChestHint();
+                OpenLevelCard(next);
+            })));
         }
 
         public void Revive()

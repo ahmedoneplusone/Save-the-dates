@@ -22,7 +22,7 @@ namespace Alhaq.Game.Meta
         /// </summary>
         public const bool FreeUntilTheStoreOpens = true;
 
-        /// <summary>The store's own price text for a product («١٩٫٩٩ ر.س»), or null while the store is not connected.</summary>
+        /// <summary>The store's own price text for a product («٩٫٩٩ ر.س»), or null while the store is not connected.</summary>
         public static string Price(string productId) => null;
 
         /// <summary>Start a purchase; calls back with true when the store confirms it.</summary>
