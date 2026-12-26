@@ -20,6 +20,11 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[shots]')
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        part: [1, 2, 3, 4, 5]
     steps:
       - uses: actions/checkout@v4
       - name: Check the licence secrets are there
@@ -47,12 +52,13 @@ jobs:
         with:
           targetPlatform: iOS
           buildMethod: Alhaq.EditorTools.Shots.Run
+          customParameters: -part ${{ matrix.part }}
           manualExit: true
           allowDirtyBuild: true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: shots
+          name: shots-${{ matrix.part }}
           path: Logs/Shots
           if-no-files-found: error
           retention-days: 7

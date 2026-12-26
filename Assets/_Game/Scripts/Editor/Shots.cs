@@ -21,7 +21,7 @@ namespace Alhaq.EditorTools
     /// </summary>
     public static class Shots
     {
-        const int W = 780, H = 1688;
+        const int W = 585, H = 1266;
         static IEnumerator<int> _script;     // each step gives the frames to wait before the next one
         static int _wait, _seen = -1;
         static double _started;
@@ -86,6 +86,9 @@ namespace Alhaq.EditorTools
                 if (_script == null) { Setup(); _script = Script(App.I); }
                 if (Time.frameCount == _seen) return;
                 _seen = Time.frameCount;
+                // the panel is drawn only for the frames around a picture: drawing is all the time there is here (no graphics card)
+                var root = App.I.Ui.Doc.rootVisualElement;
+                root.style.visibility = _wait <= 3 ? StyleKeyword.Null : new StyleEnum<Visibility>(Visibility.Hidden);
                 if (_wait-- > 0) return;
                 if (!_script.MoveNext()) { Finish(0); return; }
                 _wait = _script.Current;
@@ -132,7 +135,7 @@ namespace Alhaq.EditorTools
             }
             var t = new Texture2D(W, H, TextureFormat.RGB24, false);
             t.SetPixels32(a);
-            File.WriteAllBytes("Logs/Shots/" + (_n++).ToString("00") + "_" + name + ".jpg", t.EncodeToJPG(88));
+            File.WriteAllBytes("Logs/Shots/" + (_n++).ToString("000") + "_" + name + ".jpg", t.EncodeToJPG(88));
             UnityEngine.Object.DestroyImmediate(t);
             Debug.Log("[Shots] " + name + " at " + (int)(EditorApplication.timeSinceStartup - _started) + " s, frame " + Time.frameCount);
         }
@@ -150,22 +153,36 @@ namespace Alhaq.EditorTools
             app.Play(LevelLibrary.Get(level), new PlayOptions(Alhaq.Core.Progress.GearFor(app.Profile, level)) { sky = 1 + (int)sky });
         }
 
+        /// <summary>The script in parts, so several machines can share it: -part 1 to 5 on the command line, all of them without.</summary>
         static IEnumerator<int> Script(App app)
+        {
+            var args = Environment.GetCommandLineArgs();
+            int at = Array.IndexOf(args, "-part");
+            int part = at >= 0 && at + 1 < args.Length ? int.Parse(args[at + 1]) : 0;
+            _n = part * 100;
+            foreach (int w in Common(app)) yield return w;
+            var parts = new Func<App, IEnumerable<int>>[] { Pages, Maps, Levels, Kick, Wins };
+            for (int i = 0; i < parts.Length; i++)
+                if (part == 0 || part == i + 1) foreach (int w in parts[i](app)) yield return w;
+        }
+
+        static IEnumerable<int> Common(App app)
         {
             var p = app.Profile;
             p.allLevels = p.tutorialDone = p.footballScene = p.notifyAsked = true;
             p.coins = 5000;
             foreach (var t in Tips.All) p.tips.Add(t.id);
             Beaten(p, 24);
-            yield return 3; Shot("title_in_1");
+            yield return 3;
+        }
+
+        static IEnumerable<int> Pages(App app)
+        {
+            var p = app.Profile;
+            Shot("title_in_1");
             yield return 6; Shot("title_in_2");
             yield return 8; Shot("title_in_3");
             yield return 60; Shot("title");
-            app.ShowMap(); yield return 60; app.Ui.PopAll(); yield return 20; Shot("map_25");
-            foreach (int at in new[] { 8, 48, 72, 98, 115 })
-            {
-                Beaten(p, at); app.ShowTitle(); yield return 5; app.ShowMap(); yield return 60; app.Ui.PopAll(); yield return 20; Shot("map_" + at);
-            }
             Beaten(p, 50); app.ShowTitle(); yield return 5; app.ShowMap(); yield return 50; app.Ui.PopAll(); yield return 15;
             app.OpenLevelCard(30); yield return 30; Shot("level_card"); app.Ui.PopAll(); yield return 15;
             app.OpenGift(); yield return 40; Shot("gift"); app.Ui.PopAll(); yield return 15;
@@ -175,6 +192,21 @@ namespace Alhaq.EditorTools
             app.OpenMissions(); yield return 40; Shot("missions"); app.Ui.PopAll(); yield return 15;
             app.OpenLeague(); yield return 40; Shot("league"); app.Ui.PopAll(); yield return 15;
             for (int page = 0; page < 4; page++) { app.OpenShop(page); yield return 45; Shot("shop_" + page); }
+        }
+
+        static IEnumerable<int> Maps(App app)
+        {
+            var p = app.Profile;
+            foreach (int at in new[] { 6, 9, 22, 47, 71, 97, 115 })
+            {
+                Beaten(p, at); app.ShowTitle(); yield return 5; app.ShowMap(); yield return 50; app.Ui.PopAll(); yield return 12; Shot("map_" + at);
+            }
+        }
+
+        static IEnumerable<int> Levels(App app)
+        {
+            var p = app.Profile;
+            Beaten(p, 115);
             // one level of each region, each at its own hour; then the harvest men
             var plan = new (int level, Theme sky, Weapon w, string name)[]
             {
@@ -186,6 +218,12 @@ namespace Alhaq.EditorTools
                 p.hero = level % 24 == 0 ? Hero.Roya : Hero.Hamoudi;
                 Begin(app, level, sky, w); yield return 75; app.Ui.PopAll(); app.Session.Paused = false; yield return 20; Shot("play_" + name);
             }
+        }
+
+        static IEnumerable<int> Kick(App app)
+        {
+            var p = app.Profile;
+            Beaten(p, 115);
             // a kick, picture by picture: bunches crack, sparks fly to the goal
             p.hero = Hero.Hamoudi;
             Begin(app, 24, Theme.Day); yield return 75; app.Ui.PopAll(); app.Session.Paused = false; yield return 10;
@@ -203,6 +241,12 @@ namespace Alhaq.EditorTools
                 foreach (var b in board.Blocks) b.Row += down;
                 app.Session.Debugged(); yield return 60; Shot("goat_" + near);
             }
+        }
+
+        static IEnumerable<int> Wins(App app)
+        {
+            var p = app.Profile;
+            Beaten(p, 30);
             // the last bunch and the win
             foreach (var hero in new[] { Hero.Hamoudi, Hero.Roya })
             {

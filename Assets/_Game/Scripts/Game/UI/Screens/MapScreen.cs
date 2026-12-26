@@ -362,14 +362,14 @@ namespace Alhaq.Game.UI.Screens
         /// <summary>The place for a region's landmark: from its 6th level on, the first stretch with room for all of it beside the road.</summary>
         Rect LandmarkRect(int w, List<Rect> taken)
         {
-            foreach (float size in new[] { 168f, 150f, 134f })
+            foreach (float size in new[] { 168f, 150f, 134f, 118f })
                 for (int id = Regions.FirstLevel(w) + 5; id < Regions.LastLevel(w) - 1; id++)
                 {
                     float h = size * 0.86f, y = TrayY(id, _contentH) - h * 0.5f;
                     // the road over the landmark's whole height
                     float lo = 390f, hi = 0f;
                     for (float yy = y - 10f; yy <= y + h + 10f; yy += 12f) { float px = PathXAt(yy, _contentH); lo = Mathf.Min(lo, px); hi = Mathf.Max(hi, px); }
-                    Rect r = lo > 390f - hi ? new Rect(lo - 26f - size, y, size, h) : new Rect(hi + 26f, y, size, h);
+                    Rect r = lo > 390f - hi ? new Rect(lo - 34f - size, y, size, h) : new Rect(hi + 34f, y, size, h);
                     if (r.x < -14f || r.xMax > 404f) continue;
                     if (!taken.Exists(t => t.Overlaps(r))) return r;
                 }
