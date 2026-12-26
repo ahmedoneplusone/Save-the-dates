@@ -323,6 +323,7 @@ namespace Alhaq.Game.Play
         {
             SetVisible(true);
             HideFriend();
+            SetFast(false);
             var level = loop.Level;
             var options = loop.Options;
             Loop = loop;
@@ -428,6 +429,7 @@ namespace Alhaq.Game.Play
 
         void OnTurnEnded()
         {
+            SetFast(false);
             _rushHome = false;
             _balls.Gather(Loop.LaunchX, Loop.Balls);
             _kid.SetBalls(Loop.Balls);                       // DriveKid walks him back once the dates are caught
@@ -693,19 +695,17 @@ namespace Alhaq.Game.Play
         }
 
         /// <summary>
-        /// تسريع, an on/off toggle (x2 or normal): it stays the way the player leaves it, from kick to kick and level to
-        /// level (Profile.fast), until it is tapped again.
+        /// تسريع, for the shot in the air only: x2 until every ball is back (OnTurnEnded), then normal speed again
+        /// (Ahmed, December 2026). A second tap switches it off sooner.
         /// </summary>
         public void ToggleSpeed()
         {
-            if (Loop == null || Loop.Phase != Phase.Flying && Loop.Phase != Phase.Aim) return;
+            if (Loop == null || Loop.Phase != Phase.Flying) return;
             SetFast(!FastOn);
-            FastChanged?.Invoke(FastOn);
             Sound.I?.Play("fast_forward", FastOn ? 0.9f : 0.5f, FastOn ? 1f : 0.85f);
         }
 
-        public event Action<bool> FastChanged;
-        public void SetFast(bool on) { FastOn = on; Speed = on ? 2f : 1f; }
+        void SetFast(bool on) { FastOn = on; Speed = on ? 2f : 1f; }
 
         public static bool NeedsTarget(Item i) => i == Item.Slipper || i == Item.Watermelon;
 

@@ -741,7 +741,7 @@ namespace Alhaq.Game.UI.Screens
                 _danger.style.opacity = _dangerK * (0.6f + 0.4f * Mathf.Sin(Time.unscaledTime * 5.5f));
             }
             else if (_danger.style.display != DisplayStyle.None) _danger.style.display = DisplayStyle.None;
-            bool fast = s.FastOn;                                  // on until the player taps it again
+            bool fast = s.FastOn;                                  // for this shot, until every ball is back
             if (fast != _speedShown)
             {
                 _speedShown = fast;

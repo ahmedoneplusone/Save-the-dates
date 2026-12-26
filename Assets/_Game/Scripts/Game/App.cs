@@ -64,8 +64,6 @@ namespace Alhaq.Game
             Session.ComboReached += (tier, line) => { if (tier == 2) Missions.Add(Profile, MissionKind.Combo, 1); };   // saved with the level
             Session.TurnEnded += KeepRun;
             Session.ItemUsed += _ => KeepRun();
-            Session.FastChanged += on => { Profile.fast = on; Save(); };
-            Session.SetFast(Profile.fast);
             _title = new TitleScreen(this);
             _map = new MapScreen(this);
             _shop = new ShopScreen(this);

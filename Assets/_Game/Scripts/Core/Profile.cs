@@ -57,7 +57,6 @@ namespace Alhaq.Core
         public bool footballScene;                        // the level 4 scene has played
         public bool tutorialDone;                         // the first aim hint has been shown and used
         public List<string> tips = new List<string>();    // the tips already read (Tips), by id
-        public bool fast;                                 // تسريع stays on until it is switched off
         public int lossLevel, lossCount;                  // losses in a row on a level: after two, a free نعال for the next try (Progress.HelpAfter)
         public int lastLevel = 1;                         // the tray the map scrolls to
         public string missionDay = "";                    // the day today's missions were drawn (Missions)
@@ -205,7 +204,6 @@ namespace Alhaq.Core
                 ["footballScene"] = footballScene,
                 ["tutorialDone"] = tutorialDone,
                 ["tips"] = new List<object>(tips),
-                ["fast"] = fast,
                 ["lossLevel"] = lossLevel, ["lossCount"] = lossCount,
                 ["lastLevel"] = lastLevel,
                 ["missionDay"] = missionDay,
@@ -376,7 +374,6 @@ namespace Alhaq.Core
             }
             else Tips.ReadUpTo(p, Progress.HighestBeaten(p));    // a save from before the tips: what was met counts as read
             p.lastLevel = Math.Max(1, Math.Min(MaxLevel, o.Int("lastLevel", 1)));
-            p.fast = o.Bool("fast");
             p.lossLevel = o.Int("lossLevel"); p.lossCount = Math.Max(0, o.Int("lossCount"));
             if (p.version < 2) { p.lastLevel = Math.Max(1, Chapters.FromOld(o.Int("lastLevel", 1))); p.version = CurrentVersion; }
             Progress.IntroduceSpecials(p);                    // saves from before the special shots were a stock: a starter supply each
