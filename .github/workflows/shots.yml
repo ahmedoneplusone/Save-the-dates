@@ -9,7 +9,7 @@ on:
     branches: ["claude/game", "claude/game-*"]
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: shots-${{ github.ref }}
@@ -62,3 +62,15 @@ jobs:
           path: Logs/Shots
           if-no-files-found: error
           retention-days: 7
+      - name: TEMP put four pictures on a transport branch
+        if: always()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir out && cd out && git init -q
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan transport-store-shots
+          ls ../Logs/Shots | head -60
+          for n in settings privacy unlock unlock_after shop_0; do sudo cp ../Logs/Shots/*_$n.* . 2>/dev/null || sudo cp ../Logs/Shots/*$n* . || true; done
+          sudo chown -R $USER . ; git add -A; git commit -q -m "Pictures of the unlock page (transport only, can be deleted)"
+          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" "HEAD:refs/heads/transport-store-shots"

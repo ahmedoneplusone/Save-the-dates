@@ -68,6 +68,9 @@ jobs:
           mkdir -p out && git diff > out/diff.patch
           git ls-files -o --exclude-standard | grep -v '^out/' | tar -czf out/new.tar.gz -T - || true
           cp Packages/packages-lock.json out/
+          echo "LOCK-BEGIN"; cat Packages/packages-lock.json; echo; echo "LOCK-END"
+          echo "NEW-FILES"; git ls-files -o --exclude-standard | grep -v '^out/' || true
+          echo "DIFF"; git diff -- . ':!*.png.meta' ':!Packages/packages-lock.json' | head -200
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: temp-out, path: out, retention-days: 1 }
