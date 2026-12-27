@@ -673,7 +673,7 @@ namespace Alhaq.Game.UI.Screens
                 Row(scroll, El.ShotSprite(shot, p.weapon, p), Progress.GearName(shot, p.weapon), Progress.GearHelp(shot), Progress.SpecialsLeft(p, shot),
                     Progress.Price(shot), Progress.GearOpen(p, shot), "تفتح في " + Ar.Level(GearRules.UnlockLevel(shot)), () => Progress.Buy(p, shot));
             }
-            var note = El.Text("كل شي بالتمر اللي تلقطه وأنت تلعب، وما فيه شراء بفلوس", "muted", null, 14);
+            var note = El.Text("كل شي هنا بالتمر اللي تلقطه وأنت تلعب، مو بفلوس", "muted", null, 14);
             note.style.marginTop = 14;
             note.style.marginBottom = 40;
             scroll.Add(note);

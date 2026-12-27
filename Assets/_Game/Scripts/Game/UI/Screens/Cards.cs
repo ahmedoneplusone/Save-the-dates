@@ -607,13 +607,15 @@ namespace Alhaq.Game.UI.Screens
             var ui = app.Ui;
             VisualElement card = null;
             card = El.Card(ui, "الخصوصية والتواصل", 320, 380, () => ui.Pop(card));
-            var t = El.Text("اللعبة ما تطلب حساب ولا تجمع اسمك أو إيميلك. تقدمك ينحفظ على جوالك، ونسخة منه في حسابك على iCloud أو Google Play Games.", "body", card, 14);
+            var t = El.Text("اللعبة ما تطلب حساب ولا تجمع اسمك أو إيميلك. تقدمك ينحفظ على جوالك، ونسخة منه في حسابك على iCloud أو Google Play Games."
+                + " الإعلانات من Google AdMob ومناسبة لكل الأعمار، والشراء يتم من App Store أو Google Play.", "body", card, 14);
             t.style.whiteSpace = WhiteSpace.Normal;
             t.style.width = 270;
             t.style.marginTop = 10;
             t.style.unityTextAlign = TextAnchor.MiddleCenter;
             El.Button("سياسة الخصوصية", () => Application.OpenURL(PrivacyUrl), "", card).style.marginTop = 16;
             El.Button("تواصل معنا", () => Application.OpenURL(ContactUrl), "btn-white", card).style.marginTop = 8;
+            El.FitHeight(card, ui);
             ui.Push(card);
         }
 
@@ -1619,9 +1621,9 @@ namespace Alhaq.Game.UI.Screens
         }
 
         /// <summary>
-        /// The page that sells «every level open». The store is not connected yet (Purchases.Available is false), so the
-        /// button reads «قريبًا»; once it is, the same button shows the store's price and a confirmed purchase sets
-        /// Profile.allLevels, which Progress.IsOpen already obeys.
+        /// The page that sells the full game (Purchases). The button is the store's price; a purchase sets Profile.allLevels,
+        /// which Progress.IsOpen and Ads obey. With no answer from the store it opens the levels for free while
+        /// Purchases.FreeUntilTheStoreOpens is on, and asks the store again once that is off.
         /// </summary>
         public static void UnlockAll(App app)
         {
@@ -1642,30 +1644,48 @@ namespace Alhaq.Game.UI.Screens
             {
                 var next = El.Text(chapterDone ? "" : "أو خلّص " + Ar.Level(Progress.Current(p)) + " أول", "muted", card, 14);
                 next.style.marginTop = 6;
-                void Opened()
+                const string NoStore = "ما قدرنا نوصل للمتجر. تأكد من النت وجرّب مرة ثانية";
+                bool busy = false;                      // the store's own sheet is up: a second tap must not ask twice
+                VisualElement buy = null;
+                void Draw()
                 {
-                    p.allLevels = true;
-                    app.Save();
-                    app.RefreshMap();
-                    ui.Pop(card);
-                    ui.Toast("كل المراحل مفتوحة لك. استمتع!");
+                    if (p.allLevels) { ui.Pop(card); return; }      // bought, brought back or approved while the page was open
+                    string price = Purchases.Price(Purchases.UnlockAllId);
+                    bool free = price == null && Purchases.FreeUntilTheStoreOpens;
+                    El.SetButtonLabel(buy, busy ? "لحظة..." : price ?? (free ? "افتحها مجانًا" : "جرّب مرة ثانية"));
+                    buy.EnableInClassList("btn-disabled", busy);
+                    buy.EnableInClassList("btn-gold", !busy);
                 }
-                string price = Purchases.Available ? Purchases.Price(Purchases.UnlockAllId) : null;
-                bool free = !Purchases.Available && Purchases.FreeUntilTheStoreOpens;
-                var buy = El.Button(price ?? (free ? "افتحها مجانًا" : "قريبًا"), () =>
+                void Answered(StoreAnswer answer)
                 {
-                    if (free) { Opened(); return; }
-                    if (!Purchases.Available) { ui.Toast("الشراء يجي في تحديث قادم"); return; }
-                    Purchases.Buy(Purchases.UnlockAllId, ok => { if (ok) Opened(); });
-                }, Purchases.Available || free ? "btn-gold" : "btn-disabled", card);
+                    busy = false;
+                    Draw();
+                    if (answer == StoreAnswer.Waiting) ui.Toast("طلبك ينتظر الموافقة، وأول ما تتم تنفتح لك اللعبة", 3.5f);
+                    else if (answer == StoreAnswer.NothingToRestore) ui.Toast("ما لقينا شراء سابق على حسابك في المتجر", 3f);
+                    else if (answer == StoreAnswer.Failed) ui.Toast(Purchases.Available ? "ما تمّت العملية. جرّب مرة ثانية" : NoStore, 3f);
+                }
+                buy = El.Button("", () =>
+                {
+                    if (busy) return;
+                    if (Purchases.Available) { busy = true; Draw(); Purchases.Buy(Purchases.UnlockAllId, Answered); }
+                    else if (Purchases.FreeUntilTheStoreOpens) { app.OpenFullGame(); Draw(); }
+                    else { Purchases.Refresh(); ui.Toast(NoStore, 3f); }
+                }, "btn-gold", card);
                 buy.style.marginTop = 14;
                 var restore = El.Text("استرجاع الشراء", "muted", card, 14);
                 restore.style.marginTop = 10;
                 El.Tap(restore, () =>
                 {
-                    if (!Purchases.Available) { ui.Toast("الشراء يجي في تحديث قادم"); return; }
-                    Purchases.Restore(ok => { if (ok) Opened(); });
+                    if (busy) return;
+                    busy = true;
+                    Draw();
+                    Purchases.Restore(Answered);
                 });
+                Draw();
+                // the price can arrive while the page is open
+                card.RegisterCallback<AttachToPanelEvent>(_ => Purchases.Changed += Draw);
+                card.RegisterCallback<DetachFromPanelEvent>(_ => Purchases.Changed -= Draw);
+                Purchases.Refresh();
             }
             ui.Push(card);
         }

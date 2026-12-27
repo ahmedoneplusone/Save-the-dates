@@ -33,7 +33,8 @@ namespace Alhaq.Game.Meta
             return new Profile();
         }
 
-        public static void Save(Profile p)
+        /// <summary>True when the file is written: a purchase is only closed at the store after that (Purchases).</summary>
+        public static bool Save(Profile p)
         {
             try
             {
@@ -42,8 +43,9 @@ namespace Alhaq.Game.Meta
                 if (File.Exists(MainPath)) File.Copy(MainPath, BackupPath, true);
                 if (File.Exists(MainPath)) File.Delete(MainPath);
                 File.Move(TempPath, MainPath);
+                return true;
             }
-            catch (Exception e) { Debug.LogWarning("[Alhaq] could not save: " + e.Message); }
+            catch (Exception e) { Debug.LogWarning("[Alhaq] could not save: " + e.Message); return false; }
         }
 
         static string RunPath => Path.Combine(Dir, "run.json");
