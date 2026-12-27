@@ -66,6 +66,10 @@ jobs:
         if: always()
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
+          sudo chown -R $USER . || true
+          grep -n "Button\|Cancel\|Buy" Library/PackageCache/com.unity.purchasing@*/Runtime/Stores/FakeStore/UIFakeStoreWindow.cs | head -30 || true
+          echo BILLING; cat Assets/Resources/BillingMode.json Assets/Resources/BillingMode.json.meta || true
+          git ls-files -o --exclude-standard | head -40
           mkdir out && cd out && git init -q
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
