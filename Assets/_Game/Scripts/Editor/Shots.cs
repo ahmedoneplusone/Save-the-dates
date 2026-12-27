@@ -206,21 +206,52 @@ namespace Alhaq.EditorTools
             for (int page = 0; page < 3; page++) { app.OpenShop(page); yield return 45; Shot("shop_" + page); }
         }
 
-        /// <summary>The page that sells the full game, then a purchase from Unity's pretend store: the whole path but the real stores.</summary>
+        /// <summary>
+        /// The page that sells the full game, then Unity's pretend store: its sheet closed, the game bought, the purchase
+        /// restored. The whole path but the real stores.
+        /// </summary>
         static IEnumerable<int> Unlock(App app)
         {
             var p = app.Profile;
             p.allLevels = false;
-            for (int i = 0; i < 300 && !Purchases.Available; i++) yield return 1;
+            for (int i = 0; i < 300 && !Purchases.Available; i++) yield return Idle;
             Cards.UnlockAll(app); yield return 40; Shot("unlock");
             Debug.Log("[Shots] store: " + (Purchases.Available ? "gave the product at " + Purchases.Price(Purchases.UnlockAllId) : "no answer"));
-            string answer = "none";
-            Purchases.Buy(Purchases.UnlockAllId, a => answer = a.ToString());
-            for (int i = 0; i < 90 && answer == "none"; i++) yield return 1;
-            yield return 10; Shot("unlock_after");
-            Debug.Log("[Shots] purchase: " + answer + ", full game open: " + p.allLevels + ", page closed: " + !app.Ui.HasPopup);
+            string answer = null;
+            void Heard(StoreAnswer a) => answer = a.ToString();
+
+            Purchases.Buy(Purchases.UnlockAllId, Heard);
+            for (int i = 0; i < 60 && answer == null; i++) { PressStore(false); yield return Idle; }
+            Debug.Log("[Shots] sheet closed: " + (answer ?? "no answer") + ", full game open: " + p.allLevels);
+
+            answer = null;
+            Purchases.Buy(Purchases.UnlockAllId, Heard);
+            for (int i = 0; i < 60 && answer == null; i++) { PressStore(true); yield return Idle; }
+            yield return 40; Shot("unlock_after");
+            Debug.Log("[Shots] purchase: " + (answer ?? "no answer") + ", full game open: " + p.allLevels + ", page closed: " + !app.Ui.HasPopup);
+
+            answer = null;
+            p.allLevels = false;
+            Purchases.Restore(Heard);
+            for (int i = 0; i < 60 && answer == null; i++) yield return Idle;
+            Debug.Log("[Shots] restore: " + (answer ?? "no answer") + ", full game open: " + p.allLevels);
             p.allLevels = true;
             app.Ui.PopAll(); yield return 90;
+        }
+
+        /// <summary>Press Buy or Cancel on the pretend store's sheet, once it is up.</summary>
+        static void PressStore(bool buy)
+        {
+            foreach (var b in Resources.FindObjectsOfTypeAll<UnityEngine.UI.Button>())
+            {
+                if (!b.isActiveAndEnabled || !b.gameObject.scene.isLoaded) continue;
+                var label = b.GetComponentInChildren<UnityEngine.UI.Text>();
+                string says = b.name + " " + (label != null ? label.text : "");
+                if (says.IndexOf("cancel", StringComparison.OrdinalIgnoreCase) >= 0 == buy) continue;
+                Debug.Log("[Shots] pressed «" + says + "»");
+                b.onClick.Invoke();
+                return;
+            }
         }
 
         /// <summary>Each kid's head pieces and ready looks.</summary>
