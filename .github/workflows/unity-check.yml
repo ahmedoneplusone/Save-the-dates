@@ -56,6 +56,21 @@ jobs:
           buildMethod: Alhaq.EditorTools.Batch.Verify
           manualExit: true
           allowDirtyBuild: true
+      - name: TEMP what the packages did
+        if: always()
+        run: |
+          sudo chown -R $USER . || true
+          git status --short | head -40
+          ls Library/PackageCache | grep -E "purchasing|external-dep|google|services" || true
+          E=$(ls -d Library/PackageCache/com.unity.external-dependency-manager@* | head -1)
+          find "$E" -type f -not -name '*.meta' | head -150
+          grep -rn "SwiftPackageManager\|PodfileGenerationEnabled\|CocoapodsIntegrationMethod" "$E" --include=*.cs | head -60
+          mkdir -p out && git diff > out/diff.patch
+          git ls-files -o --exclude-standard | grep -v '^out/' | tar -czf out/new.tar.gz -T - || true
+          cp Packages/packages-lock.json out/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: temp-out, path: out, retention-days: 1 }
       - name: Result
         run: |
           if [ ! -f Logs/selftest.txt ]; then

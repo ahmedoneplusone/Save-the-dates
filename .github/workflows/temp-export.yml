@@ -1,0 +1,55 @@
+name: TEMP export check (no app is made)
+on:
+  push:
+    branches: ["claude/game-store"]
+permissions: { contents: read }
+concurrency: { group: temp-export, cancel-in-progress: true }
+jobs:
+  export:
+    if: contains(github.event.head_commit.message, '[export]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: iOS, method: Alhaq.EditorTools.BuildTools.IosCommandLine, manual: true }
+          - { target: Android, method: Alhaq.EditorTools.BuildTools.AndroidExport, manual: false }
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc && df -h / | tail -1
+      - uses: actions/cache/restore@v4
+        with:
+          path: Library
+          key: Library-${{ matrix.target }}-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: Library-${{ matrix.target }}-
+      - name: Export
+        continue-on-error: true
+        uses: game-ci/unity-builder@v6
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          targetPlatform: ${{ matrix.target }}
+          buildMethod: ${{ matrix.method }}
+          manualExit: ${{ matrix.manual }}
+          allowDirtyBuild: true
+      - name: What came out
+        run: |
+          sudo chown -R $USER . || true
+          git status --short | head -40
+          cat ProjectSettings/GvhProjectSettings.xml || true
+          if [ "${{ matrix.target }}" = iOS ]; then
+            X=Builds/iOS/Xcode; ls $X
+            grep -n "XCRemoteSwiftPackageReference\|repositoryURL\|XCSwiftPackageProductDependency\|productName" $X/Unity-iPhone.xcodeproj/project.pbxproj | head -40
+            grep -n "GADApplicationIdentifier\|NSUserTracking\|SKAdNetworkItems" -A1 $X/Info.plist
+            cat $X/Podfile || echo "no Podfile"
+            grep -rln "GoogleMobileAds\|unity-plugin-library" $X/Unity-iPhone.xcodeproj/project.pbxproj
+          else
+            G=Builds/Android/Gradle; ls $G $G/unityLibrary
+            cat $G/launcher/src/main/AndroidManifest.xml
+            grep -n "implementation\|apply from" $G/unityLibrary/build.gradle $G/launcher/build.gradle
+            find $G -path '*GoogleMobileAdsPlugin*' -name AndroidManifest.xml -exec cat {} \;
+            cat $G/settings.gradle | head -60
+          fi
