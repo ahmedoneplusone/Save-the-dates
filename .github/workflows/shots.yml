@@ -24,7 +24,7 @@ jobs:
       fail-fast: false
       max-parallel: 5
       matrix:
-        part: [1]
+        part: [7]
     steps:
       - uses: actions/checkout@v4
       - name: Check the licence secrets are there
@@ -67,7 +67,6 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           sudo chown -R $USER . || true
-          grep -n "Button\|Cancel\|Buy" Library/PackageCache/com.unity.purchasing@*/Runtime/Stores/FakeStore/UIFakeStoreWindow.cs | head -30 || true
           echo BILLING; cat Assets/Resources/BillingMode.json Assets/Resources/BillingMode.json.meta || true
           git ls-files -o --exclude-standard | head -40
           mkdir out && cd out && git init -q
@@ -75,6 +74,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -q --orphan transport-store-shots
           ls ../Logs/Shots | head -60
-          for n in settings privacy unlock unlock_after shop_0; do sudo cp ../Logs/Shots/*_$n.* . 2>/dev/null || sudo cp ../Logs/Shots/*$n* . || true; done
+          sudo cp ../Logs/Shots/* .
           sudo chown -R $USER . ; git add -A; git commit -q -m "Pictures of the unlock page (transport only, can be deleted)"
           git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" "HEAD:refs/heads/transport-store-shots"
