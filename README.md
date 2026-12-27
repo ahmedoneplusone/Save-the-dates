@@ -154,7 +154,7 @@ key on Google's side, so a lost upload key can be reset through Play Console sup
 - **Fixes from the phone test:** the back of a ghutra or shemagh hangs behind his body; under the taqiyah he is drawn with the short cut (his own cut is kept); his spoken lines have their own audio channel, so a big combo no longer cuts his last line; the boss level's farmers sit on the palm trunks; the map's top bar is clear of the Dynamic Island and the bottom bar reaches the screen's bottom edge.
 - **Chapters:** chapter 1 is 15 levels and its boss (level 16); everything after it needs the *open all levels* unlock, free until the store is connected (`Purchases.FreeUntilTheStoreOpens`, turn it off before a public release). `Core/Chapters.cs` holds the layout; old saves are moved to the new numbers when they load.
 - **New app icon:** the kid and the goat looking up at three cartoon dates (`Tools/icon/dates.py`).
-- **New music:** four voice-only loops made from the developer's Suno songs (`Tools/music`); the old tracks are in `Tools/_archive/music_1.2`.
+- **New music:** four voice-only loops made from the developer's recordings (`Tools/music`); the old tracks are in `Tools/_archive/music_1.2`.
 - **Build 8** (1.3.0, Android versionCode 8, iOS build 8; first made as 1.2.0) holds everything in this section. Files: `Builds/Android/SaveTheDates-1.3.0-8.apk` (re-signed on 13 November with the new AW upload key; the first copy had the Alhaq key) and `Builds/iOS/SaveTheDates-1.3.0-8.ipa` (unsigned; also on the release `ios-build-8`). The unlock page's button still opens the levels for free (`Purchases.FreeUntilTheStoreOpens`).
 
 ## Build 9, version 1.4.0 (13 November 2026): what came after build 8
