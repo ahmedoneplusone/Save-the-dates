@@ -163,7 +163,7 @@ namespace Alhaq.EditorTools
             app.Play(LevelLibrary.Get(level), new PlayOptions(Alhaq.Core.Progress.GearFor(app.Profile, level)) { sky = 1 + (int)sky });
         }
 
-        /// <summary>The script in parts, so several machines can share it: -part 1 to 6 on the command line, all of them without.</summary>
+        /// <summary>The script in parts, so several machines can share it: -part 1 to 7 on the command line, all of them without.</summary>
         static IEnumerator<int> Script(App app)
         {
             var args = Environment.GetCommandLineArgs();
@@ -171,7 +171,7 @@ namespace Alhaq.EditorTools
             int part = at >= 0 && at + 1 < args.Length ? int.Parse(args[at + 1]) : 0;
             _n = part * 100;
             foreach (int w in Common(app)) yield return w;
-            var parts = new Func<App, IEnumerable<int>>[] { Pages, Maps, Levels, Kick, Wins, Shop };
+            var parts = new Func<App, IEnumerable<int>>[] { Pages, Maps, Levels, Kick, Wins, Shop, FullGame };
             for (int i = 0; i < parts.Length; i++)
                 if (part == 0 || part == i + 1) foreach (int w in parts[i](app)) yield return w;
         }
@@ -198,8 +198,6 @@ namespace Alhaq.EditorTools
             app.OpenGift(); yield return 40; Shot("gift"); app.Ui.PopAll(); yield return 15;
             Cards.Challenges(app); yield return 40; Shot("challenges"); app.Ui.PopAll(); yield return 15;
             app.OpenSettings(); yield return 40; Shot("settings"); app.Ui.PopAll(); yield return 15;
-            Cards.Privacy(app); yield return 40; Shot("privacy"); app.Ui.PopAll(); yield return 15;
-            foreach (int w in Unlock(app)) yield return w;
             app.OpenAchievements(); yield return 40; Shot("achievements"); app.Ui.PopAll(); yield return 15;
             app.OpenMissions(); yield return 40; Shot("missions"); app.Ui.PopAll(); yield return 15;
             app.OpenLeague(); yield return 40; Shot("league"); app.Ui.PopAll(); yield return 15;
@@ -210,9 +208,11 @@ namespace Alhaq.EditorTools
         /// The page that sells the full game, then Unity's pretend store: its sheet closed, the game bought, the purchase
         /// restored. The whole path but the real stores.
         /// </summary>
-        static IEnumerable<int> Unlock(App app)
+        static IEnumerable<int> FullGame(App app)
         {
             var p = app.Profile;
+            Beaten(p, 25); app.ShowTitle(); yield return 5; app.ShowMap(); yield return 50; app.Ui.PopAll(); yield return 12;
+            Cards.Privacy(app); yield return 40; Shot("privacy"); app.Ui.PopAll(); yield return 15;
             p.allLevels = false;
             for (int i = 0; i < 300 && !Purchases.Available; i++) yield return Idle;
             Cards.UnlockAll(app); yield return 40; Shot("unlock");
@@ -235,23 +235,13 @@ namespace Alhaq.EditorTools
             Purchases.Restore(Heard);
             for (int i = 0; i < 60 && answer == null; i++) yield return Idle;
             Debug.Log("[Shots] restore: " + (answer ?? "no answer") + ", full game open: " + p.allLevels);
-            p.allLevels = true;
-            app.Ui.PopAll(); yield return 90;
         }
 
-        /// <summary>Press Buy or Cancel on the pretend store's sheet, once it is up.</summary>
+        /// <summary>Press Buy or Cancel on the pretend store's sheet, once it is up (Unity IAP's own window, UIFakeStoreWindow).</summary>
         static void PressStore(bool buy)
         {
-            foreach (var b in Resources.FindObjectsOfTypeAll<UnityEngine.UI.Button>())
-            {
-                if (!b.isActiveAndEnabled || !b.gameObject.scene.isLoaded) continue;
-                var label = b.GetComponentInChildren<UnityEngine.UI.Text>();
-                string says = b.name + " " + (label != null ? label.text : "");
-                if (says.IndexOf("cancel", StringComparison.OrdinalIgnoreCase) >= 0 == buy) continue;
-                Debug.Log("[Shots] pressed «" + says + "»");
-                b.onClick.Invoke();
-                return;
-            }
+            var sheet = GameObject.Find("UIFakeStoreWindow");
+            if (sheet != null) sheet.SendMessage(buy ? "OnOkClicked" : "OnCancelClicked", SendMessageOptions.DontRequireReceiver);
         }
 
         /// <summary>Each kid's head pieces and ready looks.</summary>
