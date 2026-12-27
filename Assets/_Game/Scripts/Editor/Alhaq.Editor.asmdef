@@ -4,6 +4,7 @@
     "references": [
         "Alhaq.Core",
         "Alhaq.Game",
+        "UnityEngine.UI",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],
