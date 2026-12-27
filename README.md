@@ -1,7 +1,7 @@
 # The music
 
-Four voice-only loops, made from Suno songs the developer generated on 13 November 2026 (recorded from the Suno page,
-`source/rec1.mp3` to `rec4.mp3`, about a minute each) with the prompts asking for light-hearted Gulf a cappella: humming,
+Four voice-only loops, made from the developer's recordings of 13 November 2026 (`source/rec1.mp3` to `rec4.mp3`, about a
+minute each) of light-hearted Gulf a cappella: humming,
 «لا لا», a hummed bass, mouth percussion and hand claps, no instruments.
 
 | In the game | Source | Tempo | Loop |
