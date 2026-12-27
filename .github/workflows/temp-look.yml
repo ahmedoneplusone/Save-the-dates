@@ -1,0 +1,15 @@
+name: TEMP look at the pretend store
+on: { push: { branches: ["claude/game-store"] } }
+permissions: { contents: read }
+jobs:
+  look:
+    if: contains(github.event.head_commit.message, '[look]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/cache/restore@v4
+        with: { path: Library, key: Library-iOS-none, restore-keys: Library-iOS- }
+      - run: |
+          cd Library/PackageCache/com.unity.purchasing@*/Runtime/Stores/FakeStore
+          grep -n "GUI\|void \|bool \|Action\|class \|private \|internal " UIFakeStoreWindow.cs | head -90
+          echo =====; grep -n "void \|bool \|Action\|class \|private \|internal \|Window" UIFakeStore.cs | head -90
+          echo =====; grep -n "Action\|class \|internal \|public " DialogRequest.cs | head -30
