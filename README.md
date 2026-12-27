@@ -2,7 +2,8 @@
 
 A free Piffle-style ball game for Saudi and Gulf players, built in Unity 6.6 (URP 2D). A street teen from the حارة
 kicks his way through five Saudi regions of 25 levels (الأحساء، القصيم، العلا، نجد، واحة الأحساء), with a map, a look shop,
-a daily gift and challenge, a weekly challenge, achievements, one ad between levels and no purchases.
+a daily gift and challenge, a weekly challenge and achievements. The first town is free, with an ad on the map after a level; one
+purchase opens the full game without ads.
 
 ## Play it in the Editor
 
@@ -72,12 +73,41 @@ They cover the ball rules and every special piece (replay tests), gear, boosts, 
 level files, the bot, the save file, the economy, the chest, the daily gift and challenge, the golden goat, practice
 replays, the weekly board, the achievements, the regions and times of day, and every shipped level against the level rules.
 
-## Ads
+## Purchase and ads
 
-The one interstitial follows the Port Plan rule (none before level 6, at most one every 3 minutes, none after a quick
-retry, never during play). `Meta/Ads.cs` holds the rule and a LevelPlay provider that switches on with the
-`ALHAQ_LEVELPLAY` scripting define once the Ads Mediation package is installed and the app keys from the LevelPlay
-dashboard are filled in. Without it the game simply shows no ads.
+**The purchase** is one product, `unlock_all_levels`, bought once and kept (non-consumable, 9.99 SAR), through Unity IAP
+(`com.unity.purchasing`). `Meta/Purchases.cs` is the one door to it; the page is `Cards.UnlockAll`. The game is opened and
+saved before the purchase is closed at the store, so a purchase cut off by a crash comes back at the next start. In the
+Editor Unity's pretend store answers, and `[shots]` buys from it and photographs the page.
+
+**The ads** are Google AdMob interstitials (`com.google.ads.mobile`, from OpenUPM as Google documents). `Meta/Ads.cs` has the
+rule: one ad on the map after every finished level, none for a player who bought the game, none on an instant retry, none at
+the start of a level. `Meta/AdMobAds.cs` loads and shows them. **`Meta/AdIds.cs` is the only place for the AdMob ids**;
+while it is empty the game shows Google's own test ads. The Editor shows none.
+
+| Limit on the ads | Where |
+| --- | --- |
+| Rating G (all ages) at most | in the code, `AdMobAds.Init` |
+| Every request marked as for a child: no ads chosen from interests, no advertising id, no tracking question on iPhone | in the code, `AdMobAds.Init` |
+| Android's advertising id permission taken out of the app | in the code, `Editor/AdSetup.cs` |
+| Block Dating, Reference to sex, Sexual and reproductive health, Birth control, Drugs & supplements, Social Casino Games | on AdMob's website: the app > Blocking controls > Sensitive categories |
+| Leave Gambling & Betting (18+) and Alcohol as they are: AdMob blocks both until someone allows them | on AdMob's website, the same page |
+
+**Before the public release**
+
+1. App Store Connect and Google Play Console: make the product `unlock_all_levels`, non-consumable (one-time), 9.99 SAR.
+2. AdMob: add the iPhone and the Android app, one Interstitial ad unit each, and put the four ids in `Meta/AdIds.cs`.
+3. AdMob: block the categories in the table, for both apps.
+4. `Purchases.FreeUntilTheStoreOpens` to `false`. Left on, a player with no internet gets the full game for nothing.
+5. Buy, restore and see an ad on a real iPhone and a real Android phone, with store test accounts and test ads.
+6. Publish the new privacy policy (ads and purchase) together with the release, and answer the stores' data forms for
+   Google AdMob and Unity IAP.
+7. `app-ads.txt` from AdMob, at the root of the developer website that the store pages name.
+
+A phone that used the testers' free unlock keeps the full game after an update: reinstall to test the purchase or the ads.
+
+The Xcode project brings Google's ads in as Swift packages, which `xcodebuild -project` fetches by itself. The `Podfile` beside it
+is empty: no CocoaPods step is needed.
 
 ## Build and publish
 
@@ -110,7 +140,7 @@ key on Google's side, so a lost upload key can be reset through Play Console sup
   since 31 August 2026.
 - Store listing: name «الحق التمر» (set it in Play Console and App Store Connect; the builds already show it under the icon), short and
   full description, the 512 × 512 icon (`Assets/_Game/Art/Icon/app_icon.png` scaled down), at least two phone
-  screenshots, a content rating questionnaire, the data-safety form (the game collects no data and has no ads yet)
+  screenshots, a content rating questionnaire, the data-safety form (Google AdMob and Unity IAP both collect some data: see «Purchase and ads»)
   and a privacy policy URL.
 
 **iOS checklist**
