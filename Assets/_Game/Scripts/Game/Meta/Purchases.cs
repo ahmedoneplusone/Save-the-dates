@@ -143,6 +143,7 @@ namespace Alhaq.Game.Meta
         {
             if (!Available) { Refresh(); done?.Invoke(StoreAnswer.Failed); return; }
             _restoring = done;
+            if (Application.isEditor) { _store.FetchPurchases(); return; }      // the pretend store has no restore: read what it sold
             // the answer only says that the store was asked; what this account owns comes with the purchases (OnFetched)
             _store.RestoreTransactions((asked, error) =>
             {
