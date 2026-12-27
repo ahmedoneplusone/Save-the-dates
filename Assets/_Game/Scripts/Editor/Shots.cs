@@ -198,10 +198,29 @@ namespace Alhaq.EditorTools
             app.OpenGift(); yield return 40; Shot("gift"); app.Ui.PopAll(); yield return 15;
             Cards.Challenges(app); yield return 40; Shot("challenges"); app.Ui.PopAll(); yield return 15;
             app.OpenSettings(); yield return 40; Shot("settings"); app.Ui.PopAll(); yield return 15;
+            Cards.Privacy(app); yield return 40; Shot("privacy"); app.Ui.PopAll(); yield return 15;
+            foreach (int w in Unlock(app)) yield return w;
             app.OpenAchievements(); yield return 40; Shot("achievements"); app.Ui.PopAll(); yield return 15;
             app.OpenMissions(); yield return 40; Shot("missions"); app.Ui.PopAll(); yield return 15;
             app.OpenLeague(); yield return 40; Shot("league"); app.Ui.PopAll(); yield return 15;
             for (int page = 0; page < 3; page++) { app.OpenShop(page); yield return 45; Shot("shop_" + page); }
+        }
+
+        /// <summary>The page that sells the full game, then a purchase from Unity's pretend store: the whole path but the real stores.</summary>
+        static IEnumerable<int> Unlock(App app)
+        {
+            var p = app.Profile;
+            p.allLevels = false;
+            for (int i = 0; i < 300 && !Purchases.Available; i++) yield return 1;
+            Cards.UnlockAll(app); yield return 40; Shot("unlock");
+            Debug.Log("[Shots] store: " + (Purchases.Available ? "gave the product at " + Purchases.Price(Purchases.UnlockAllId) : "no answer"));
+            string answer = "none";
+            Purchases.Buy(Purchases.UnlockAllId, a => answer = a.ToString());
+            for (int i = 0; i < 90 && answer == "none"; i++) yield return 1;
+            yield return 10; Shot("unlock_after");
+            Debug.Log("[Shots] purchase: " + answer + ", full game open: " + p.allLevels + ", page closed: " + !app.Ui.HasPopup);
+            p.allLevels = true;
+            app.Ui.PopAll(); yield return 90;
         }
 
         /// <summary>Each kid's head pieces and ready looks.</summary>

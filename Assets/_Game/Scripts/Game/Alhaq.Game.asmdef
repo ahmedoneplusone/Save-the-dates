@@ -4,7 +4,8 @@
     "references": [
         "Alhaq.Core",
         "Unity.InputSystem",
-        "Unity.Notifications.Unified"
+        "Unity.Notifications.Unified",
+        "Unity.Purchasing"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

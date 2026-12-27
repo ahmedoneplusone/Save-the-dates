@@ -79,6 +79,8 @@ namespace Alhaq.Game
 
         void Start()
         {
+            Purchases.Start(() => Profile.allLevels, OpenFullGame);
+            Ads.Start(Profile.allLevels);
 #if UNITY_EDITOR
             // the Level Editor's Play button: jump straight into that level
             int test = UnityEditor.EditorPrefs.GetInt("Alhaq.PlayLevel", 0);
@@ -613,11 +615,30 @@ namespace Alhaq.Game
             ApplySettings();
         }
 
-        public void Save()
+        /// <summary>True when the save is on the phone.</summary>
+        public bool Save()
         {
             if (_cloud == null || _cloud.Settled) Profile.savedAt = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
-            ProfileStore.Save(Profile);
+            bool kept = ProfileStore.Save(Profile);
             _cloud?.Saved();
+            return kept;
+        }
+
+        /// <summary>
+        /// The whole game without ads, for good: bought, brought back on a new phone, or the testers' free unlock. True once
+        /// it is in the save. The store can call this at any moment (Purchases), so it only opens; it changes no page.
+        /// </summary>
+        public bool OpenFullGame()
+        {
+            bool news = !Profile.allLevels;
+            Profile.allLevels = true;
+            bool kept = Save();
+            if (news)
+            {
+                RefreshMap();
+                Ui.Toast("كل المراحل مفتوحة لك. استمتع!");
+            }
+            return kept;
         }
 
         /// <summary>The cloud copy brought progress from another phone: keep it, and show it.</summary>
@@ -648,6 +669,7 @@ namespace Alhaq.Game
             if (!paused)
             {
                 Notifications.Clear();                                    // back in front: no reminder waiting
+                Purchases.Refresh();                                      // the internet may be back too
                 // left open overnight on the map: today's missions, gift and challenge instead of yesterday's
                 string today = Progress.DayKey(DateTime.Now);
                 if (_day != today && _page == Page.Map && !Ui.HasPopup && !Loader.Busy && !_map.Celebrating) { _day = today; RollMissions(); RefreshMap(); }
@@ -730,6 +752,7 @@ namespace Alhaq.Game
             _title.Tick(dt);
             _map.Tick();
             _cloud?.Tick(_page != Page.Play);
+            Ads.Tick(Profile.allLevels);
             MaybeAskReminders();
 #if UNITY_EDITOR
             EditorTick?.Invoke();

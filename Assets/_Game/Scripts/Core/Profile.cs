@@ -32,7 +32,7 @@ namespace Alhaq.Core
         public string bow = "";                           // the bow, once one is bought from السلاح, whoever is played (looks only); "" = none yet
         public string ammo = Looks.DefaultAmmo;           // the حصى and its trail, for the نبّاطة and the bow alike (looks only)
         public bool music = true, sfx = true, haptics = true;
-        public bool allLevels;                            // every level open (the unlock purchase, once it is on sale)
+        public bool allLevels;                            // every level open and no ads: the full game was bought (Purchases)
         public bool lessMotion;                           // no screen shake and no freeze frames (settings)
         public string trialLook = "", trialPrev = "";     // a piece tried in a level before buying it (Progress.StartTrial), and what it replaced
         public Weapon trialWeapon;
