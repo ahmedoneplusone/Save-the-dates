@@ -214,6 +214,8 @@ namespace Alhaq.EditorTools
             Beaten(p, 25); app.ShowTitle(); yield return 5; app.ShowMap(); yield return 50; app.Ui.PopAll(); yield return 12;
             Cards.Privacy(app); yield return 40; Shot("privacy"); app.Ui.PopAll(); yield return 15;
             p.allLevels = false;
+            app.OpenSettings(); yield return 40; Shot("settings_with_ads"); app.Ui.PopAll(); yield return 15;
+            Cards.ReportAd(app); yield return 40; Shot("report_ad"); app.Ui.PopAll(); yield return 15;
             for (int i = 0; i < 300 && !Purchases.Available; i++) yield return Idle;
             Cards.UnlockAll(app); yield return 40; Shot("unlock");
             Debug.Log("[Shots] store: " + (Purchases.Available ? "gave the product at " + Purchases.Price(Purchases.UnlockAllId) : "no answer"));

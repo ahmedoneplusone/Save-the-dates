@@ -93,13 +93,20 @@ while it is empty the game shows Google's own test ads. The Editor shows none.
 | Block Dating, Reference to sex, Sexual and reproductive health, Birth control, Drugs & supplements, Social Casino Games | on AdMob's website: the app > Blocking controls > Sensitive categories |
 | Leave Gambling & Betting (18+) and Alcohol as they are: AdMob blocks both until someone allows them | on AdMob's website, the same page |
 
+**A report about an ad.** Apple asks every app with ads to let players report a bad one (review rule 2.5.18). «بلّغ عن إعلان» in the
+settings (`Cards.ReportAd`) opens the player's mail app with a ready mail to `Meta/AdMail.cs` `Address`, or copies it for a phone
+without one. The mail carries the game's version, the phone's model and system, and the time and Google code (ad response ID) of the
+last three ads, which the phone keeps for this (`Core/AdReport.cs`). To block the ad, within 30 days: admob.google.com > Blocking
+controls > Ad review center > search by the ad response ID > open the ad > More > Block and report ad. Press **Enable** in the
+Ad review center once, before the release.
+
 **Before the public release**
 
 1. App Store Connect and Google Play Console: make the product `unlock_all_levels`, non-consumable (one-time), 9.99 SAR.
 2. AdMob: add the iPhone and the Android app, one Interstitial ad unit each, and put the four ids in `Meta/AdIds.cs`.
 3. AdMob: block the categories in the table, for both apps.
 4. `Purchases.FreeUntilTheStoreOpens` to `false`. Left on, a player with no internet gets the full game for nothing.
-5. Buy, restore and see an ad on a real iPhone and a real Android phone, with store test accounts and test ads.
+5. Buy, restore, see an ad and report it on a real iPhone and a real Android phone, with store test accounts and test ads.
 6. Publish the new privacy policy (ads and purchase) together with the release, and answer the stores' data forms for
    Google AdMob and Unity IAP.
 7. `app-ads.txt` from AdMob, at the root of the developer website that the store pages name.

@@ -513,7 +513,7 @@ namespace Alhaq.Game.UI.Screens
         {
             var ui = app.Ui;
             VisualElement card = null;
-            card = El.Card(ui, "الإعدادات", 320, 612, () => ui.Pop(card));
+            card = El.Card(ui, "الإعدادات", 320, 680, () => ui.Pop(card));
             SoundRows(app, card);
             var p = app.Profile;
             Row(card, "الهزّة", Glyph.Kind.Vibrate, p.haptics, on => { p.haptics = on; app.ApplySettings(); });
@@ -539,6 +539,7 @@ namespace Alhaq.Game.UI.Screens
                 ui.Toast("بتطلع لك التلميحات من جديد");
             }, "btn-white", card);
             tips.style.marginTop = 8;
+            if (AdMail.Offer(p.allLevels)) El.Button("بلّغ عن إعلان", () => ReportAd(app), "btn-white", card).style.marginTop = 8;
             var privacy = El.Button("الخصوصية والتواصل", () => Privacy(app), "btn-white", card);
             privacy.style.marginTop = 8;
             var about = El.Text("الحق التمر قبل ما تاكله العنز!", "muted", card, 14);
@@ -547,6 +548,7 @@ namespace Alhaq.Game.UI.Screens
             cloud.style.marginTop = 2;
             var version = El.Text("الإصدار" + " " + Application.version, "muted", card, 14);
             version.style.marginTop = 2;
+            El.FitHeight(card, ui);            // with or without «بلّغ عن إعلان»
             ui.Push(card);
         }
 
@@ -617,6 +619,35 @@ namespace Alhaq.Game.UI.Screens
             El.Button("تواصل معنا", () => Application.OpenURL(ContactUrl), "btn-white", card).style.marginTop = 8;
             El.FitHeight(card, ui);
             ui.Push(card);
+        }
+
+        /// <summary>
+        /// بلّغ عن إعلان: a player tells us about an ad that is not for all ages (Apple's review rule 2.5.18). The report is a mail
+        /// of his own, already written but for what was wrong (Meta/AdMail); a phone without a mail app gets it to paste.
+        /// </summary>
+        public static void ReportAd(App app)
+        {
+            var ui = app.Ui;
+            VisualElement card = null;
+            card = El.Card(ui, "بلّغ عن إعلان", 320, 400, () => ui.Pop(card));
+            Line("طلع لك إعلان ما يناسب كل الأعمار أو ضايقك؟ أرسل لنا إيميل ونراجعه. الرسالة جاهزة وفيها رمز الإعلان، بس اكتب وش اللي ما ناسبك.", "body", 10);
+            Line("إذا كنت صغير، خلّ أحد من أهلك يرسلها.", "muted", 8);
+            El.Button("اكتب الإيميل", AdMail.Write, "", card).style.marginTop = 14;
+            El.Button("انسخ البلاغ", () => { AdMail.Copy(); ui.Toast("انتسخ البلاغ، الصقه في أي إيميل"); }, "btn-white", card).style.marginTop = 8;
+            var to = Line(AdMail.Address, "muted", 8);
+            to.languageDirection = LanguageDirection.LTR;
+            El.FitHeight(card, ui);
+            ui.Push(card);
+
+            Label Line(string text, string cls, float top)
+            {
+                var t = El.Text(text, cls, card, 14);
+                t.style.whiteSpace = WhiteSpace.Normal;
+                t.style.width = 270;
+                t.style.marginTop = top;
+                t.style.unityTextAlign = TextAnchor.MiddleCenter;
+                return t;
+            }
         }
 
         /// <summary>

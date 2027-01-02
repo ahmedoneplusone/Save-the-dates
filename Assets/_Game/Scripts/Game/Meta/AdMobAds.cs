@@ -75,21 +75,30 @@ namespace Alhaq.Game.Meta
             var ad = _ad;
             _ad = null;
             _showing = true;
-            void Over() => MobileAdsEventExecutor.ExecuteInUpdate(() =>
+            void Over(bool seen) => MobileAdsEventExecutor.ExecuteInUpdate(() =>
             {
                 if (!_showing) return;                          // closed and failed can both come
+                if (!seen) AdMail.NotSeen();
                 _showing = false;
                 ad.Destroy();
                 closed?.Invoke();
             });
-            ad.OnAdFullScreenContentClosed += Over;
+            ad.OnAdFullScreenContentClosed += () => Over(true);
             ad.OnAdFullScreenContentFailed += error =>
             {
                 Debug.Log("[Alhaq] the ad did not open: " + error.GetMessage());
-                Over();
+                Over(false);
             };
+            AdMail.Seen(Code(ad));
             try { ad.Show(); }
-            catch { _showing = false; throw; }                  // Ads.OnMap goes on without it, and the next ad still loads
+            catch { _showing = false; AdMail.NotSeen(); throw; }        // Ads.OnMap goes on without it, and the next ad still loads
+        }
+
+        /// <summary>Google's code for this ad, for a player's report about it. An ad without one still shows.</summary>
+        static string Code(InterstitialAd ad)
+        {
+            try { return ad.GetResponseInfo()?.GetResponseId() ?? ""; }
+            catch (Exception e) { Debug.LogWarning("[Alhaq] no code for this ad: " + e.Message); return ""; }
         }
     }
 }
