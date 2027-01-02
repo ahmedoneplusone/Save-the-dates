@@ -215,12 +215,15 @@ namespace Alhaq.EditorTools
             Cards.Privacy(app); yield return 40; Shot("privacy"); app.Ui.PopAll(); yield return 15;
             p.allLevels = false;
             app.OpenSettings(); yield return 40; Shot("settings_with_ads"); app.Ui.PopAll(); yield return 15;
-            Cards.ReportAd(app); yield return 40; Shot("report_ad"); app.Ui.PopAll(); yield return 15;
+            AdMail.Seen("TEMP-first"); AdMail.Seen("TEMP-second"); AdMail.NotSeen(); AdMail.Seen("TEMP-third");
+            Cards.ReportAd(app); yield return 40; Shot("report_ad"); AdMail.Copy(); Debug.Log("[Shots] COPIED\n" + GUIUtility.systemCopyBuffer + "\n[Shots] END"); app.Ui.Toast("انتسخ البلاغ، الصقه في أي إيميل"); yield return 12; Shot("report_toast");
+            p.allLevels = true; Debug.Log("[Shots] offer bought with a code: " + AdMail.Offer(true)); PlayerPrefs.DeleteKey("ads.seen"); Debug.Log("[Shots] offer bought without: " + AdMail.Offer(true) + ", not bought: " + AdMail.Offer(false)); p.allLevels = false; app.Ui.PopAll(); yield return 15;
             for (int i = 0; i < 300 && !Purchases.Available; i++) yield return Idle;
             Cards.UnlockAll(app); yield return 40; Shot("unlock");
             Debug.Log("[Shots] store: " + (Purchases.Available ? "gave the product at " + Purchases.Price(Purchases.UnlockAllId) : "no answer"));
             string answer = null;
             void Heard(StoreAnswer a) => answer = a.ToString();
+            if (Application.isBatchMode) yield break;
 
             Purchases.Buy(Purchases.UnlockAllId, Heard);
             for (int i = 0; i < 60 && answer == null; i++) { PressStore(false); yield return Idle; }
